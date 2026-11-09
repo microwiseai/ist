@@ -1,0 +1,14 @@
+[smon] ESCALATION setup-mgr-ctlui @ 2026-10-10T00:46:45.314Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: glpkg repo create microwiseai/ist.experimental.ist-control-ui --path . --create-groups --visibility private 2>&1 | tail -15; git remote -v;
+        git status -sb | head -2
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ glpkg repo create microwiseai/ist.experimental.ist-control-ui --path . --create-groups --visibility private 2>&1 | tail -15; git remote -v;
+ │ git status -sb | head -2
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

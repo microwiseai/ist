@@ -1,0 +1,85 @@
+[smon] ESCALATION setup-mgr-ctlui @ 2026-10-10T00:28:00.778Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(heredoc:exec:python3); dangerous-looking text: /\.env/
+target: python3 - <<'EOF'
+        p='launcher/main.mjs'
+        s=open(p).read()
+        old="""    console.error(`the UI is not built and its build tools are missing.\\nrun once:  cd ${APP_DIR} && glpkg install`);"""
+        assert old in s
+        s=s.replace(old,"""    if (!existsSync(join(APP_DIR, 'web', 'variants'))) console.error(`the installed package has no built UI
+        (${join(APP_DIR, 'web', 'dist')}).\\nreinstall:  glpkg install -g @ist/ist-control-ui`);
+            else console.error(`the UI is not built and its build tools are missing.\\nrun once:  cd ${APP_DIR} && glpkg install`);""") open(p,'w').write(s)
+        EOF
+        cat > package.json <<'EOF'
+        {
+          "name": "@ist/ist-control-ui",
+          "version": "0.1.0",
+          "description": "ist manager launcher — list / start / create / move / stop tda-manager sessions. Browser host (loopback server); VS Code webview later.",
+          "type": "module",
+          "bin": {
+            "ist-ui": "bin/ist-ui.mjs",
+            "ist-control-ui": "dist/cli.js"
+          },
+          "files": [
+            "bin/",
+            "launcher/",
+            "dist/",
+            "web/dist/",
+            "README.md"
+          ],
+          "engines": {
+            "node": ">=22.18"
+          },
+          "scripts": {
+            "build": "node scripts/build-variants.mjs && node scripts/build-server.mjs",
+            "prepack": "npm run build",
+            "serve": "node server/cli.ts serve",
+            "test": "node --test test/managers.test.ts test/setup.test.ts test/host.test.ts test/contract.test.ts test/ist-ui.test.ts",
+            "test:pack": "node --test test/pack.test.ts",
+            "link:bin": "node scripts/install-bin.mjs install",
+            "unlink:bin": "node scripts/install-bin.mjs uninstall",
+            "test:live": "IST_UI_LIVE=1 node --test test/live.test.ts"
+          },
+          "dependencies": {
+            "ws": "^8.22.0"
+          },
+          "devDependencies": {
+            "react": "^19.3.0",
+            "react-dom": "^19.3.0",
+            "vite": "^8.3.1"
+          }
+        }
+        EOF
+        printf 'node_modules/\ndist/\nweb/dist/\n.env\n*.log\n.DS_Store\ncoverage/\n*.tgz\n' > .gitignore
+──────── screen: prompt ────────
+ │   },
+ │   "scripts": {
+ │     "build": "node scripts/build-variants.mjs && node scripts/build-server.mjs",
+ │     "prepack": "npm run build",
+ │     "serve": "node server/cli.ts serve",
+ │     "test": "node --test test/managers.test.ts test/setup.test.ts test/host.test.ts test/contract.test.ts test/ist-ui.test.ts",
+ │     "test:pack": "node --test test/pack.test.ts",
+ │     "link:bin": "node scripts/install-bin.mjs install",
+ │     "unlink:bin": "node scripts/install-bin.mjs uninstall",
+ │     "test:live": "IST_UI_LIVE=1 node --test test/live.test.ts"
+ │   },
+ │   "dependencies": {
+ │     "ws": "^8.22.0"
+ │   },
+ │   "devDependencies": {
+ │     "react": "^19.3.0",
+ │     "react-dom": "^19.3.0",
+ │     "vite": "^8.3.1"
+ │   }
+ │ }
+ │ EOF
+ │ printf 'node_modules/\ndist/\nweb/dist/\n.env\n*.log\n.DS_Store\ncoverage/\n*.tgz\n' > .gitignore
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains brace with quote character (expansion obfuscation)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

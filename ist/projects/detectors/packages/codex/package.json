@@ -1,0 +1,36 @@
+{
+  "name": "@ist/patterns-codex",
+  "version": "0.5.3",
+  "description": "OpenAI Codex CLI status patterns",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "codex",
+    "openai",
+    "patterns",
+    "ist"
+  ],
+  "author": "Crimson",
+  "license": "SSPL-1.0",
+  "peerDependencies": {
+    "@ist/patterns-core": "^0.4.0 || ^0.5.0"
+  },
+  "devDependencies": {
+    "@ist/patterns-core": "^0.4.0 || ^0.5.0",
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "@ist/detection-types": "^0.4.0"
+  },
+  "type": "module"
+}

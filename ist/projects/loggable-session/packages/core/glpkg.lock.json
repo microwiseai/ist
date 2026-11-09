@@ -1,0 +1,364 @@
+{
+  "generatedFor": "@ist/loggable-core@0.9.5",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:be3fc4960d5f8ba2515e188322911b53e94e49279238525eb4ce29dfccb95e56",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-agy",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.1"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-aider",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-claude",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.2.5"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-codex",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.6.1"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-copilot",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-core",
+      "requestedBy": [
+        "@ist/adapters-agy",
+        "@ist/adapters-aider",
+        "@ist/adapters-claude",
+        "@ist/adapters-codex",
+        "@ist/adapters-copilot",
+        "@ist/adapters-cursor",
+        "@ist/adapters-gemini",
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.4.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-cursor",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.3.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-gemini",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.3.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/cli-startup",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.3.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/conpty-attach",
+      "requestedBy": [
+        "@ist/terminal-backend"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.3.1"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/conpty-supervisor",
+      "requestedBy": [
+        "@ist/conpty-attach",
+        "@ist/terminal-backend"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.6.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/detection-types",
+      "requestedBy": [
+        "@ist/patterns-claude",
+        "@ist/patterns-codex",
+        "@ist/patterns-core",
+        "@ist/patterns-cursor"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.2.5"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/detection-types",
+      "requestedBy": [
+        "@ist/patterns-claude",
+        "@ist/patterns-codex",
+        "@ist/patterns-core",
+        "@ist/patterns-cursor"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.4.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/hook-bridge",
+      "requestedBy": [
+        "@ist/logsession-hooks"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/logsession-hooks",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.1"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/patterns-copilot",
+      "requestedBy": [
+        "@ist/adapters-copilot"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.1"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/patterns-cursor",
+      "requestedBy": [
+        "@ist/adapters-cursor"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.3.4"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/session-surface",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/terminal-backend",
+      "requestedBy": [
+        "@ist/loggable-core",
+        "@ist/terminal-display"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.6.0"
+    },
+    {
+      "accessTier": "public",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/terminal-display",
+      "requestedBy": [
+        "@ist/loggable-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.7.0-beta.5"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@types/node",
+      "requestedBy": [
+        "@ist/loggable-core@0.9.5"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "22.19.19"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "typescript",
+      "requestedBy": [
+        "@ist/loggable-core@0.9.5"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "5.9.3"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "vitest",
+      "requestedBy": [
+        "@ist/loggable-core@0.9.5"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "4.1.7"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:38:47.376Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:command-substitution; route=human(ansi-c-quote)
+target: R=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad/trusted-repo
+        tmux send-keys -t lockdown-probe Enter
+        for i in $(seq 1 40); do [ -e $R/i1-marker ] && break; tmux capture-pane -p -t lockdown-probe | grep -qE "Do you want" && break; sleep 1; done
+        tmux capture-pane -p -t lockdown-probe | grep -v '^\s*$' | tail -22; echo "i1-marker: $([ -e $R/i1-marker ] && echo RAN || echo absent)"
+──────── screen: prompt ────────
+ Bash command
+ Submit prompt and capture approval prompt
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ R=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-5
+ │ 32ff4882465/scratchpad/trusted-repo
+ │ tmux send-keys -t lockdown-probe Enter
+ │ for i in $(seq 1 40); do [ -e $R/i1-marker ] && break; tmux capture-pane -p -t lockdown-probe | grep -qE "Do you want" && break; sleep 1; done
+ │ tmux capture-pane -p -t lockdown-probe | grep -v '^\s*$' | tail -22; echo "i1-marker: $([ -e $R/i1-marker ] && echo RAN || echo absent)"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

@@ -1,0 +1,46 @@
+{
+  "name": "@ist/cli-host-codex",
+  "version": "0.1.1",
+  "description": "OpenAI Codex CLI host (launch + display) for @ist/cli-host-core. No detection/response knowledge.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "codex",
+    "openai",
+    "cli-host",
+    "launch",
+    "display",
+    "ist",
+    "session-tools"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@ist/cli-host-core": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.3"
+  },
+  "glpkg": {
+    "groups": {
+      "microwiseai": [
+        "@ist/cli-host-core"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.cli-host.packages.codex.git"
+  }
+}

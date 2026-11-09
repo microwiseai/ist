@@ -1,0 +1,28 @@
+{
+  "name": "@ist/session-surface",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ISessionSurface DIP — surface an isesh session name in the IDE terminal panel/tab. A separate axis from @ist/terminal-backend (engine): chosen by IDE environment (VSCodeSurface | NoopSurface | slots) via pickSessionSurface, no fallback chain.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.2",
+    "vitest": "^2.1.9"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  }
+}

@@ -1,0 +1,13 @@
+architecture/
+src/
+*.log
+.env
+node_modules/
+tsconfig.json
+vitest.config.ts
+coverage/
+*.tgz
+
+# dist must be included
+!dist/
+glpkg.lock.json

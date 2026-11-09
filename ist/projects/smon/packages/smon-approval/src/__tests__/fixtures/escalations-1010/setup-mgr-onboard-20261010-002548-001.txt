@@ -1,0 +1,114 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T00:25:48.001Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(heredoc:exec:python3)
+target: python3 - <<'EOF'
+        p='core/types.ts'
+        s=open(p).read()
+        s=s.replace("""  | 'controller.status'
+          | 'controller.open';""","""  | 'controller.status'
+          | 'controller.open'
+          | 'daemon.status'
+          | 'daemon.start'
+          | 'daemon.stop'
+          | 'daemon.restart';""")
+        s=s.replace("export interface Link { id: string; label: string; url: string }","""export interface Link {
+          id: string;
+          label: string;
+          url: string;
+          /** short instruction shown under the button (no status: the page is only opened) */
+          hint?: string;
+        }""")
+        s=s.replace("""export type UiEvent =
+          | { t: 'hello'; contract: string }
+          | { t: 'job'; job: Job }
+          | { t: 'provider'; status: ProviderStatus };""","""export type DaemonState = 'running' | 'stopped' | 'unknown';
+        export type DaemonAction = 'start' | 'stop' | 'restart';
+        
+        /** detector-agent background daemon (`detector-agent status|start|stop|restart`) */
+        export interface DaemonStatus {
+          installed: boolean;
+          /** 'unknown' = status could not be read/parsed (see summary) */
+          state: DaemonState;
+          pid?: number;
+          /** one-line human summary */
+          summary: string;
+          /** start/restart allowed now: installed + a valid IST login (the CLI refuses to start without one) */
+          canStart: boolean;
+          /** why start/restart is not allowed */
+          blockedReason?: string;
+          /** the CLI's token line, e.g. "valid until 2026-10-30T12:16:35.000Z (in 20d 11h)" (never the token) */
+          token?: string;
+          logFile?: string;
+          /** an action is in flight (other actions are refused with code 'busy') */
+          pending?: DaemonAction;
+          /** result of the last action run through this core */
+          last?: { action: DaemonAction; ok: boolean; message: string; at: string };
+        }
+        
+        export type UiEvent =
+          | { t: 'hello'; contract: string }
+          | { t: 'job'; job: Job }
+          | { t: 'provider'; status: ProviderStatus }
+          | { t: 'daemon'; status: DaemonStatus };""")
+        open(p,'w').write(s)
+        EOF
+        grep -n "daemon" core/types.ts | head
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ python3 - <<'EOF'
+ │ p='core/types.ts'
+ │ s=open(p).read()
+ │ s=s.replace("""  | 'controller.status'
+ │   | 'controller.open';""","""  | 'controller.status'
+ │   | 'controller.open'
+ │   | 'daemon.status'
+ │   | 'daemon.start'
+ │   | 'daemon.stop'
+ │   | 'daemon.restart';""")
+ │ s=s.replace("export interface Link { id: string; label: string; url: string }","""export interface Link {
+ │   id: string;
+ │   label: string;
+ │   url: string;
+ │   /** short instruction shown under the button (no status: the page is only opened) */
+ │   hint?: string;
+ │ }""")
+ │ s=s.replace("""export type UiEvent =
+ │   | { t: 'hello'; contract: string }
+ │   | { t: 'job'; job: Job }
+ │   | { t: 'provider'; status: ProviderStatus };""","""export type DaemonState = 'running' | 'stopped' | 'unknown';
+ │ export type DaemonAction = 'start' | 'stop' | 'restart';
+ │
+ │ /** detector-agent background daemon (`detector-agent status|start|stop|restart`) */
+ │ export interface DaemonStatus {
+ │   installed: boolean;
+ │   /** 'unknown' = status could not be read/parsed (see summary) */
+ │   state: DaemonState;
+ │   pid?: number;
+ │   /** one-line human summary */
+ │   summary: string;
+ │   /** start/restart allowed now: installed + a valid IST login (the CLI refuses to start without one) */
+ │   canStart: boolean;
+ │   /** why start/restart is not allowed */
+ │   blockedReason?: string;
+ │   /** the CLI's token line, e.g. "valid until 2026-10-30T12:16:35.000Z (in 20d 11h)" (never the token) */
+ │   token?: string;
+ │   logFile?: string;
+ │   /** an action is in flight (other actions are refused with code 'busy') */
+ │   pending?: DaemonAction;
+ │   /** result of the last action run through this core */
+ │   last?: { action: DaemonAction; ok: boolean; message: string; at: string };
+ │ }
+ │
+ │ export type UiEvent =
+ │   | { t: 'hello'; contract: string }
+ │   | { t: 'job'; job: Job }
+ │   | { t: 'provider'; status: ProviderStatus }
+ │   | { t: 'daemon'; status: DaemonStatus };""")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ grep -n "daemon" core/types.ts | head
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

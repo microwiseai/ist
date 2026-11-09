@@ -1,0 +1,44 @@
+{
+  "name": "@ist/adapters-gemini",
+  "version": "0.3.2",
+  "description": "Google Gemini CLI adapter for IST adapters framework",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "gemini",
+    "google",
+    "adapter",
+    "ist",
+    "session-tools"
+  ],
+  "author": "Crimson",
+  "license": "SSPL-1.0",
+  "dependencies": {
+    "@ist/adapters-core": "^0.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.3"
+  },
+  "glpkg": {
+    "groups": {
+      "microwiseai": [
+        "@ist/adapters-core"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.adapters.packages.gemini.git"
+  }
+}

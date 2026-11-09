@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.vite/
+
+# npmjs publish credentials — NEVER commit (scripts/publish-npm.mjs)
+.env
+.npmrc

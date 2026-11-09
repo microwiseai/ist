@@ -1,0 +1,110 @@
+{
+  "generatedFor": "@ist/adapters-codex@0.6.4",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:c54b41a01ade78b55905e04e2186a98a12c675e87dad369d37fc34e8c780b244",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-core",
+      "requestedBy": [
+        "@ist/adapters-codex"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.4.4"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/cli-host-codex",
+      "requestedBy": [
+        "@ist/adapters-codex"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.1"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/cli-host-core",
+      "requestedBy": [
+        "@ist/adapters-core",
+        "@ist/cli-host-codex"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/patterns-codex",
+      "requestedBy": [
+        "@ist/adapters-codex@0.6.4"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "",
+      "version": "0.5.2"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@types/node",
+      "requestedBy": [
+        "@ist/adapters-codex@0.6.4"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "22.19.19"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "typescript",
+      "requestedBy": [
+        "@ist/adapters-codex@0.6.4"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "5.9.3"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "vitest",
+      "requestedBy": [
+        "@ist/adapters-codex@0.6.4"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "4.1.7"
+    }
+  ]
+}

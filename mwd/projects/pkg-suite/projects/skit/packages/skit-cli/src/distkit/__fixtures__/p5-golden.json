@@ -1,0 +1,56 @@
+{
+  "_note": "P5 distkit-adoption GOLDEN fixture. Hand-authored expected outputs (independent of the implementation) for the seam. If a diff appears here, a routing behaviour changed on purpose — review it. Regenerating from code defeats the guard.",
+
+  "resolveFromTable": [
+    { "name": "@ist/foo",   "source": "npm",              "resolvedFrom": "npmjs-public",  "why": "explicit npm intent => public npmjs" },
+    { "name": "@ist/foo",   "source": "proxy",            "resolvedFrom": "our-proxy",     "why": "proxy intent => access proxy" },
+    { "name": "@ist/foo",   "source": "proxy", "ecosystem": "npm", "resolvedFrom": "our-proxy", "why": "explicit npm ecosystem, proxy" },
+    { "name": "@glpkg/cli", "source": "proxy",            "resolvedFrom": "npmjs-public",  "why": "npmjs-native scope overrides declared proxy source" },
+    { "name": "@glpkg/cli", "source": "npm",              "resolvedFrom": "npmjs-public",  "why": "native scope + npm intent" },
+    { "name": "@ist/foo",   "source": "npm",   "ecosystem": "pypi", "resolvedFrom": "pypi-public", "why": "pypi ecosystem + npm intent => native PyPI" },
+    { "name": "@ist/foo",   "source": "gitlab",           "resolvedFrom": "gitlab-direct", "why": "gitlab intent, npm ecosystem (default)" },
+    { "name": "@ist/foo",   "source": "gitlab", "ecosystem": "pypi", "resolvedFrom": "gitlab-pypi", "why": "gitlab intent, pypi ecosystem" },
+    { "name": "lodash",     "source": "npm",              "resolvedFrom": "npmjs-public",  "why": "unscoped + npm intent" },
+    { "name": "lodash",     "source": "proxy",            "resolvedFrom": "our-proxy",     "why": "unscoped, non-native, proxy intent" },
+    { "name": "requests",   "source": "npm",   "ecosystem": "pypi", "resolvedFrom": "pypi-public", "why": "★Task-5 npm:pypi symmetry — UNSCOPED pypi native mirrors the unscoped-npm 'lodash' native row (PyPI simple index, no scope)" },
+    { "name": "requests",   "source": "proxy", "ecosystem": "pypi", "resolvedFrom": "our-proxy",   "why": "★Task-5 npm:pypi symmetry — pypi via access proxy mirrors the npm 'proxy' row (ecosystem carries no npm privilege)" }
+  ],
+
+  "deriveProxyRoutingScopes": {
+    "legacyOnly": {
+      "input": {},
+      "expected": ["@glpkg", "@ist", "@microwiseai", "@mwd-deps", "@mwd-tools"]
+    },
+    "union": {
+      "input": { "registryScopes": ["@acme", "@ist"], "proxySpecs": ["@beta/w@1.0.0", "lodash@4"] },
+      "expected": ["@acme", "@beta", "@glpkg", "@ist", "@microwiseai", "@mwd-deps", "@mwd-tools"]
+    }
+  },
+
+  "npmrc": {
+    "_note": "The .npmrc the proxy batch writes for the `union` scope set, with the @glpkg -> npmjs-native override applied (as installNpmDeps does). No auth line (C1).",
+    "proxyUrl": "https://proxy.example/",
+    "npmjsUrl": "https://registry.npmjs.org/",
+    "expectedLines": [
+      "@glpkg:registry=https://registry.npmjs.org/",
+      "@acme:registry=https://proxy.example/",
+      "@beta:registry=https://proxy.example/",
+      "@ist:registry=https://proxy.example/",
+      "@microwiseai:registry=https://proxy.example/",
+      "@mwd-deps:registry=https://proxy.example/",
+      "@mwd-tools:registry=https://proxy.example/"
+    ]
+  },
+
+  "installDirectives": [
+    { "resolvedFrom": "npmjs-public",  "accessTier": "public",     "ecosystem": "npm",  "directive": { "tokenRequirement": "none",        "urlSource": "canonical-npmjs",  "installer": "npm", "canonicalUrl": "https://registry.npmjs.org/" }, "skitBatch": "npmjs" },
+    { "resolvedFrom": "pypi-public",   "accessTier": "public",     "ecosystem": "pypi", "directive": { "tokenRequirement": "none",        "urlSource": "canonical-pypi",   "installer": "pip", "canonicalUrl": "https://pypi.org/simple/" },     "skitBatch": "unwired-pypi" },
+    { "resolvedFrom": "our-proxy",     "accessTier": "public",     "ecosystem": "npm",  "directive": { "tokenRequirement": "none",        "urlSource": "proxy",            "installer": "npm", "canonicalUrl": null },                            "skitBatch": "proxy" },
+    { "resolvedFrom": "our-proxy",     "accessTier": "public",     "ecosystem": "pypi", "directive": { "tokenRequirement": "none",        "urlSource": "proxy",            "installer": "pip", "canonicalUrl": null },                            "skitBatch": "unwired-pypi" },
+    { "resolvedFrom": "our-proxy",     "accessTier": "licensed",   "ecosystem": "npm",  "directive": { "tokenRequirement": "entitlement", "urlSource": "proxy",            "installer": "npm", "canonicalUrl": null },                            "skitBatch": "hold-entitlement" },
+    { "resolvedFrom": "our-proxy",     "accessTier": "restricted", "ecosystem": "npm",  "directive": { "tokenRequirement": "entitlement", "urlSource": "proxy",            "installer": "npm", "canonicalUrl": null },                            "skitBatch": "hold-entitlement" },
+    { "resolvedFrom": "our-proxy",     "accessTier": "licensed",   "ecosystem": "pypi", "directive": { "tokenRequirement": "entitlement", "urlSource": "proxy",            "installer": "pip", "canonicalUrl": null },                            "skitBatch": "hold-entitlement" },
+    { "resolvedFrom": "gitlab-direct", "accessTier": "public",     "ecosystem": "npm",  "directive": { "tokenRequirement": "none",       "urlSource": "gitlab-registry",  "installer": "npm", "canonicalUrl": null },                            "skitBatch": "stub-gitlab" },
+    { "resolvedFrom": "gitlab-pypi",   "accessTier": "public",     "ecosystem": "pypi", "directive": { "tokenRequirement": "none",       "urlSource": "gitlab-registry",  "installer": "pip", "canonicalUrl": null },                            "skitBatch": "stub-gitlab" }
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+coverage/
+.npmrc
+.npmrc.gitlab-backup
+.npmrc.glpkg-backup
+*.tgz

@@ -1,0 +1,22 @@
+{
+  "generatedFor": "@ist/cli-host-copilot@0.1.1",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:0b6569195f7eaba10c7236f38548e88e1612b72c8bf4e142dfbda2a8c8da9712",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/cli-host-core",
+      "requestedBy": [
+        "@ist/cli-host-copilot"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.1"
+    }
+  ]
+}

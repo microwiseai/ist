@@ -1,0 +1,21 @@
+[smon] ESCALATION comp-mgr-lic2-w3 @ 2026-10-10T06:10:54.867Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: cd /home/user/manager24/workspace-center/integrated-session-tools/projects/messenger/packages/status && git diff; git log -3 --format='%h %ci %s'; cat package.json | grep -A8 '"scripts"'; echo =========; cd ../../../smon/packages/smon-core && git diff; git log -3 --format='%h %ci %s'; grep -A8 '"scripts"' package.json
+──────── screen: prompt ────────
+ Bash command
+ Inspect WIP diffs in status and smon-core
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /home/user/manager24/workspace-center/integrated-session-tools/projects/messenger/packages/status && git diff; git log -3 --format='%h
+ │ %ci %s'; cat package.json | grep -A8 '"scripts"'; echo =========; cd ../../../smon/packages/smon-core && git diff; git log -3 --format='%h %ci
+ │ %s'; grep -A8 '"scripts"' package.json
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ This command changes directory before running a version-control command, which can pick up untrusted hooks or repository configuration from
+ │ the target directory. Approve only if you trust it.
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

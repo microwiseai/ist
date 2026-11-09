@@ -1,0 +1,201 @@
+{
+  "generatedFor": "@ist/messenger-cli@0.8.1",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:ccadb64956d0426b12624a9b96469143e3f37c140c3ba01a3dd0dfecad86adb4",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/basic-messenger",
+      "requestedBy": [
+        "@ist/messenger-cli"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.5.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/conpty-attach",
+      "requestedBy": [
+        "@ist/terminal-backend"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.2.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/conpty-supervisor",
+      "requestedBy": [
+        "@ist/conpty-attach",
+        "@ist/terminal-backend"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.5.3"
+    },
+    {
+      "accessTier": "public",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/detector-client",
+      "requestedBy": [
+        "@ist/messenger-cli",
+        "@ist/messenger-status"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.7.1"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/messenger-events",
+      "requestedBy": [
+        "@ist/basic-messenger"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/messenger-status",
+      "requestedBy": [
+        "@ist/messenger-cli"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.5.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/send-retry",
+      "requestedBy": [
+        "@ist/messenger-cli"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.5.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/terminal-backend",
+      "requestedBy": [
+        "@ist/basic-messenger",
+        "@ist/messenger-status",
+        "@ist/send-retry"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.5.2"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@types/node",
+      "requestedBy": [
+        "@ist/messenger-cli@0.8.1"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "22.19.7"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "eslint",
+      "requestedBy": [
+        "@ist/messenger-cli@0.8.1"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "9.39.4"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "typescript",
+      "requestedBy": [
+        "@ist/messenger-cli@0.8.1"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "5.9.3"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "typescript-eslint",
+      "requestedBy": [
+        "@ist/messenger-cli@0.8.1"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "8.57.2"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "vitest",
+      "requestedBy": [
+        "@ist/messenger-cli@0.8.1"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "3.2.4"
+    }
+  ]
+}

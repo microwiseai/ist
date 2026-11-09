@@ -1,0 +1,14 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T06:04:55.259Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: node /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli/dist/index.js pass explain --session smon-mgr -- 'node /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli/dist/index.js pass add cmd:x'
+──────── screen: prompt ────────
+ Bash command
+ Explain node-launched pass add
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ node /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli/dist/index.js pass explain --session
+ │ smon-mgr -- 'node /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli/dist/index.js pass add
+ │ cmd:x'
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

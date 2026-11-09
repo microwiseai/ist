@@ -1,0 +1,33 @@
+
+● Update(src/approver.ts)
+  ⎿  Added 5 lines
+      54   * lines differ only in newlines/indent) and spinner/clock-masked: the
+      55   * detection tail (last 12 non-blank lines) must END the live tail.
+      56   */
+      57 +/** A Promise-like (has a callable `then`). */
+      58 +function isThenable<T>(v: T | Promise<T>): v is Promise<T> {
+      59 +  return !!v && typeof (v as { then?: unknown }).then === 'function'
+      60 +}
+      61 +
+      62  function sameBottom(detected: string, live: string): boolean {
+      63    const squash = (s: string, n: number) => s.replace(/\r/g, '').split('\n')
+      64      .filter((l) => l.trim()).slice(-n).map(normalizeLine).join('').replace(/\s+/g, '')
+
+● Bash(npx tsc --noEmit -p . 2>&1 | head)
+  ⎿  Waiting…
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Typecheck approver changes
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ npx tsc --noEmit -p . 2>&1 | head
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: npx tsc *
+   3. No
+
+ Esc to cancel · Tab to amend
+

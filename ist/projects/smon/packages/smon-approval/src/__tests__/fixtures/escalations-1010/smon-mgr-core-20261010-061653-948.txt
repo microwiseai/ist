@@ -1,0 +1,100 @@
+[smon] ESCALATION smon-mgr-core @ 2026-10-10T06:16:53.948Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen, cut at 4000 chars]:   /**
+           * Bot-in-flight (owner 2026-10-10): when the approver call (gate → sbot
+           * judgment) for this session started; null = none pending. While set, the
+           * waiting clocks are paused and no 'Waiting for Ns' / hard-cap alert is
+           * emitted — the bot's answer (approve → done, escalate → manager) or its own
+           * timeout decides. Lapses after botInFlightMaxMs (a hung call).
+           */
+          approvalInFlightSince: number | null
+        """)
+        rep("""    hardCapAlerted: false,
+            captureId: null,
+        ""","""    hardCapAlerted: false,
+            approvalInFlightSince: null,
+            captureId: null,
+        """)
+        # hard cap guard
+        rep("""        if (info.serverWaitingSince === null) info.serverWaitingSince = capNow
+                if (shouldAlertWaitingHardCap(""","""        if (info.serverWaitingSince === null) info.serverWaitingSince = capNow
+                if (this.botInFlight(info, capNow)) {
+                  this.notifier.log(`[DEBUG] ${name}: bot judgment in flight (${capNow - info.approvalInFlightSince!}ms) → hard-cap clock paused`)
+                } else if (shouldAlertWaitingHardCap(""")
+        # top of handleWaiting
+        rep("""  private async handleWaiting(name: string, info: SessionInfo, tailContent: string): Promise<void> {
+            this.notifier.log(`[DEBUG] ${name}: handleWaiting() called`)
+        ""","""  private async handleWaiting(name: string, info: SessionInfo, tailContent: string): Promise<void> {
+            this.notifier.log(`[DEBUG] ${name}: handleWaiting() called`)
+            // Bot-in-flight: polls are not serialized (setInterval → checkAll), so a
+            // poll can land while the approver call for this session is still awaiting
+            // the bot. Do nothing then — no second approver call, no safety net.
+            if (this.botInFlight(info, Date.now())) {
+              this.notifier.log(`[DEBUG] ${name}: bot judgment in flight (${Date.now() - info.approvalInFlightSince!}ms) → waiting timer paused, no approver call / safety net`)
+              return
+            }
+            const botHung = info.approvalInFlightSince !== null
+        """)
+        rep("""    if (screenKind === 'unknown' || info.synthesized) {
+              // approver not called → safety net (threshold + per-prompt dedup) only
+            } else if (this.approvalHandler) {""","""    if (botHung) {
+              // The previous approver call never returned within botInFlightMaxMs: no
+              // second call on top of it; the safety net below alerts the manager.
+              this.notifier.log(`[DEBUG] ${name}: bot judgment unanswered for ${now - info.approvalInFlightSince!}ms (> ${this.options.botInFlightMaxMs}ms) → safety net`)
+              if (!info.escalationReason) info.escalationReason = `bot judgment unanswered for ${Math.round((now - info.approvalInFlightSince!) / 1000)}s`
+            } else if (screenKind === 'unknown' || info.synthesized) {
+              // approver not called → safety net (threshold + per-prompt dedup) only
+            } else if (this.approvalHandler) {""")
+        rep("""        this.notifier.log(`[DEBUG] ${name}: Waiting detected, calling approvalHandler.handlePermission()`)
+                const result = await this.approvalHandler.handlePermission(name, tailContent, {
+                  consecutiveApproves: info.consecutiveApproves,
+                })
+                this.notifier.log""","""        this.notifier.log(`[DEBUG] ${name}: Waiting detected, calling approvalHandler.handlePermission()`) const startedAt = Date.now()
+                info.approvalInFlightSince = startedAt
+                let result: Awaited<ReturnType<ApprovalHandler['handlePermission']>>
+                try {
+                  result = await this.approvalHandler.handlePermission(name, tailContent, {
+                    consecutiveApproves: info.consecutiveApproves,
+                  })
+                } finally {
+                  // Only the call that set it clears it (a hung call that lapsed may
+                  // return after a newer one started).
+                  if (info.approvalInFlightSince === startedAt) info.approvalInFlightSince = null
+                  // Pause, not reset: the time the bot spent deciding does not count
+                  // toward 'Waiting for Ns' or the hard cap.
+                  const paused = Date.now() - startedAt
+                  if (info.waitingSince !== null) info.waitingSince +=
+──────── screen: prompt (top not on screen) ────────
+ │ rep("""        this.notifier.log(`[DEBUG] ${name}: Waiting detected, calling approvalHandler.handlePermission()`)
+ │         const result = await this.approvalHandler.handlePermission(name, tailContent, {
+ │           consecutiveApproves: info.consecutiveApproves,
+ │         })
+ │         this.notifier.log""","""        this.notifier.log(`[DEBUG] ${name}: Waiting detected, calling approvalHandler.handlePermission()`)
+ │         const startedAt = Date.now()
+ │         info.approvalInFlightSince = startedAt
+ │         let result: Awaited<ReturnType<ApprovalHandler['handlePermission']>>
+ │         try {
+ │           result = await this.approvalHandler.handlePermission(name, tailContent, {
+ │             consecutiveApproves: info.consecutiveApproves,
+ │           })
+ │         } finally {
+ │           // Only the call that set it clears it (a hung call that lapsed may
+ │           // return after a newer one started).
+ │           if (info.approvalInFlightSince === startedAt) info.approvalInFlightSince = null
+ │           // Pause, not reset: the time the bot spent deciding does not count
+ │           // toward 'Waiting for Ns' or the hard cap.
+ │           const paused = Date.now() - startedAt
+ │           if (info.waitingSince !== null) info.waitingSince += paused
+ │           if (info.curIdentitySince !== null) info.curIdentitySince += paused
+ │           if (info.serverWaitingSince !== null) info.serverWaitingSince += paused
+ │         }
+ │         this.notifier.log""")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ python3 /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-core/ad4e16de-527e-4408
+ │ -b515-fed91d7f632d/scratchpad/edit3.py && grep -n "ApprovalHandler\b" src/monitor.ts | head -5; grep -n "approverGraceMs?:
+ │ number\|approverGraceMs: options" src/monitor.ts
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

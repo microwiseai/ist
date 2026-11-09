@@ -1,0 +1,14 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:13:19.882Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: chmod +x verify-setting-sources.sh && TMPDIR=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad ./verify-setting-sources.sh --keep 2>&1 | tee /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad/run1.txt
+──────── screen: prompt ────────
+ Bash command
+ Run setting-sources verification
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ chmod +x verify-setting-sources.sh && TMPDIR=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-
+ │ packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad ./verify-setting-sources.sh --keep 2>&1 | tee /tmp/claude-1000/-home-user
+ │ -manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad/run1.txt
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

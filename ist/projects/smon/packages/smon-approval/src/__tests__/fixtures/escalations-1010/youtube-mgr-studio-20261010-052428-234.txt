@@ -1,0 +1,14 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T05:24:28.234Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:sensitive-path:secret file .npmrc (.npmrc)
+target: glpkg config proxy:status 2>&1 | grep -viE 'token' | head; glpkg config defaults 2>&1 | grep -viE 'token' | head -20; cd /home/user/manager24/workspace-center/microwiseai/business/marketing/projects/youtube/projects && grep -rhs --include=.npmrc -E "registry=" . 2>/dev/null | sort | uniq -c | head; grep -rls --include=package.json '"@stream-bgm/' . 2>/dev/null | grep -v node_modules | head
+──────── screen: prompt ────────
+ Bash command
+ Check glpkg proxy/defaults and scope registry mappings
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ glpkg config proxy:status 2>&1 | grep -viE 'token' | head; glpkg config defaults 2>&1 | grep -viE 'token' | head -20; cd
+ │ /home/user/manager24/workspace-center/microwiseai/business/marketing/projects/youtube/projects && grep -rhs --include=.npmrc -E "registry="
+ │ . 2>/dev/null | sort | uniq -c | head; grep -rls --include=package.json '"@stream-bgm/' . 2>/dev/null | grep -v node_modules | head
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

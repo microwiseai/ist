@@ -1,0 +1,35 @@
+{
+  "name": "@ist/loggable-turn",
+  "version": "0.3.0",
+  "description": "Query session conversation turns by number",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test test/*.test.cjs"
+  },
+  "keywords": [
+    "loggable",
+    "session",
+    "turn",
+    "conversation"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@ist/loggable-sync": "^0.2.0",
+    "@ist/loggable-tail": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.loggable-session.packages.turn.git"
+  }
+}

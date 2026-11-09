@@ -1,0 +1,40 @@
+• Running printf "%s\n" "alpha-bravo-ch…
+    + Show details
+
+
+  Would you like to run the following
+  command?
+
+  Environment: local
+
+  Reason: Allow this exact command to
+  write
+  long-output-file-with-a-very-descrip
+  tive-name.txt?
+
+  $ printf "%s\n"
+  "alpha-bravo-charlie-delta-echo-foxt
+  rot-golf-hotel-india-juliet-kilo-lim
+  a-mike-november-oscar-papa-quebec-ro
+  meo-sierra-tango-uniform-victor-whis
+  key-xray-yankee-zulu" >
+  long-output-file-with-a-very-descrip
+  tive-name.txt
+
+
+  1. Yes, proceed (y)
+  2. Yes, and don't ask again for
+     commands that start with `printf
+     "%s\n" "alpha-bravo-charlie-delta-
+     echo-foxtrot-golf-hotel-india-
+     juliet-kilo-lima-mike-november-
+     oscar-papa-quebec-romeo-sierra-
+     tango-uniform-victor-whiskey-xray-
+     yankee-zulu" > long-output-file-
+     with-a-very-descriptive-name.txt`
+     (p)
+› 3. No, and tell Codex what to do
+     differently (esc)
+
+  Press enter to confirm or esc to
+  cancel

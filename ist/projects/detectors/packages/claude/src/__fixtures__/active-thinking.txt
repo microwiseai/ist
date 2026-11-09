@@ -1,0 +1,26 @@
+  2. 유효 cliType 목록 7곳 불일치: 타입=5종 / agent=4 / help=2(claude|cursor) / test 로컬=3(틀림) / core는 CodexDetector 미export
+  3. 결정적 증거: types/src/index.test.ts:25,45가 CLI_TYPES/isCliType를 테스트 안에서 재정의 — 소스엔 존재하지 않음(grep 0건). SSOT 부재를 테스트 자신이 증명.
+  4. 로그가 거짓 보고: Created StatusDetector ... (codex)는 요청 cliType만 찍고 실제 붙은 detector는 안 찍어 codex→Claude 미스매치가 안 보였음. 인터페이스엔 이미
+  getCliType()/getPatternProvider() 존재(_patterns-core/types.ts:109,114).
+
+  제안 요약
+
+  - A: cliType 목록을 @ist/detection-types에 런타임 SSOT(REAL_CLI_TYPES)로, 타입은 배열에서 파생. unknown(defer)과 유효목록 분리.
+  - B: Record<Exclude<CliType,'unknown'>, …> 레지스트리 → CLI 추가 시 누락=컴파일 에러. compare 스위치/서버 둘 다 소비.
+  - C: 모든 fallback을 degrade-but-loud로. unknown=defer / 오타값=WARN+텔레메트리(조용히 claude 금지) / 레지스트리 누락=부팅 fail-loud.
+  - D: 생성 직후 requested vs resolved 단언+detector_cli_mismatch 카운터, debug 엔드포인트에 detectorCliType 추가, 부팅 self-check.
+  - E: help를 REAL_CLI_TYPES.join('|')로 생성, --cli는 normalizeCliType로 검증 후 즉시 non-zero exit.
+
+  트레이드오프(ctor throw 범위 한정, 하위호환, unknown 혼동, 로그 스팸, 테스트 부채)도 표로 정리해 두었습니다.
+
+✻ Baked for 3m 37s
+
+❯ ist-detector의 SSOT 레지스트리 설계를 5문단으로 자세히 설명해줘. 천천히 깊게 생각해서.
+
+✽ Ebbing… (5s · ↓ 189 tokens · thinking)
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt                                                            ✗ Auto-update failed · Try /doctor or npm i -g @anthropic-ai/claude-code
+

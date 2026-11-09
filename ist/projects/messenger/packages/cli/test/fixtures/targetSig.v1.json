@@ -1,0 +1,66 @@
+{
+  "source": "@ist/smon-core@0.5.0-beta.1 targetSig() (liveState.ts)",
+  "formula": "'ts1:' + sha256(target with every \\s and '│' removed).hex.slice(0,16)",
+  "vectors": [
+    {
+      "target": "echo hi",
+      "sig": "ts1:0955c2ea80eae312"
+    },
+    {
+      "target": "echo\n  hi",
+      "sig": "ts1:0955c2ea80eae312"
+    },
+    {
+      "target": " │ echo │ hi",
+      "sig": "ts1:0955c2ea80eae312"
+    },
+    {
+      "target": "glpkg publish --push false 2>&1 | tail -8",
+      "sig": "ts1:5778991fc4cc3d94"
+    },
+    {
+      "target": "glpkg publish\tbeta",
+      "sig": "ts1:939b2f345d23d493"
+    },
+    {
+      "target": "glpkg pub\n │ lish beta",
+      "sig": "ts1:939b2f345d23d493"
+    },
+    {
+      "target": "glpkg publish beta\r\n",
+      "sig": "ts1:939b2f345d23d493"
+    },
+    {
+      "target": "git commit -m 'don’t panic — “quoted”'",
+      "sig": "ts1:bce02aa6ed2244c7"
+    },
+    {
+      "target": "cd /tmp\nnpm run build\n\nnpm test",
+      "sig": "ts1:7628464dc91d349a"
+    },
+    {
+      "target": "│ printf '%s' \"a  b\" │",
+      "sig": "ts1:bfcd342db608db45"
+    },
+    {
+      "target": "ÄÖÜ 한글 명령 테스트",
+      "sig": "ts1:8efc5066943e7e84"
+    },
+    {
+      "target": "",
+      "sig": "ts1:e3b0c44298fc1c14"
+    },
+    {
+      "target": "cat a.log\n| grep err",
+      "sig": "ts1:fc7d327d3fbe062d"
+    },
+    {
+      "target": "cat a.log | grep err |",
+      "sig": "ts1:496aaae7838047e6"
+    },
+    {
+      "target": "| tail -5",
+      "sig": "ts1:0b625869d71fa714"
+    }
+  ]
+}

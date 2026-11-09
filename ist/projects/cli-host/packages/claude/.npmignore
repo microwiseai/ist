@@ -1,0 +1,15 @@
+architecture/
+src/
+*.log
+.env
+node_modules/
+tsconfig.json
+vitest.config.ts
+coverage/
+
+# dist must be included
+!dist/
+
+# lockfiles are not part of the tarball
+glpkg.lock.json
+package-lock.json

@@ -1,0 +1,23 @@
+
+> Reply with just the word TRACE3                                               
+
+● TRACE3
+
+✻ Brewed for 1s · done 6:21 AM
+
+> Reply with just the word TRACE4                                               
+
+● TRACE4
+
+✻ Baked for 1s · done 6:22 AM
+
+────────────────────────────────────────────────────────────────────────────────
+> z1 Reply with just the word PL1
+  z2 Reply with just the word PM1
+  z1 Reply with just the word PL2
+  z2 Reply with just the word PM2
+  z1 Reply with just the word PL3
+  z2 Reply with just the word PM3
+  
+────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)   √ Update installed · Restart to apply  

@@ -1,0 +1,19 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:34:40.216Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: tmux send-keys -t lockdown-probe Down; sleep 0.5; tmux send-keys -t lockdown-probe Enter; sleep 6; tmux capture-pane -p -t lockdown-probe | grep -v '^\s*$' | tail -15; python3 -c '
+        import json,os
+        d=json.load(open(os.path.expanduser("~/.claude.json")))
+        k=[p for p in d["projects"] if p.endswith("scratchpad/trusted-repo")]; print(k, [d["projects"][x].get("hasTrustDialogAccepted") for x in k])'
+──────── screen: prompt ────────
+ Bash command
+ Accept trust and confirm entry
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ tmux send-keys -t lockdown-probe Down; sleep 0.5; tmux send-keys -t lockdown-probe Enter; sleep 6; tmux capture-pane -p -t lockdown-probe |
+ │ grep -v '^\s*$' | tail -15; python3 -c '
+ │ import json,os
+ │ d=json.load(open(os.path.expanduser("~/.claude.json")))
+ │ k=[p for p in d["projects"] if p.endswith("scratchpad/trusted-repo")]; print(k, [d["projects"][x].get("hasTrustDialogAccepted") for x in k])'
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

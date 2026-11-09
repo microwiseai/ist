@@ -1,0 +1,51 @@
+{
+  "name": "@ist/adapters-copilot",
+  "version": "0.1.4",
+  "description": "GitHub Copilot CLI adapter for IST adapters framework",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "github-copilot",
+    "copilot-cli",
+    "adapter",
+    "ist",
+    "session-tools"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@ist/adapters-core": "^0.4.3",
+    "@ist/cli-host-copilot": "^0.1.1",
+    "@ist/patterns-copilot": "^0.2.0",
+    "@ist/patterns-core": "^0.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.3"
+  },
+  "glpkg": {
+    "groups": {
+      "microwiseai": [
+        "@ist/adapters-core",
+        "@ist/cli-host-copilot",
+        "@ist/patterns-copilot",
+        "@ist/patterns-core"
+      ]
+    },
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.adapters.packages.copilot.git"
+  }
+}

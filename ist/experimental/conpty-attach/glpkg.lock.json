@@ -1,0 +1,22 @@
+{
+  "generatedFor": "@ist/conpty-attach@0.3.0",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:3fbef4f6c5f59736c9bc01c59845431e6563c7fbbbf441317b0dad025bab0380",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/conpty-supervisor",
+      "requestedBy": [
+        "@ist/conpty-attach"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.6.0"
+    }
+  ]
+}

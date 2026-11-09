@@ -1,0 +1,17 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T06:13:49.420Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: git -C /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli commit -q -am "chore(smon-cli): version 0.8.3 (pack for manager install test; not published)
+        
+        Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+──────── screen: prompt ────────
+ Bash command
+ Commit version bump
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ git -C /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli commit -q -am "chore(smon-cli):
+ │ version 0.8.3 (pack for manager install test; not published)
+ │
+ │ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

@@ -1,0 +1,42 @@
+{
+  "name": "@ist/core",
+  "version": "0.4.0",
+  "description": "Core interfaces for AI CLI adapters (Claude, Cursor, Copilot, etc.)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prebuild": "rm -rf dist"
+  },
+  "keywords": [
+    "ai-cli",
+    "adapter",
+    "claude",
+    "cursor",
+    "copilot",
+    "session-tools"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.3"
+  },
+  "dependencies": {
+    "@ist/terminal-display": "^0.5.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.packages.core.git"
+  }
+}

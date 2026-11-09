@@ -1,0 +1,17 @@
+[smon] ESCALATION team-mgr-analyst @ 2026-10-10T00:15:16.521Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: git add .gitignore && git commit -q -m "Add .gitignore; relocate repo root to team/hiring
+        
+        Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git status --short && git remote -v; echo "== team"; ls -la ..; echo "== team/hiring"; ls -la; echo "== log"; git -C /home/user/manager24/workspace-center/microwiseai/business/team/hiring log --oneline
+──────── screen: prompt ────────
+ Bash command
+ Commit gitignore and report listings and log
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ git add .gitignore && git commit -q -m "Add .gitignore; relocate repo root to team/hiring
+ │
+ │ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git status --short && git remote -v; echo "== team"; ls -la ..; echo "==
+ │ team/hiring"; ls -la; echo "== log"; git -C /home/user/manager24/workspace-center/microwiseai/business/team/hiring log --oneline
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

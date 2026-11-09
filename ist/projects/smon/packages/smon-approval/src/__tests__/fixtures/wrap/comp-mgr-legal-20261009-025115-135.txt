@@ -1,0 +1,21 @@
+[smon] ESCALATION comp-mgr-legal @ 2026-10-09T02:51:15.135Z
+
+bash:execute — no deterministic match (entry level: gate-only); manual check needed.
+target: cd /home/crimson/manager24/workspace-center/microwise-development/projects/pkg-suite; grep -rln "npm pack\|'pack'\|\"pack\"" --include=*.ts
+        glpkg distkit skit/packages/skit-cli/src 2>/dev/null | grep -v node_modules | grep -v '\.test\.' | head; grep -rn "LICENSE\|licen[cs]e"
+        --include=*.ts glpkg distkit 2>/dev/null | grep -v node_modules | grep -v '\.test\.\|/dist/' | head -15
+──────── screen: prompt ────────
+ Bash command
+ Check how publish builds tarballs
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /home/crimson/manager24/workspace-center/microwise-development/projects/pkg-suite; grep -rln "npm pack\|'pack'\|\"pack\"" --include=*.ts
+ │ glpkg distkit skit/packages/skit-cli/src 2>/dev/null | grep -v node_modules | grep -v '\.test\.' | head; grep -rn "LICENSE\|licen[cs]e"
+ │ --include=*.ts glpkg distkit 2>/dev/null | grep -v node_modules | grep -v '\.test\.\|/dist/' | head -15
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, allow reading from /home/crimson/manager24/workspace-center/microwise-development/projects/pkg-suite from this project
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

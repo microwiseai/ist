@@ -1,0 +1,9 @@
+{
+  "allowManagedPermissionRulesOnly": true,
+  "disableAutoMode": "disable",
+  "permissions": {
+    "allow": [],
+    "disableBypassPermissionsMode": "disable",
+    "disableAutoMode": "disable"
+  }
+}

@@ -1,0 +1,54 @@
+[smon] ESCALATION smon-mgr-approval @ 2026-10-10T11:14:20.143Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(exec-code:sensitive-path:git)
+target: npm version 0.6.10 --no-git-tag-version >/dev/null && grep -n '"version"\|smon-core\|"@ist/sbot"' package.json && npm run build 2>&1 | tail -1 && git add -A && git commit -q -F - <<'EOF'
+        fix(smon-approval): rules-guard — read/search mentions of ~/.ist/smon are not config-writes; 0.6.10
+        
+        FP 2026-10-10 (smon-mgr-approval 10:57, smon-mgr-core 10:36): read-only
+        commands naming the protected path were DENY config-write.
+        - WRITE_HINT: `=>` / `->` (arrow functions) and `> <number>` (comparison)
+          are not redirects; write calls (writeFileSync, open(...,'w') …) still are.
+        - unparseable statements: a known reader (grep/cat/…) writes only via a real
+          redirect outside quotes — its quoted search patterns are data.
+        - commandUnwrap: a wrapped tail starting with a quoted word no program could
+          be named after (a grep pattern) is an argument fragment → joined.
+        - Writes (redirect, tee, sed -i, cp/mv destination, write call in exec code)
+          stay DENY — pinned by rulesGuard.readOnly1010.test.ts with both fixtures.
+        - version 0.6.10 (sbot ^2.6.5; devDep smon-core ^0.4.2).
+        
+        Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+        EOF
+        git log --oneline -3; git status --short | head
+──────── screen: prompt ────────
+ Bash command
+ Bump to 0.6.10, build, and commit
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ npm version 0.6.10 --no-git-tag-version >/dev/null && grep -n '"version"\|smon-core\|"@ist/sbot"' package.json && npm run build 2>&1 | tail -1
+ │ && git add -A && git commit -q -F - <<'EOF'
+ │ fix(smon-approval): rules-guard — read/search mentions of ~/.ist/smon are not config-writes; 0.6.10
+ │
+ │ FP 2026-10-10 (smon-mgr-approval 10:57, smon-mgr-core 10:36): read-only
+ │ commands naming the protected path were DENY config-write.
+ │ - WRITE_HINT: `=>` / `->` (arrow functions) and `> <number>` (comparison)
+ │   are not redirects; write calls (writeFileSync, open(...,'w') …) still are.
+ │ - unparseable statements: a known reader (grep/cat/…) writes only via a real
+ │   redirect outside quotes — its quoted search patterns are data.
+ │ - commandUnwrap: a wrapped tail starting with a quoted word no program could
+ │   be named after (a grep pattern) is an argument fragment → joined.
+ │ - Writes (redirect, tee, sed -i, cp/mv destination, write call in exec code)
+ │   stay DENY — pinned by rulesGuard.readOnly1010.test.ts with both fixtures.
+ │ - version 0.6.10 (sbot ^2.6.5; devDep smon-core ^0.4.2).
+ │
+ │ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+ │ EOF
+ │ git log --oneline -3; git status --short | head
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: npm version *
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

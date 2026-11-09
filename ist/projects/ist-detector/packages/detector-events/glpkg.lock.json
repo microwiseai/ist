@@ -1,0 +1,49 @@
+{
+  "generatedFor": "@ist/detector-events@0.1.0",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:dd1b65e4d8403b3f952da920365275f0efe1841080f67c70d269f4098ba1c4ff",
+  "packages": [
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@types/node",
+      "requestedBy": [
+        "@ist/detector-events@0.1.0"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "22.20.5"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "typescript",
+      "requestedBy": [
+        "@ist/detector-events@0.1.0"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "5.9.3"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "vitest",
+      "requestedBy": [
+        "@ist/detector-events@0.1.0"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "3.2.7"
+    }
+  ]
+}

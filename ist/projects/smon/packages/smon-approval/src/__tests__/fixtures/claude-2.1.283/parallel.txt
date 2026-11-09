@@ -1,0 +1,39 @@
+ ▐▛███▛█   Claude Code v2.1.283
+▝▜██████▀  Opus 5.5 · Claude Max
+ ▝▝   ▝▝   /…/33f65fff-3775-44ce-a117-a630b41c88a4/scratchpad/permtest
+
+
+❯ /clear
+
+❯ In ONE assistant message, issue TWO Bash tool calls in parallel (both at once): first: python3 -c "print(101)" && echo PAR_A ; second: python3 -c
+  "print(202)" && echo PAR_B
+
+● Bash(python3 -c "print(101)" && echo PAR_A)
+  ⎿  Waiting…
+
+● Bash(python3 -c "print(202)" && echo PAR_B)
+  ⎿  Waiting…
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Tip: auto mode handles these prompts for you — choose "switch to auto mode" below
+
+   python3 -c "print(101)" && echo PAR_A
+   Print 101 and PAR_A
+
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: python3 -c "print(101)"
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+
+ Esc to cancel · Tab to amend
+
+
+
+
+
+
+

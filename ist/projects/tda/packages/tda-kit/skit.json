@@ -1,0 +1,95 @@
+{
+  "name": "@ist/tda-kit",
+  "version": "0.13.1",
+  "description": "Top-Down Agent kit - Manager/Worker pattern profiles. Self-contained: includes TDA CLIs (itda/isesh/istate/imessenger/ilogsession).",
+  "type": "skit",
+  "pricing": {
+    "price": 0,
+    "currency": "USD",
+    "billing": "one-time"
+  },
+  "dependencies": {
+    "npm": {
+      "@ist/tda": "^0.1.11",
+      "@ist/sesh": "^0.12.0",
+      "@ist/istate": "^0.6.0",
+      "@ist/messenger-cli": "^0.8.2",
+      "@ist/loggable-cli": "^0.2.0"
+    }
+  },
+  "registry": {
+    "@ist": { "group": "microwiseai" }
+  },
+  "files": [
+    "skit.json",
+    "skit.yaml",
+    "profiles/tda-manager.md",
+    "profiles/tda-worker.md",
+    "profiles/reviewer.md",
+    "prompts/when-to-qa.md",
+    "prompts/session-start.md",
+    "prompts/manager-setup.md",
+    "prompts/worker-management.md",
+    "prompts/complete-gate.md",
+    "prompts/worker-strategies.md",
+    "LICENSE"
+  ],
+  "components": {
+    "profiles": [
+      {
+        "name": "tda-manager",
+        "file": "profiles/tda-manager.md",
+        "description": "Manager role - delegates work, monitors workers",
+        "prompts": [
+          "worker-strategies"
+        ]
+      },
+      {
+        "name": "tda-worker",
+        "file": "profiles/tda-worker.md",
+        "description": "Worker role - executes tasks from Manager"
+      },
+      {
+        "name": "reviewer",
+        "file": "profiles/reviewer.md",
+        "description": "Code review specialist (worker role)"
+      }
+    ],
+    "prompts": [
+      {
+        "name": "when-to-qa",
+        "file": "prompts/when-to-qa.md",
+        "description": "QA \ubd84\uc11d \uc694\uccad \ud0c0\uc774\ubc0d \uac00\uc774\ub4dc"
+      },
+      {
+        "name": "session-start",
+        "file": "prompts/session-start.md",
+        "description": "Session start checklist - run at beginning of every session"
+      },
+      {
+        "name": "manager-setup",
+        "file": "prompts/manager-setup.md",
+        "description": "Manager session monitoring setup"
+      },
+      {
+        "name": "worker-management",
+        "file": "prompts/worker-management.md",
+        "description": "Worker creation, task assignment, monitoring guide"
+      },
+      {
+        "name": "complete-gate",
+        "file": "prompts/complete-gate.md",
+        "description": "Quality gate before reporting [COMPLETE] (follows project conventions)"
+      },
+      {
+        "name": "worker-strategies",
+        "file": "prompts/worker-strategies.md",
+        "description": "Worker strategies - multi-brainstorm, parallel, review patterns"
+      }
+    ]
+  },
+  "install": {
+    "profiles": "~/.ist/profiles/",
+    "prompts": "~/.ist/prompts/global/"
+  }
+}

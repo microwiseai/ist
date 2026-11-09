@@ -1,0 +1,10 @@
+# Publish artifact = compiled dist only. Ship types + JS, not sources/config.
+src/
+architecture/
+tsconfig.json
+tsconfig.build.json
+vitest.config.ts
+coverage/
+*.log
+.env
+# dist is intentionally NOT ignored (it is the published surface)

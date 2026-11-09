@@ -1,0 +1,40 @@
+● Steps completed. Ready for next command.
+
+✻ Sautéed for 15s · done 1:22 PM
+
+❯ Next, one tool call per message, no explanations: step3: Bash: python3 -c "print('gamma-done')"   step4: use the Read
+  tool (not Bash) on /etc/hostname
+
+● Bash(python3 -c "print('gamma-done')")
+  ⎿  gamma-done
+
+  Read 1 file (ctrl+o to expand)
+
+● Steps completed.
+
+✻ Crunched for 6s · done 1:24 PM
+
+❯ Now in ONE single message issue TWO parallel tool calls at once: Bash python3 -c "print('par-one')" and Bash python3
+  -c "print('par-two')" && uname -r . No text.
+
+● Bash(python3 -c "print('par-one')")
+  ⎿  Waiting…
+
+● Bash(python3 -c "print('par-two')" && uname -r)
+  ⎿  Waiting…
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ python3 -c "print('par-one')"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: python3 *
+   3. No
+
+ Esc to cancel · Tab to amend
+

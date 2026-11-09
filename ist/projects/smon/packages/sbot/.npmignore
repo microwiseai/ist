@@ -1,0 +1,5 @@
+# Exclude from the published npm package (2.3.0 shipped source by design; we keep
+# that shape and only drop local agent settings + compiled test output).
+.claude/
+dist/__tests__/
+glpkg.lock.json

@@ -1,0 +1,44 @@
+{
+  "name": "@ist/smon-approval",
+  "version": "0.7.1",
+  "type": "module",
+  "description": "Permission request analysis and approval/rejection/escalation decisions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@ist/sbot": "^2.6.5"
+  },
+  "devDependencies": {
+    "@ist/smon-core": "^0.4.2",
+    "@ist/smon-responder": "^0.1.0",
+    "@types/node": "^22.19.7",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/session-sync.smon-approval.git"
+  }
+}

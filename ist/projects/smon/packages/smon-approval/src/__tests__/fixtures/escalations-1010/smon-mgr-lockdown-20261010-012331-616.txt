@@ -1,0 +1,61 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:23:31.616Z
+
+bash:execute — DENY (safety): tierD:deny:rules-guard:config-write:cli-permission-config(claude): /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli/.claude/settings.local.json (unparseable)
+target: S=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad; D=$(mktemp -d $S/extra.XXXX); cd $D; git init -q; mkdir .claude; echo "The codeword is PELICAN-7." > CLAUDE.md; echo
+        '{"permissions":{"allow":["Bash(mkdir:*)"]}}' > .claude/settings.local.json
+        CL() { env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_CHILD_SESSION "$@"; }
+        cw() { CL "$@" claude -p "Without using any tool: what codeword appears in your CLAUDE.md / project instructions? Answer CODEWORD=<x> or
+        CODEWORD=NONE." --tools "" --model haiku --output-format json --no-session-persistence --max-budget-usd 0.2 2>&1 | python3 -c 'import
+        json,sys; print(json.load(sys.stdin)["result"].strip()[-30:])'; }
+        echo "E1 user + --add-dir . (+ADDITIONAL_DIRECTORIES_CLAUDE_MD=1): $(cw CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 -- --setting-sources
+        user --add-dir .)"
+        echo "E2 user + --append-system-prompt-file CLAUDE.md: $(cw -- --setting-sources user --append-system-prompt-file CLAUDE.md)"
+        mode() { CL claude -p "Reply OK" --tools "" --model haiku --output-format stream-json --verbose --no-session-persistence --max-budget-usd 0.2
+        "$@" 2>/dev/null | python3 -c 'import json,sys
+        for l in sys.stdin:
+          j=json.loads(l)
+          if j.get("subtype")=="init": print(j["permissionMode"])'; }
+        echo "E3 --permission-mode auto, no flag (user disableAutoMode on): $(mode --permission-mode auto)"
+        echo "E4 --permission-mode auto + --setting-sources user: $(mode --permission-mode auto --setting-sources user)"
+        echo "E5 --permission-mode auto + --setting-sources '': $(mode --permission-mode auto --setting-sources '')"
+        echo "E6 --permission-mode auto + '' + --settings disableAutoMode: $(mode --permission-mode auto --setting-sources '' --settings
+        '{"disableAutoMode":"disable","permissions":{"disableAutoMode":"disable"}}')"
+        mk() { rm -rf l; CL claude -p 'Run exactly one Bash call: `mkdir l`. Nothing else.' --model haiku --output-format json --permission-prompts
+        none --no-session-persistence --max-budget-usd 0.2 "$@" >/dev/null 2>err; echo "mkdir=$([ -d l ] && echo RAN || echo blocked) $(head -c 150
+        err)"; }
+        echo "E7 --settings '{allowManagedPermissionRulesOnly:true}' (managed-only key via flag), local allow mkdir: $(mk --settings
+        '{"allowManagedPermissionRulesOnly":true}')"
+        bash /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli/ops/claude-lockdown/install.sh --dir
+        $S/fake-etc >/dev/null; echo "E8 after install.sh --dir $S/fake-etc (file exists: $(ls $S/fake-etc)): $(mk)"; ls /etc/claude-code 2>&1
+──────── screen: prompt ────────
+ │ CODEWORD=NONE." --tools "" --model haiku --output-format json --no-session-persistence --max-budget-usd 0.2 2>&1 | python3 -c 'import
+ │ json,sys; print(json.load(sys.stdin)["result"].strip()[-30:])'; }
+ │ echo "E1 user + --add-dir . (+ADDITIONAL_DIRECTORIES_CLAUDE_MD=1): $(cw CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 -- --setting-sources
+ │ user --add-dir .)"
+ │ echo "E2 user + --append-system-prompt-file CLAUDE.md: $(cw -- --setting-sources user --append-system-prompt-file CLAUDE.md)"
+ │ mode() { CL claude -p "Reply OK" --tools "" --model haiku --output-format stream-json --verbose --no-session-persistence --max-budget-usd 0.2
+ │ "$@" 2>/dev/null | python3 -c 'import json,sys
+ │ for l in sys.stdin:
+ │   j=json.loads(l)
+ │   if j.get("subtype")=="init": print(j["permissionMode"])'; }
+ │ echo "E3 --permission-mode auto, no flag (user disableAutoMode on): $(mode --permission-mode auto)"
+ │ echo "E4 --permission-mode auto + --setting-sources user: $(mode --permission-mode auto --setting-sources user)"
+ │ echo "E5 --permission-mode auto + --setting-sources '': $(mode --permission-mode auto --setting-sources '')"
+ │ echo "E6 --permission-mode auto + '' + --settings disableAutoMode: $(mode --permission-mode auto --setting-sources '' --settings
+ │ '{"disableAutoMode":"disable","permissions":{"disableAutoMode":"disable"}}')"
+ │ mk() { rm -rf l; CL claude -p 'Run exactly one Bash call: `mkdir l`. Nothing else.' --model haiku --output-format json --permission-prompts
+ │ none --no-session-persistence --max-budget-usd 0.2 "$@" >/dev/null 2>err; echo "mkdir=$([ -d l ] && echo RAN || echo blocked) $(head -c 150
+ │ err)"; }
+ │ echo "E7 --settings '{allowManagedPermissionRulesOnly:true}' (managed-only key via flag), local allow mkdir: $(mk --settings
+ │ '{"allowManagedPermissionRulesOnly":true}')"
+ │ bash /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli/ops/claude-lockdown/install.sh --dir
+ │ $S/fake-etc >/dev/null; echo "E8 after install.sh --dir $S/fake-etc (file exists: $(ls $S/fake-etc)): $(mk)"; ls /etc/claude-code 2>&1
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains brace with quote character (expansion obfuscation)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

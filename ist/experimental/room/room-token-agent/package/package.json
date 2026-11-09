@@ -1,0 +1,46 @@
+{
+  "name": "@ist/room-token-agent",
+  "version": "0.1.3",
+  "type": "module",
+  "description": "Local CLI token scanner agent — scans Claude/Gemini/Codex token files and pushes to room-token-server",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "room-token-agent": "./dist/cli.js",
+    "room-token-producer": "./dist/producerCli.js"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@ist/claude-token-reader": "^0.2.2",
+    "@ist/codex-token-reader": "^0.1.1",
+    "@ist/gemini-token-reader": "^0.1.1",
+    "@ist/room-types": "^0.1.1",
+    "@ist/token-reader-types": "^0.1.1",
+    "@ist/token-stats-core": "^0.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.18",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/microwiseai/ist.experimental.room.room-token-agent.git"
+  }
+}

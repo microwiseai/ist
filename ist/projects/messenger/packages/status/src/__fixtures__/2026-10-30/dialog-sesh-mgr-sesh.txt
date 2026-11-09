@@ -1,0 +1,33 @@
+  ⎿  csmk csmk
+     default
+  ⎿  Shell cwd was reset to /home/crimson/manager24/workspace-center/integrated-session-tools/projects/sesh/packages/session
+
+● Real tmux: async=csmk, sync=csmk (match); outside tmux → default. Committing and publishing:
+
+● Bash(cd ../core && git add -A && git commit -qm "feat(identity): getCurrentSessionIdAsync via @ist/terminal-backend; deprecate sync getCurrentSessionId
+      (tmux-dip)…)
+  ⎿  Waiting…
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Commit core, dry-run publish
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd ../core && git add -A && git commit -qm "feat(identity): getCurrentSessionIdAsync via @ist/terminal-backend; deprecate sync getCurrentSessionId
+ │ (tmux-dip)
+ │
+ │ Same rule/semantics as the sync form: env order, ist-- strip, any failure/null/empty → 'default',
+ │ 2000ms timeout via TmuxBackendOptions.timeoutMs. display-message argv byte-identical.
+ │ Sync form kept (@deprecated) until consumers (sesh-prompt) move.
+ │
+ │ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && pkgfind remote versions @ist/sesh-core 2>&1 | sed -n 3,5p; glpkg publish beta --bump
+ │ minor --dry-run 2>&1 | grep -E "^\+|✔ Dry|rror"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ This command changes directory before running a version-control command, which can pick up untrusted hooks or repository configuration from the
+ │ target directory. Approve only if you trust it.
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+

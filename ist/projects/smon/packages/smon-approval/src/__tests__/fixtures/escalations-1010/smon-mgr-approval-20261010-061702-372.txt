@@ -1,0 +1,30 @@
+[smon] ESCALATION smon-mgr-approval @ 2026-10-10T06:17:02.372Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target: cd /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-approval/4e60f07e-f456-4229-b819-fca29f64d10e/scratchpad; tmux display -p -t ist--smon-mgr-lockdown '#{pane_height} #{pane_width}';
+        E=~/.ist/smon/escalations/smon-mgr-lockdown-20261010-052626-217.txt; { sed -n 1,502p hist-lockdown.txt; echo "  ⎿  Waiting…"; echo; printf
+        '─%.0s' $(seq 1 146); echo; awk '/^──────── screen/{f=1;next} /^─{10,}$/{f=0} f' $E; } > recon-full.txt; tail -n 110 recon-full.txt >
+        recon.txt; grep -n "Waiting…" recon.txt; for v in /home/user/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/smon-cli/node_modules/@ist/smon-approval/node_modules/@ist/sbot/dist/bashHeader.js
+        /home/user/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/smon-cli/node_modules/@ist/sbot/dist/bashHeader.js; do SB=$v node ex2.mjs
+        recon.txt; done
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-approval/4e60f07e-f456-4229-
+ │ b819-fca29f64d10e/scratchpad; tmux display -p -t ist--smon-mgr-lockdown '#{pane_height} #{pane_width}';
+ │ E=~/.ist/smon/escalations/smon-mgr-lockdown-20261010-052626-217.txt; { sed -n 1,502p hist-lockdown.txt; echo "  ⎿  Waiting…"; echo; printf
+ │ '─%.0s' $(seq 1 146); echo; awk '/^──────── screen/{f=1;next} /^─{10,}$/{f=0} f' $E; } > recon-full.txt; tail -n 110 recon-full.txt >
+ │ recon.txt; grep -n "Waiting…" recon.txt; for v in /home/user/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/smon-cli/node_modules/@ist/s
+ │ mon-approval/node_modules/@ist/sbot/dist/bashHeader.js
+ │ /home/user/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/smon-cli/node_modules/@ist/sbot/dist/bashHeader.js; do SB=$v node ex2.mjs
+ │ recon.txt; done
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains brace with quote character (expansion obfuscation)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

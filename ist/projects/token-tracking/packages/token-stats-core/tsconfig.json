@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "baseUrl": ".",
+    "paths": {
+      "@ist/claude-token-reader": ["../../claude-token-reader/package"],
+      "@ist/codex-token-reader": ["../../codex-token-reader/package"],
+      "@ist/cursor-token-reader": ["../../../experimental/cursor-token-reader/package"],
+      "@ist/gemini-token-reader": ["../../gemini-token-reader/package"],
+      "@ist/token-reader-types": ["../../token-reader-types/package/dist/index.d.ts"]
+    },
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

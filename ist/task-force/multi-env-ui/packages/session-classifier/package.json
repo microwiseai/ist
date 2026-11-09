@@ -1,0 +1,48 @@
+{
+  "name": "@ist/session-classifier",
+  "version": "0.1.1",
+  "description": "Open/Closed pluggable session-role classifier. Resolve a session's role/group/label via registered classifiers and external plugins.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ist",
+    "session",
+    "classifier",
+    "role",
+    "tda",
+    "plugin"
+  ],
+  "author": "Crimson",
+  "license": "SSPL-1.0",
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "vitest": "^4.0.0"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.session-classifier.git"
+  }
+}

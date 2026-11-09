@@ -1,0 +1,53 @@
+{
+  "generatedFor": "@ist/adapters-agy@0.1.2",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:03e27bd8c55364fb89d15e105dad63940b9fb46f0cdfe10028116e0fac9bba87",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-core",
+      "requestedBy": [
+        "@ist/adapters-agy"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.4.3"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/cli-host-agy",
+      "requestedBy": [
+        "@ist/adapters-agy"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.1"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/cli-host-core",
+      "requestedBy": [
+        "@ist/adapters-core",
+        "@ist/cli-host-agy"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.0"
+    }
+  ]
+}

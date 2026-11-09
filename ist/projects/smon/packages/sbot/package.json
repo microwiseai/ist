@@ -1,0 +1,62 @@
+{
+  "name": "@ist/sbot",
+  "version": "2.7.2",
+  "type": "module",
+  "description": "Session permission monitor - watches one session, notifies another",
+  "main": "dist/lib.js",
+  "bin": {
+    "sbot": "dist/index.js"
+  },
+  "exports": {
+    ".": "./dist/lib.js",
+    "./cli": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "tmux",
+    "worker",
+    "session",
+    "auto-approve",
+    "permission"
+  ],
+  "author": "",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@ist/basic-messenger": "^0.3.1",
+    "@ist/terminal-backend": "^0.4.0-beta.1",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0"
+  },
+  "peerDependencies": {
+    "@ist/adapter-claude": "^0.2.0",
+    "@ist/core": "^0.3.1 || ^0.4.0-dev.0"
+  },
+  "peerDependenciesMeta": {
+    "@ist/core": {
+      "optional": true
+    },
+    "@ist/adapter-claude": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@ist/core": "^0.4.0-dev.0",
+    "@types/node": "^20.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.2",
+    "vitest": "^2.0.0"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.session-sync.packages.sbot.git"
+  }
+}

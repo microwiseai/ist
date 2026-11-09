@@ -1,0 +1,44 @@
+{
+  "name": "@ist/connection-config",
+  "version": "0.2.4",
+  "description": "Centralized connection configuration for IST services (DIP: local/saas modes)",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ist",
+    "connection",
+    "config",
+    "websocket"
+  ],
+  "author": "IST",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "typescript": "^5.0.0",
+    "vitest": "^4.0.18"
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.packages.connection-config.git"
+  }
+}

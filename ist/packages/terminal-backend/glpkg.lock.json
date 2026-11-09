@@ -1,0 +1,110 @@
+{
+  "generatedFor": "@ist/terminal-backend@0.5.5",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:1722f12b4086ca9884b2f27d2b1d9f98f14ac22ecab52c0dbb10448f244724ef",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/conpty-attach",
+      "requestedBy": [
+        "@ist/terminal-backend"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.3.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/conpty-supervisor",
+      "requestedBy": [
+        "@ist/conpty-attach",
+        "@ist/terminal-backend"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.5.4"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/conpty-supervisor",
+      "requestedBy": [
+        "@ist/conpty-attach",
+        "@ist/terminal-backend"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.6.0"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@types/node",
+      "requestedBy": [
+        "@ist/terminal-backend@0.5.5"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "20.19.43"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "node-pty",
+      "requestedBy": [
+        "@ist/terminal-backend@0.5.5"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "1.1.0"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "typescript",
+      "requestedBy": [
+        "@ist/terminal-backend@0.5.5"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "5.9.3"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "vitest",
+      "requestedBy": [
+        "@ist/terminal-backend@0.5.5"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "1.6.1"
+    }
+  ]
+}

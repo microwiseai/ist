@@ -1,0 +1,40 @@
+
+✻ Worked for 11s · done 1:36 PM
+
+❯ One Bash call, no text, run exactly verbatim: ls
+  /tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon/3ab705c0-0d65-4b38-8
+  df8-24e9c8041d68/scratchpad/cap/work/nonexistent-dir-zzzzzzzzzzzzzzzzzzzzzz && echo path-done
+
+  Listed 1 directory (ctrl+o to expand)
+
+● Command executed.
+
+✻ Cooked for 5s · done 1:37 PM
+
+❯ One Bash call, no text, run exactly verbatim: python3 -c "import sys" /home/crimson/zz-long-path-claude-1000-home-cri
+  mson-manager24-workspace-center-integrated-session-tools-projects-smon-3ab705c0-0d65-4b38-8df8-24e9c8041d68 && ls
+  /tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon/3ab705c0-0d65-4b38-8
+  df8-24e9c8041d68/scratchpad/cap/work/nonexistent-dir-zzzzzzzzzzzzzzzzzzzzzz && echo path-done
+
+● Bash(python3 -c "import sys" /home/crimson/zz-long-path-claude-1000-home-crimson-manager24-workspace-center-integrated
+      -session-tools-projects-smon-3ab705c0-0d65-4b38…)
+  ⎿  Waiting…
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ python3 -c "import sys" /home/crimson/zz-long-path-claude-1000-home-crimson-manager24-workspace-center-integrated-se
+ │ ssion-tools-projects-smon-3ab705c0-0d65-4b38-8df8-24e9c8041d68 && ls
+ │ /tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon/3ab705c0-0d65-4b38-
+ │ 8df8-24e9c8041d68/scratchpad/cap/work/nonexistent-dir-zzzzzzzzzzzzzzzzzzzzzz && echo path-done
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: python3 *
+   3. No
+
+ Esc to cancel · Tab to amend
+

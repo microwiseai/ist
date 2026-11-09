@@ -1,0 +1,42 @@
+{
+  "name": "@microwiseai/cli-auth",
+  "version": "2.0.7",
+  "description": "IST CLI authentication v2 — Firebase IdP login (loginWithIdP), credentials writer, IST JWT getter",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "ist-auth": "./dist/index.js",
+    "ist": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@microwiseai/identity": "^0.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "author": "Crimson",
+  "license": "SSPL-1.0",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

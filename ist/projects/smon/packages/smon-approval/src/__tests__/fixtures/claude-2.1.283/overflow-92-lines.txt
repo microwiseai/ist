@@ -1,0 +1,35 @@
+   │ echo huge_064
+   │ echo huge_065
+   │ echo huge_066
+   │ echo huge_067
+   │ echo huge_068
+   │ echo huge_069
+   │ echo huge_070
+   │ echo huge_071
+   │ echo huge_072
+   │ echo huge_073
+   │ echo huge_074
+   │ echo huge_075
+   │ echo huge_076
+   │ echo huge_077
+   │ echo huge_078
+   │ echo huge_079
+   │ echo huge_080
+   │ echo huge_081
+   │ echo huge_082
+   │ echo huge_083
+   │ echo huge_084
+   │ echo huge_085
+   │ echo huge_086
+   │ echo huge_087
+   │ echo huge_088
+   │ echo huge_089
+   │ echo HUGE_TAIL_MARKER
+   Run the multi-line command from huge.txt
+ This command requires approval
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: python3 -c "print(7)"
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ Esc to cancel · Tab to amend

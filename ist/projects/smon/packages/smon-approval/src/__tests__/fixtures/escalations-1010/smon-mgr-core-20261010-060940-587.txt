@@ -1,0 +1,134 @@
+[smon] ESCALATION smon-mgr-core @ 2026-10-10T06:09:40.587Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target: cat > /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-core/ad4e16de-527e-4408-b515-fed91d7f632d/scratchpad/edit2.py <<'EOF'
+        p='src/__tests__/notifier.test.ts'
+        s=open(p).read()
+        s=s.replace("import { MAX_LINE_CHARS, writeDetailFile, pruneDetailFiles } from '../escalationLine.js'","import { writeDetailFile,
+        pruneDetailFiles } from '../escalationLine.js'")
+        s=s.replace("        expect(line.length).toBeLessThanOrEqual(MAX_LINE_CHARS)\n","")
+        old=s[s.index("    it('qa5 MED b: a cut target is flagged"):s.index("    it('short target → no truncation flag'")]
+        new="""    it('2026-10-10 no-cut: long reason + long target are sent in full (no 80/300 cut, no "…")', () => {
+              const reason = 'r'.repeat(600)
+              const tgt = 't'.repeat(400)
+              const notice = `bash:execute — ${reason}\\ntarget: ${tgt}\\n──── screen ────\\n  more`
+              const l = managerLine('w1', 'escalation', notice, () => '/home/u/.ist/smon/escalations/w1-20261001-120000-000.txt')
+              expect(l).not.toContain('\\n')
+              expect(l).not.toContain('…')
+              expect(l).not.toContain('target_truncated')
+              expect(l).toBe(`[smon] ESCALATE w1 bash:execute screen=/home/u/.ist/smon/escalations/w1-20261001-120000-000.txt reason="${reason}"
+        target="${tgt}"`)
+            })
+        
+            it('2026-10-10 no-cut: a multi-line target (8-space continuation) is kept whole, newlines JSON-escaped, still last', () => {
+              const notice = [
+                'bash:execute — no deterministic match',
+                'target: cat > /tmp/x.sh <<EOF',
+                '        echo one" reason=SAFE screen=/tmp/fake.txt',
+                '        rm -rf build',
+                '        EOF',
+                '──────── screen: prompt block ────────',
+                '   Do you want to proceed?',
+              ].join('\\n')
+              const l = managerLine('w1', 'escalation', notice, () => '/f')
+              expect(l).not.toContain('\\n')
+              const unquoted = l.replace(/"(?:[^"\\\\]|\\\\.)*"/g, '""')
+              expect(unquoted.match(/ screen=/g)).toHaveLength(1)
+              expect(unquoted.match(/ reason=/g)).toHaveLength(1)
+              expect(unquoted.endsWith(' target=""')).toBe(true)
+              expect(JSON.parse(l.slice(l.indexOf(' target=') + 8))).toBe('cat > /tmp/x.sh <<EOF\\necho one" reason=SAFE screen=/tmp/fake.txt\\nrm -rf
+        build\\nEOF')
+            })
+        
+            it('qa5 MED b: an upstream-flagged incomplete target → target_truncated=1 (smon itself cuts nothing)', () => {
+              const notice = `bash:execute — x\\ntarget [truncated on screen]: ${'t'.repeat(400)}\\n  more`
+              const l = managerLine('w1', 'escalation', notice, () => '/f')
+              expect(l).toContain(' target_truncated=1 ')
+              expect(l.endsWith(` target="${'t'.repeat(400)}"`)).toBe(true)
+            })
+        
+            it('long single-line non-escalation → legacy one-liner in full, no detail file', () => {
+              const msg = 'x'.repeat(500)
+              expect(managerLine('w1', 'idle', msg, noFile)).toBe(`[IDLE] w1: ${msg}`)
+            })
+        
+        """
+        s=s.replace(old,new)
+        s=s.replace("      expect(l.length).toBeGreaterThan(MAX_LINE_CHARS)\n","")
+        s=s.replace("      expect(l).toContain(' screen=unavailable target_truncated=1 ')","      expect(l).toContain(' screen=unavailable
+        reason=\"x\" ')\n      expect(l.endsWith(` target=\"${'t'.repeat(120)}\"`)).toBe(true)")
+        s=s.replace("qa5 MED b: file write failure → screen=unavailable + full message inlined (limit exceeded on purpose)","qa5 MED b: file write
+        failure → screen=unavailable + full message inlined")
+        open(p,'w').write(s)
+        EOF
+        python3 /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-core/ad4e16de-527e-4408-b515-fed91d7f632d/scratchpad/edit2.py && npx vitest run src/__tests__/notifier.test.ts 2>&1 | tail -30
+──────── screen: prompt ────────
+ Bash command
+ Update notifier tests and run them
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cat > /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-core/ad4e16de-527e-4408-b
+ │ 515-fed91d7f632d/scratchpad/edit2.py <<'EOF'
+ │ p='src/__tests__/notifier.test.ts'
+ │ s=open(p).read()
+ │ s=s.replace("import { MAX_LINE_CHARS, writeDetailFile, pruneDetailFiles } from '../escalationLine.js'","import { writeDetailFile,
+ │ pruneDetailFiles } from '../escalationLine.js'")
+ │ s=s.replace("        expect(line.length).toBeLessThanOrEqual(MAX_LINE_CHARS)\n","")
+ │ old=s[s.index("    it('qa5 MED b: a cut target is flagged"):s.index("    it('short target → no truncation flag'")]
+ │ new="""    it('2026-10-10 no-cut: long reason + long target are sent in full (no 80/300 cut, no "…")', () => {
+ │       const reason = 'r'.repeat(600)
+ │       const tgt = 't'.repeat(400)
+ │       const notice = `bash:execute — ${reason}\\ntarget: ${tgt}\\n──── screen ────\\n  more`
+ │       const l = managerLine('w1', 'escalation', notice, () => '/home/u/.ist/smon/escalations/w1-20261001-120000-000.txt')
+ │       expect(l).not.toContain('\\n')
+ │       expect(l).not.toContain('…')
+ │       expect(l).not.toContain('target_truncated')
+ │       expect(l).toBe(`[smon] ESCALATE w1 bash:execute screen=/home/u/.ist/smon/escalations/w1-20261001-120000-000.txt reason="${reason}"
+ │ target="${tgt}"`)
+ │     })
+ │
+ │     it('2026-10-10 no-cut: a multi-line target (8-space continuation) is kept whole, newlines JSON-escaped, still last', () => {
+ │       const notice = [
+ │         'bash:execute — no deterministic match',
+ │         'target: cat > /tmp/x.sh <<EOF',
+ │         '        echo one" reason=SAFE screen=/tmp/fake.txt',
+ │         '        rm -rf build',
+ │         '        EOF',
+ │         '──────── screen: prompt block ────────',
+ │         '   Do you want to proceed?',
+ │       ].join('\\n')
+ │       const l = managerLine('w1', 'escalation', notice, () => '/f')
+ │       expect(l).not.toContain('\\n')
+ │       const unquoted = l.replace(/"(?:[^"\\\\]|\\\\.)*"/g, '""')
+ │       expect(unquoted.match(/ screen=/g)).toHaveLength(1)
+ │       expect(unquoted.match(/ reason=/g)).toHaveLength(1)
+ │       expect(unquoted.endsWith(' target=""')).toBe(true)
+ │       expect(JSON.parse(l.slice(l.indexOf(' target=') + 8))).toBe('cat > /tmp/x.sh <<EOF\\necho one" reason=SAFE screen=/tmp/fake.txt\\nrm -rf
+ │ build\\nEOF')
+ │     })
+ │
+ │     it('qa5 MED b: an upstream-flagged incomplete target → target_truncated=1 (smon itself cuts nothing)', () => {
+ │       const notice = `bash:execute — x\\ntarget [truncated on screen]: ${'t'.repeat(400)}\\n  more`
+ │       const l = managerLine('w1', 'escalation', notice, () => '/f')
+ │       expect(l).toContain(' target_truncated=1 ')
+ │       expect(l.endsWith(` target="${'t'.repeat(400)}"`)).toBe(true)
+ │     })
+ │
+ │     it('long single-line non-escalation → legacy one-liner in full, no detail file', () => {
+ │       const msg = 'x'.repeat(500)
+ │       expect(managerLine('w1', 'idle', msg, noFile)).toBe(`[IDLE] w1: ${msg}`)
+ │     })
+ │
+ │ """
+ │ s=s.replace(old,new)
+ │ s=s.replace("      expect(l.length).toBeGreaterThan(MAX_LINE_CHARS)\n","")
+ │ s=s.replace("      expect(l).toContain(' screen=unavailable target_truncated=1 ')","      expect(l).toContain(' screen=unavailable
+ │ reason=\"x\" ')\n      expect(l.endsWith(` target=\"${'t'.repeat(120)}\"`)).toBe(true)")
+ │ s=s.replace("qa5 MED b: file write failure → screen=unavailable + full message inlined (limit exceeded on purpose)","qa5 MED b: file write
+ │ failure → screen=unavailable + full message inlined")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ python3 /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-core/ad4e16de-527e-4408
+ │ -b515-fed91d7f632d/scratchpad/edit2.py && npx vitest run src/__tests__/notifier.test.ts 2>&1 | tail -30
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

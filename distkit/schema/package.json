@@ -1,0 +1,52 @@
+{
+  "name": "@microwiseai/distkit-schema",
+  "version": "0.5.2",
+  "description": "Shared type SSOT for distkit unified distribution (manifest/lock schema v2). Consumed by snapshot, skit, distkit-core and third-party authors.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "distkit",
+    "schema",
+    "lockfile",
+    "ssot",
+    "manifest"
+  ],
+  "author": "microwiseai",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.7.3",
+    "vitest": "^4.0.18"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/distkit.schema.git"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  }
+}

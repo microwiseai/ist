@@ -1,0 +1,32 @@
+{
+  "name": "@ist/messenger-status",
+  "version": "0.5.4",
+  "description": "Session status detection (waiting, busy, ready) - uses @ist/detector-client",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "test": "vitest run"
+  },
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "@ist/detector-client": "^0.7.1",
+    "@ist/terminal-backend": "^0.5.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.messenger.packages.status.git"
+  }
+}

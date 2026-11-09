@@ -1,0 +1,98 @@
+# Microartic End User License Agreement
+
+Copyright (c) 2026 Microartic Inc. All rights reserved.
+
+This End User License Agreement ("Agreement") is between Microartic Inc. (주식회사 마이크로아틱, "Microartic") and you ("you" or "User"). By installing, running, or otherwise using the Software, or by completing a sign-in or consent step (for example `ist login`), you agree to this Agreement. If you do not agree, do not install or use the Software.
+
+## 1. Definitions
+
+1.1 **"Software"** means the client programs that Microartic distributes through package registries, snapshots (such as `@ist/beta`), or otherwise, in object code and source code form, together with related documentation and updates, as identified by the package that contains this file.
+
+1.2 **"Subscription"** means the right to use the Software and the Server Services under a tier set by Microartic, including free tiers, trials, and paid tiers. The scope of each tier is as published in Microartic's pricing or tier table.
+
+1.3 **"Server Services"** means online services operated by Microartic, such as detection, identity, synchronization, and relay. Server Services are not part of the Software.
+
+1.4 **"Kit"** means an extension package in the skit format (for example prompts, skills, configuration, or code).
+
+## 2. Ownership
+
+2.1 All copyrights and other intellectual property rights in the Software, and **all rights to commercially exploit the Software, belong exclusively to Microartic** (or to its licensors, from whom Microartic holds an exclusive license). This Agreement does not transfer ownership to you. You receive only the license in Section 3.
+
+2.2 The Software may be made available in source form. **Source availability does not make the Software open source.** No open-source license is granted unless a component is expressly marked as such (Section 9).
+
+## 3. License Grant
+
+3.1 **Grant.** Subject to this Agreement, Microartic grants you a limited, non-exclusive, non-transferable, non-sublicensable license to install and use the Software **within the terms and duration of a valid Subscription** (including a free tier or trial).
+
+3.2 **Business use.** You may use the Software for your own purposes, including commercial work. Making the Software itself your product is prohibited by Section 4.
+
+3.3 **Source viewing.** You may read the source code of the Software. You may also modify it and run the modified version in your own environment for learning, debugging, or security review. **You may not distribute modified versions** (Section 4.4).
+
+3.4 **Kits are explicitly permitted.** Anyone, including third-party developers, may develop Kits that work with the Software and **may sell or distribute their own Kits**, including on Microartic's marketplace. The rights in a Kit belong to the Kit's developer, subject to the following:
+- (a) a Kit must not copy or embed any part of the Software;
+- (b) each user of a Kit must hold their own valid Subscription to the Software;
+- (c) sales on Microartic's marketplace are subject to separate marketplace terms.
+
+3.5 **Free components remain Microartic's property.** Components that Microartic provides free of charge are part of the Software and are owned by Microartic. This includes components in free tiers, trials, and default bundles such as `@ist/beta`, and in particular the default Kits `tda-kit`, `smon-kit`, and `messenger-kit`. Providing a component free of charge:
+- is **not** a waiver, abandonment, or transfer of Microartic's ownership, copyright, or commercial rights;
+- does **not** grant an open-source license.
+
+This Agreement, including Sections 2 and 4, applies in full to free components. Microartic may change or end the scope and conditions of free provision (Section 10).
+
+## 4. Restrictions
+
+You must not:
+
+4.1 **Redistribute or resell** — copy and distribute, sell, rent, lease, lend, or sublicense the Software or any part of it to any third party;
+
+4.2 **Offer as a service** — host the Software or provide it as a managed service or SaaS for use by third parties;
+
+4.3 **Circumvent protection** — circumvent, remove, disable, or falsify any technical protection, including license keys, sign-in, Subscription checks, usage limits, or telemetry. Creating or distributing tools that do so is also prohibited;
+
+4.4 **Distribute modified versions** — distribute any modified version of the Software, such as a fork or a patched build;
+
+4.5 **Build paid third-party services on Microartic's servers** — use the Server Services, their APIs, or their outputs to provide a paid service to third parties, unless Microartic gives written permission;
+
+4.6 **Remove notices** — remove or alter any copyright, license, or proprietary notice on the Software;
+
+4.7 **Reverse engineer** — reverse engineer, decompile, or disassemble the Software beyond what applicable law expressly permits. Reading source that Microartic has made available (Section 3.3) is permitted.
+
+## 5. Server Services
+
+Use of the Server Services is governed by **separate Terms of Service and a Privacy Policy**. This Agreement grants no right to use the Server Services. If a Server Service ends or changes and as a result part of the Software stops working, that is not a breach of this Agreement.
+
+## 6. Updates and Data
+
+6.1 Microartic may update the Software. You must apply updates related to security or license checks to continue using the Software.
+
+6.2 The Software may send information needed for license verification and service quality (such as account and license status, software version, and usage information) to Microartic for license verification and service quality, as described in the Privacy Policy.
+
+## 7. Disclaimer and Limitation of Liability
+
+7.1 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, INCLUDING ANY WARRANTY OF FITNESS FOR A PARTICULAR PURPOSE OR THAT THE SOFTWARE IS ERROR-FREE. THIS APPLIES IN PARTICULAR TO FREE TIERS AND TRIALS.
+
+7.2 To the maximum extent permitted by law, Microartic's total liability is limited to the Subscription fees you paid to Microartic in the 12 months before the claim. This limit does not apply to damage caused by Microartic's willful misconduct or gross negligence.
+
+## 8. Term and Termination
+
+8.1 This Agreement remains in effect while your Subscription is valid.
+
+8.2 If you breach this Agreement, Microartic may terminate your license after giving notice. On termination you must stop using the Software and delete all copies.
+
+8.3 Sections 2, 4, 7, and 11 survive termination.
+
+## 9. Open-Source Components
+
+Third-party open-source components included in the Software are governed by their own licenses. So are the components that Microartic publishes under the MIT License (such as glpkg, the skit CLI, and the snapshot CLI). To that extent, those licenses take precedence over this Agreement.
+
+## 10. Changes to this Agreement
+
+Microartic may change this Agreement by giving notice at least 30 days before the change takes effect. Material changes that are adverse to you require your consent.
+
+## 11. Governing Law and Jurisdiction
+
+This Agreement is governed by the laws of the Republic of Korea. The court having jurisdiction over Microartic's head office has exclusive jurisdiction in the first instance.
+
+---
+
+Microartic Inc. (주식회사 마이크로아틱) · contact@microwiseai.com

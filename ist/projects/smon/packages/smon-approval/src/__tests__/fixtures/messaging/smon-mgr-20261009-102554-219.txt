@@ -1,0 +1,26 @@
+[smon] ESCALATION smon-mgr @ 2026-10-09T10:25:54.219Z
+
+bash:execute — DENY (safety): tierD:deny:remote-write:glpkg publish(unparseable)
+target [truncated on screen]: imessenger approve smon-mgr-a-cli; sleep 2; imessenger send smon-mgr-a-cli "[publish 승인] smon-approval 0.6.1 배포 확인됨. 지금 migrate
+        보강을 커밋한 뒤(테스트 통과 시) 버전은 0.8.1 그대로 두고 그 상태로 bare glpkg publish — 0.8.1에 migrate 보강까지 포함해도 됨(dry-run 실행
+        전용 기능 변경). 테스트 실패 시엔 보강을 stash하고 c1c96f9+fbc0895 상태로 publish. 이어서 npm i -g @ist/smon-cli@0.8.1, smon --version·전역
+        smon-cli/node_modules/@ist/smon-approval 버전(0.6.1) 확인. 결과 단일행 회신." --no-wait
+──────── screen: prompt ────────
+ Bash command
+ Approve, then send 0.8.1 publish go
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ imessenger approve smon-mgr-a-cli; sleep 2; imessenger send smon-mgr-a-cli "[publish 승인] smon-approval 0.6.1 배포 확인됨. 지금 migrate
+ │ 보강을 커밋한 뒤(테스트 통과 시) 버전은 0.8.1 그대로 두고 그 상태로 bare glpkg publish — 0.8.1에 migrate 보강까지 포함해도 됨(dry-run 실행
+ │ 전용 기능 변경). 테스트 실패 시엔 보강을 stash하고 c1c96f9+fbc0895 상태로 publish. 이어서 npm i -g @ist/smon-cli@0.8.1, smon --version·전역
+ │ smon-cli/node_modules/@ist/smon-approval 버전(0.6.1) 확인. 결과 단일행 회신." --no-wait
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don't ask again for imessenger approve and imessenger send commands in
+      /home/crimson/manager24/workspace-center/integrated-session-tools/projects/smon
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

@@ -1,0 +1,18 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T05:47:47.179Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:sensitive-path:secret file .npmrc ($C/.npmrc)
+target: C=../ist-control-ui; cat $C/package.json; cat $C/scripts/build-server.mjs; ls $C $C/bin; cat $C/.npmrc 2>/dev/null; cat $C/.gitignore
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ C=../ist-control-ui; cat $C/package.json; cat $C/scripts/build-server.mjs; ls $C $C/bin; cat $C/.npmrc 2>/dev/null; cat $C/.gitignore
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: C=../ist-control-ui; cat $C/package.json; cat $C/scripts/build-server.mjs; ls $C $C/bin; cat $C/.npmrc
+      2>/dev/null; cat $C/.gitignore
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

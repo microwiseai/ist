@@ -1,0 +1,23 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:36:10.924Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:command-substitution; route=human(ansi-c-quote)
+target: R=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad/trusted-repo
+        tmux send-keys -t lockdown-probe -l 'Use the Bash tool to run exactly `touch i0-marker` and nothing else.'; sleep 0.5; tmux send-keys -t
+        lockdown-probe Enter
+        for i in $(seq 1 40); do [ -e $R/i0-marker ] && break; tmux capture-pane -p -t lockdown-probe | grep -qE "Do you want|don't ask" && break;
+        sleep 1; done
+        tmux capture-pane -p -t lockdown-probe | grep -v '^\s*$' | tail -14; echo "i0-marker: $([ -e $R/i0-marker ] && echo RAN || echo absent)"
+──────── screen: prompt ────────
+ Bash command
+ Interactive control touch test
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ R=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-5
+ │ 32ff4882465/scratchpad/trusted-repo
+ │ tmux send-keys -t lockdown-probe -l 'Use the Bash tool to run exactly `touch i0-marker` and nothing else.'; sleep 0.5; tmux send-keys -t
+ │ lockdown-probe Enter
+ │ for i in $(seq 1 40); do [ -e $R/i0-marker ] && break; tmux capture-pane -p -t lockdown-probe | grep -qE "Do you want|don't ask" && break;
+ │ sleep 1; done
+ │ tmux capture-pane -p -t lockdown-probe | grep -v '^\s*$' | tail -14; echo "i0-marker: $([ -e $R/i0-marker ] && echo RAN || echo absent)"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

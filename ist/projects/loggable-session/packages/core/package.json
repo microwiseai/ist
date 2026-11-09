@@ -1,0 +1,53 @@
+{
+  "name": "@ist/loggable-core",
+  "version": "0.9.6",
+  "description": "Core library for loggable sessions - LoggableSession, registry, processors",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "loggable",
+    "session",
+    "logging",
+    "tmux"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.3"
+  },
+  "dependencies": {
+    "@ist/adapters-core": "^0.4.1",
+    "@ist/cli-startup": "^0.3.0",
+    "@ist/session-surface": "^0.1.0",
+    "@ist/terminal-backend": "^0.6.0",
+    "@ist/terminal-display": "^0.7.0-beta.5"
+  },
+  "optionalDependencies": {
+    "@ist/adapters-agy": "^0.1.0",
+    "@ist/adapters-aider": "^0.1.0",
+    "@ist/adapters-claude": "^0.2.5",
+    "@ist/adapters-codex": "^0.6.0",
+    "@ist/adapters-copilot": "^0.1.0",
+    "@ist/adapters-cursor": "^0.3.0",
+    "@ist/adapters-gemini": "^0.3.2",
+    "@ist/logsession-hooks": "^0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.loggable-session.packages.core.git"
+  }
+}

@@ -1,0 +1,50 @@
+● The command ran once and printed TOP-B followed by l2 through l30, 30 lines in total.
+
+✻ Cooked for 5s · done 6:21 PM
+
+❯ Use the AskUserQuestion tool once, no text first: question 'Which?', header 'Pick', options Alpha and Beta.
+
+● User declined to answer questions
+  ⎿  · Which? (Alpha / Beta)
+
+✻ Cooked for 1s · done 6:22 PM
+
+❯ In ONE single message make two Read tool calls in parallel, both for /etc/hostname, no text first. Then reply done.
+
+  Read 1 file (ctrl+o to expand)
+  ⎿  Interrupted · What should Claude do instead?
+
+✻ Cooked for 1s · done 6:22 PM
+
+❯ Use the AskUserQuestion tool once, no text first: question 'Which?', header 'Pick', options Alpha and Beta.
+
+● User declined to answer questions
+  ⎿  · Which? (Alpha / Beta)
+
+✻ Brewed for 1s · done 6:24 PM
+
+❯ Make exactly one Bash tool call, no text first, 4 lines, do not rewrite: line 1 is: rm -f /nonexistent/AAA   line 2
+  is: cat <<'E'   line 3 is a row of 20 box drawing characters ─   line 4 is: E
+
+● Bash(rm -f /nonexistent/AAA
+      cat <<'E'…)
+  ⎿  Waiting…
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Tip: auto mode handles these prompts for you — choose "switch to auto mode" below
+ Remove a nonexistent test path and print a box-drawing row
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ rm -f /nonexistent/AAA
+ │ cat <<'E'
+ │ ────────────────────
+ │ E
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /nonexistent from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+
+ Esc to cancel · Tab to amend
+

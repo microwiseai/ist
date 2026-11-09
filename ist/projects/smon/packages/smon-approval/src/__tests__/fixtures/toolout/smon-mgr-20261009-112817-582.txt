@@ -1,0 +1,37 @@
+[smon] ESCALATION smon-mgr @ 2026-10-09T11:28:17.582Z
+
+Unparseable/unknown permission prompt — smon will NOT auto-approve. Manual check needed.
+──────── screen: prompt ────────
+  ┌───────────────────────────────────┬──────┐
+  │             판정 변화             │ 건수 │
+  ├───────────────────────────────────┼──────┤
+  │ 사람에게 가던 것 → 통과           │ 24   │
+  ├───────────────────────────────────┼──────┤
+  │ 봇에게 가던 것 → 통과             │ 13   │
+  ├───────────────────────────────────┼──────┤
+  │ 사람 → 봇                         │ 6    │
+  ├───────────────────────────────────┼──────┤
+  │ → DENY (approve … 2)              │ 4    │
+  ├───────────────────────────────────┼──────┤
+  │ DENY → 통과 (0.6.3 메시지 수정분) │ 2    │
+  ├───────────────────────────────────┼──────┤
+  │ 메시지 명령 외의 판정 변화        │ 0    │
+  └───────────────────────────────────┴──────┘
+
+  테스트
+  - 1009개 중 1007개 통과, 실패 0입니다.
+  - 새 회귀 테스트 28건은 실제 화면 5개로 만들었습니다.
+
+  설치와 재시작
+  sbot 2.6.3이 나오면 smon-cli 0.8.2, smon-approval 0.6.4와 함께 한 번에 설치하고 데몬을 재시작하겠습니다.
+
+✻ Sautéed for 55s · done 8:27 PM
+
+❯ [IDLE] smon-mgr-a-approval: Ready for input
+
+● Bash(bash /tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon/5636baf1-aea7-4c60-a62a-b9d9e3b7a42f/
+      scratchpad/esc.sh smo…)
+  ⎿     2. Yes, and don’t ask again for: glpkg publish *
+        3. No
+      Esc to cancel · Tab to amend
+────────────────────────

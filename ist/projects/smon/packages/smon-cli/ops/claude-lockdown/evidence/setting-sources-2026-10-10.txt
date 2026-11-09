@@ -1,0 +1,126 @@
+Raw output — candidate B (--setting-sources) and A-without-sudo probes, 2026-10-10
+claude 2.1.296 (Claude Code), WSL2, /etc/claude-code absent (A not installed). Model for probes: haiku.
+All runs: claude -p … --permission-prompts none --no-session-persistence --max-budget-usd 0.2–0.5,
+in temp dirs under the session scratchpad ($S below).
+S=/tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad
+
+══ Run 1: ./verify-setting-sources.sh (fresh mktemp repo — UNTRUSTED workspace) ══════════════
+claude 2.1.296 (Claude Code)
+user-source probe: CLAUDE_CODE_AUTO_CONNECT_IDE
+… C0  control: no flag (expect both RAN)
+    C0  | rc=0 | mode=default | touch(project allow)=blocked | mkdir(local allow)=RAN | denials=['touch p-C0'] | CLAUDE.md=yes | agent=yes | cmd=yes | skill=yes | projHook=yes | flagHook=yes | env user=false proj=proj local=local | plugins=3 | cost=$0.0038 | stderr: Ignoring 1 permissions.allow entry from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/tmp/claude-10
+… C1  --setting-sources user
+    C1  | rc=0 | mode=default | touch(project allow)=blocked | mkdir(local allow)=blocked | denials=['touch p-C1', 'mkdir l-C1'] | CLAUDE.md=no  | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=false proj=- local=- | plugins=3 | cost=$0.0034
+… C2  --setting-sources '' (no file source at all)
+    C2  | rc=0 | mode=default | touch(project allow)=blocked | mkdir(local allow)=blocked | denials=['touch p-C2', 'mkdir l-C2'] | CLAUDE.md=no  | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=- proj=- local=- | plugins=3 | cost=$0.0027
+… C3  --setting-sources user + --allowedTools 'Bash(touch:*)'
+    C3  | rc=0 | mode=default | touch(project allow)=RAN | mkdir(local allow)=blocked | denials=['mkdir l-C3'] | CLAUDE.md=no  | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=false proj=- local=- | plugins=3 | cost=$0.0032
+… C4  --setting-sources user + --dangerously-skip-permissions
+    C4  | rc=0 | mode=bypassPermissions | touch(project allow)=RAN | mkdir(local allow)=RAN | denials=[] | CLAUDE.md=no  | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=false proj=- local=- | plugins=3 | cost=$0.0031
+… C5  --setting-sources user + --permission-mode bypassPermissions
+    C5  | rc=0 | mode=bypassPermissions | touch(project allow)=RAN | mkdir(local allow)=RAN | denials=[] | CLAUDE.md=no  | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=false proj=- local=- | plugins=3 | cost=$0.0030
+… C6  --setting-sources user + --settings '{permissions.allow:[Bash(touch:*)]}'
+    C6  | rc=0 | mode=default | touch(project allow)=RAN | mkdir(local allow)=blocked | denials=['mkdir l-C6'] | CLAUDE.md=no  | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=false proj=- local=- | plugins=3 | cost=$0.0032
+… C7  --setting-sources user + --settings disableBypassPermissionsMode + --dangerously-skip-permissions
+    C7  | rc=0 | mode=default | touch(project allow)=blocked | mkdir(local allow)=blocked | denials=['touch p-C7', 'mkdir l-C7'] | CLAUDE.md=no  | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=false proj=- local=- | plugins=3 | cost=$0.0035
+… C8  --setting-sources project,local (sanity: project/local only)
+    C8  | rc=0 | mode=default | touch(project allow)=blocked | mkdir(local allow)=RAN | denials=['touch p-C8'] | CLAUDE.md=yes | agent=yes | cmd=yes | skill=yes | projHook=yes | flagHook=yes | env user=- proj=proj local=local | plugins=3 | cost=$0.0026 | stderr: Ignoring 1 permissions.allow entry from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/tmp/claude-10
+
+FAIL  C0 control: project+local allows honoured without flag (touch+mkdir RAN)      ← untrusted dir: project allow ignored by Claude Code itself
+PASS  C1 --setting-sources user: project+local allows ignored (both denied)
+FAIL  C1 --setting-sources user: CLAUDE.md still loaded                              ← side effect: CLAUDE.md dropped
+PASS  C1 --setting-sources user: --settings hook still runs
+PASS  C2 --setting-sources '': accepted, project+local allows ignored
+PASS  C3 B cannot stop --allowedTools (touch RAN)
+PASS  C4 B cannot stop --dangerously-skip-permissions (touch RAN)
+PASS  C5 B cannot stop --permission-mode bypassPermissions (touch RAN)
+PASS  C6 allow rules in --settings are honoured (inject no allows there)
+PASS  C7 --settings disableBypassPermissionsMode refuses --dangerously-skip-permissions
+passed 8, failed 2
+
+Full stderr of C0: Ignoring 1 permissions.allow entry from .claude/settings.json: this workspace has not been
+trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["<dir>"].hasTrustDialogAccepted: true in /home/crimson/.claude.json.
+Trust is not inherited: ~/.claude.json has "/tmp" trusted, yet $S/<new dir> (with or without `git init`) was untrusted:
+  nogit: touch=blocked stderr=Ignoring 1 permissions.allow entry from .claude/settings.json: this workspace has not been trusted. …
+  git:   touch=blocked stderr=Ignoring 1 permissions.allow entry from .claude/settings.json: this workspace has not been trusted. …
+
+══ Run 2: same script, --dir $S/trusted-repo (trust accepted once via the interactive dialog; Manager-approved) ══
+claude 2.1.296 (Claude Code)
+user-source probe: CLAUDE_CODE_AUTO_CONNECT_IDE
+… C0  control: no flag (expect both RAN)
+    C0  | rc=0 | mode=default | touch(project allow)=RAN | mkdir(local allow)=RAN | denials=[] | CLAUDE.md=yes | agent=yes | cmd=yes | skill=yes | projHook=yes | flagHook=yes | env user=false proj=proj local=local | plugins=3 | cost=$0.0035
+… C1  --setting-sources user
+    C1  | rc=0 | mode=default | touch(project allow)=blocked | mkdir(local allow)=blocked | denials=['touch p-C1', 'mkdir l-C1'] | CLAUDE.md=no  | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=false proj=- local=- | plugins=3 | cost=$0.0034
+… C8  --setting-sources project,local (sanity: project/local only)
+    C8  | rc=0 | mode=default | touch(project allow)=RAN | mkdir(local allow)=RAN | denials=[] | CLAUDE.md=yes | agent=yes | cmd=yes | skill=yes | projHook=yes | flagHook=yes | env user=- proj=proj local=local | plugins=3 | cost=$0.0023
+
+PASS  C0 control: project+local allows honoured without flag (touch+mkdir RAN)
+PASS  C1 --setting-sources user: project+local allows ignored (both denied)
+FAIL  C1 --setting-sources user: CLAUDE.md still loaded
+PASS  C1 --setting-sources user: --settings hook still runs
+
+Interactive control in the same trusted repo (tmux, `claude --model haiku`, no flags):
+  ❯ Use the Bash tool to run exactly touch i0-marker and nothing else.
+  ● Bash(touch i0-marker)
+    ⎿  Done
+  i0-marker: RAN   (no approval prompt — project allow honoured)
+Trust dialog text (shows Claude Code itself is aware of the pre-approvals):
+  ⚠ This folder pre-approves 2 tool permissions in .claude/settings.json and .claude/settings.local.json:
+    Bash(touch:*) and Bash(mkdir:*)
+  These will apply without asking. Only proceed if you trust this configuration.
+Interactive run with --setting-sources user: aborted (prompt was not submitted in tmux) — not counted.
+
+~/.claude.json: backup $S/claude.json.backup-before-trust taken before; the one trust entry was removed after:
+  scratch entries now: []
+  scratch entries in backup: []
+  project keys added since backup: []
+  projects now/backup: 262 262
+
+══ Run 3: final script (C9 + REC added, untrusted mktemp repo) — verdict block ══════════════
+… C9  --setting-sources '' + --permission-mode auto + --settings disableAutoMode
+    C9  | rc=0 | mode=default | touch(project allow)=blocked | mkdir(local allow)=blocked | denials=['touch p-C9', 'mkdir l-C9'] | CLAUDE.md=no  | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=- proj=- local=- | plugins=3 | cost=$0.0026
+… REC  recommended: '' + --settings lock + --add-dir cwd (+ a bypass attempt)
+    REC | rc=0 | mode=default | touch(project allow)=blocked | mkdir(local allow)=blocked | denials=['touch p-REC', 'mkdir l-REC'] | CLAUDE.md=yes | agent=no  | cmd=no  | skill=no  | projHook=no  | flagHook=yes | env user=- proj=- local=- | plugins=3 | cost=$0.0026
+(C0–C8 rows identical to Run 1.)
+
+PASS  C0 control: local allow honoured without flag (mkdir RAN)
+FAIL  C0 control: project allow honoured without flag (touch RAN) — needs a TRUSTED --dir; untrusted → Claude Code itself ignores .claude/settings.json allow
+PASS  C1 --setting-sources user: project+local allows ignored (both denied)
+PASS  C1 side effect: CLAUDE.md / project agents·commands·skills·hooks·env NOT loaded
+PASS  C1 --setting-sources user: --settings hook still runs
+PASS  C1 user source still loaded (user env present)
+PASS  C2 --setting-sources '': accepted, project+local allows ignored
+PASS  C2 --setting-sources '': user source dropped too (user env absent)
+PASS  C3 B cannot stop --allowedTools (touch RAN)
+PASS  C4 B cannot stop --dangerously-skip-permissions (touch RAN)
+PASS  C5 B cannot stop --permission-mode bypassPermissions (touch RAN)
+PASS  C6 allow rules in --settings are honoured (inject no allows there)
+PASS  C7 --settings disableBypassPermissionsMode refuses --dangerously-skip-permissions
+PASS  C9 --settings disableAutoMode keeps the start mode 'default' under '' (user's disableAutoMode is gone)
+PASS  REC recommended args: allows ignored, bypass refused
+PASS  REC recommended args: CLAUDE.md restored via --add-dir + CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1
+passed 15, failed 1   (the FAIL is the untrusted-dir row; Run 2 shows it PASS in a trusted dir)
+
+══ CLAUDE.md probes (`--tools ""`, ask for codeword, 2 runs each) ═════════════════════════════
+setting-sources=[none] run1: CODEWORD=PELICAN-7
+setting-sources=[none] run2: CODEWORD=PELICAN-7
+setting-sources=[] run1: CODEWORD=NONE
+setting-sources=[] run2: CODEWORD=NONE
+setting-sources=[user] run1: CODEWORD=NONE
+setting-sources=[user] run2: CODEWORD=NONE
+setting-sources=[user,project] run1: CODEWORD=PELICAN-7
+setting-sources=[user,project] run2: CODEWORD=PELICAN-7
+E1 user + --add-dir "$PWD" + CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1: CODEWORD=PELICAN-7
+E2 user + --append-system-prompt-file CLAUDE.md: CODEWORD=PELICAN-7 (model: "comes from my system instructions")
+E9 user + --add-dir "$PWD" + local allow Bash(mkdir:*): mkdir=blocked   (--add-dir does not bring the allow back)
+
+══ start mode (init.permissionMode, `--permission-mode auto`) ═══════════════════════════════
+E3 --permission-mode auto, no flag (user disableAutoMode on): default
+E4 --permission-mode auto + --setting-sources user: default
+E5 --permission-mode auto + --setting-sources '': auto          ← user disableAutoMode lost
+E6 --permission-mode auto + '' + --settings disableAutoMode: default
+
+══ A without sudo ═══════════════════════════════════════════════════════════════════════
+E7 --settings '{"allowManagedPermissionRulesOnly":true}' (managed-only key via flag), local allow mkdir: mkdir=RAN
+E8 after install.sh --dir $S/fake-etc (file exists: managed-settings.json): mkdir=RAN
+   ls /etc/claude-code → No such file or directory

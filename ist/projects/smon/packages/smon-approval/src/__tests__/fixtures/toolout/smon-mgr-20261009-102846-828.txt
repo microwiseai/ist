@@ -1,0 +1,25 @@
+[smon] ESCALATION smon-mgr @ 2026-10-09T10:28:46.828Z
+
+Unparseable/unknown permission prompt — smon will NOT auto-approve. Manual check needed.
+──────── screen: tail 20 (prompt block not found — fallback) ────────
+      atchpad/esc.sh; for w…)
+  ⎿  ## a-cli
+      Do you want to proceed?
+      ❯ 1. Yes
+     … +13 lines (ctrl+o to expand)
+● Bash(bash /tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon/5636baf1-aea7-4c60-a62a-b9d9e3b7a42f/
+      scratchpad/esc.sh smo…)
+  ⎿  ● Bash(npm run build >/dev/null 2>&1; echo $?; cat >
+      │ npm run build >/dev/null 2>&1; echo $?; cat > /tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-proj
+     ects-smon
+● Both are in-repo build/typecheck steps (a-sbot writes a probe script to its own scratchpad), so I'm approving them and then sending a-cli the
+  publish go.
+● Bash(imessenger approve smon-mgr-a-cli; imessenger approve smon-mgr-a-sbot)
+  ⎿  Sent approval '1' to smon-mgr-a-cli
+     Sent approval '1' to smon-mgr-a-sbot
+✶ Concocting… (1m 48s · ↓ 4.5k tokens)
+────────────────────
+❯
+────────────────────
+  ⏸ manual mode on · esc to interrupt · ← for agents                                                                          ◐ medium · /effort
+────────────────────────

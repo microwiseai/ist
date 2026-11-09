@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.log
+architecture/
+.npmrc
+*.tgz
+.test-build/

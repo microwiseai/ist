@@ -1,0 +1,40 @@
+{
+  "name": "@ist/smon-events",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "smon structured data contract - event stream (writer/reader), live snapshot, daemon instance and escalation metadata types + readers (pure leaf, no smon-* deps)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.7",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/session-sync.smon-events.git"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

@@ -1,0 +1,24 @@
+
+[38;5;246m●[39m [1mBash[0m(cd /home/crimson/manager24/workspace-center/other-tools/projects/snapshot
+      echo "=== nested repos ==="; git-nested scan . --include-clean -b 2>&1 | head -20…)
+[38;5;246m  ⎿  Waiting…[39m
+
+[38;5;153m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m [1m[38;5;153mBash command[0m
+
+   cd /home/crimson/manager24/workspace-center/other-tools/projects/snapshot
+   echo "=== nested repos ==="; git-nested scan . --include-clean -b 2>&1 | head -20
+   echo "=== architecture dir ==="; ls -la architecture/ 2>/dev/null | head -30
+   echo "=== core repo git status ==="; cd packages/core; git status -sb 2>&1 | head; echo "remote:"; git remote -v 2>&1 | head -2
+   echo "=== publish method (package.json) ==="; grep -nE "\"name\"|\"version\"|publishConfig|registry|scripts" package.json | head; echo "--- prepublish/release
+   scripts ---"; node -e "const s=require('./package.json').scripts||{}; for(const k in s) if(/pub|release/i.test(k)) console.log(k+': '+s[k])" 2>/dev/null
+   [38;5;246mRecon[39m [38;5;246msnapshot[39m [38;5;246mrepo[39m [38;5;246mstructure,[39m [38;5;246marchitecture[39m [38;5;246mdir,[39m [38;5;246mpublish[39m [38;5;246mmethod[39m
+
+ This command changes directory before running git, which can execute untrusted hooks from the target directory. Approve only if you trust it.
+
+ Do you want to proceed?
+ [38;5;153m❯[39m [38;5;246m1.[39m [38;5;153mYes[39m
+   [38;5;246m2.[39m No
+
+ [38;5;246mEsc[39m [38;5;246mto[39m [38;5;246mcancel[39m [38;5;246m·[39m [38;5;246mTab[39m [38;5;246mto[39m [38;5;246mamend[39m [38;5;246m·[39m [38;5;246mctrl+e[39m [38;5;246mto[39m [38;5;246mexplain[39m
+

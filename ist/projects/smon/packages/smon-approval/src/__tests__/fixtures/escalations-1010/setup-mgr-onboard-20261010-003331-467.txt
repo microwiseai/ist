@@ -1,0 +1,87 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T00:33:31.467Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen, cut at 4000 chars]: methods.detector },""")
+        s=s.replace("""  const jobs = {};
+          let n = 0;""","""  const daemon = { installed: daemonMode !== 'missing', state: daemonMode === 'running' ? 'running' : daemonMode === 'unknown' ? 'unknown' : 'stopped', pid: daemonMode === 'running' ? 4242 : undefined };
+          let daemonPending, daemonLast, pid = 5000;
+          const daemonStatus = () => {
+            const d = providers.detector;
+            const reason = !daemon.installed ? 'detector-agent is not installed' : d.loggedIn === true ? undefined : `Sign in to your IST account
+        first — the agent needs a valid login (${d.summary}).`;
+            const summary = !daemon.installed ? 'detector-agent is not installed' : daemon.state === 'running' ? `Running (PID ${daemon.pid})` : daemon.state === 'stopped' ? 'Stopped' : 'Status unknown — Unrecognized status output: (mock)';
+            return {
+              installed: daemon.installed, state: daemon.state, ...(daemon.state === 'running' ? { pid: daemon.pid } : {}), summary, canStart:
+        !reason,
+              ...(reason ? { blockedReason: reason } : {}), ...(daemon.installed ? { logFile: '/home/you/.ist/logs/detector-agent.log' } : {}), ...(d.loggedIn ? { token: 'valid until 2026-10-30T12:16:35.000Z (in 20d 11h)' } : {}),
+              ...(daemonPending ? { pending: daemonPending } : {}), ...(daemonLast ? { last: { ...daemonLast } } : {}),
+            };
+          };
+          const daemonAction = (action) => new Promise((resolve, reject) => {
+            if (daemonPending) return reject(new Error(`detector-agent ${daemonPending} is already in progress`));
+            const st = daemonStatus();
+            if (!st.installed) return reject(new Error('detector-agent is not installed'));
+            if (action !== 'stop' && !st.canStart) return reject(new Error(st.blockedReason));
+            daemonPending = action;
+            emit({ t: 'daemon', status: daemonStatus() });
+            setTimeout(() => {
+              daemonPending = undefined;
+              let ok = true, message;
+              if (action === 'stop') { message = daemon.state === 'running' ? `Stopped (PID ${daemon.pid}).` : 'Was not running.'; Object.assign(daemon, { state: 'stopped', pid: undefined }); }
+              else if (daemonMode === 'crash') { ok = false; message = `${action === 'start' ? 'Started' : 'Restarted'} (PID ${++pid}). But it is not running now — check /home/you/.ist/logs/detector-agent.log.`; Object.assign(daemon, { state: 'stopped', pid: undefined }); }
+              else if (action === 'start' && daemon.state === 'running') message = 'Already running.';
+              else { Object.assign(daemon, { state: 'running', pid: ++pid }); message = `${action === 'start' ? 'Started' : 'Restarted'} (PID ${pid}).`; }
+              daemonLast = { action, ok, message, at: new Date().toISOString() };
+              const s = daemonStatus();
+              emit({ t: 'daemon', status: s });
+              resolve(s);
+            }, action === 'stop' ? 900 : 1200);
+          });
+          const jobs = {};
+          let n = 0;""")
+        s=s.replace("""    if (ok) Object.assign(p, { loggedIn: true, summary: 'Signed in (mock)' });
+            delete p.jobId;
+            emit({ t: 'job', job: { ...job } });
+            emit({ t: 'provider', status: { ...p } });""","""    if (ok) Object.assign(p, { loggedIn: true, summary: 'Signed in (mock)' });
+            delete p.jobId;
+            emit({ t: 'job', job: { ...job } });
+            emit({ t: 'provider', status: { ...p } });
+            if (job.provider === 'detector') emit({ t: 'daemon', status: daemonStatus() });""")
+        s=s.replace("""    info: () => ({ contract: 'onboard/1', codespaces: false, cwd: '/workspaces/demo', links: [{ id: 'ism', label: 'ISM (ism.microwiseai.com)', url: 'https://ism.microwiseai.com' }], mock: true }),""","""    info: () => ({ contract: 'onboard/1', codespaces: false, cwd: '/workspaces/demo', links: [{ id: 'ism', label: 'ISM (ism.microwiseai.com)', url: 'https://ism.microwiseai.com', hint: 'Sign in on the ISM dashboard (your IST account and subscriptions).' }], mock: true }),""")
+        s=s.replace("""    'controller.open': () =>""","""    'daemon.status': () => daemonStatus(),
+            'daemon.start': () => daemonAction('start'),
+            'daemon.stop': () => daemonAction('stop'),
+            'daemon.restart': () =
+──────── screen: prompt (top not on screen) ────────
+ │ ${pid}).`; }
+ │       daemonLast = { action, ok, message, at: new Date().toISOString() };
+ │       const s = daemonStatus();
+ │       emit({ t: 'daemon', status: s });
+ │       resolve(s);
+ │     }, action === 'stop' ? 900 : 1200);
+ │   });
+ │   const jobs = {};
+ │   let n = 0;""")
+ │ s=s.replace("""    if (ok) Object.assign(p, { loggedIn: true, summary: 'Signed in (mock)' });
+ │     delete p.jobId;
+ │     emit({ t: 'job', job: { ...job } });
+ │     emit({ t: 'provider', status: { ...p } });""","""    if (ok) Object.assign(p, { loggedIn: true, summary: 'Signed in (mock)' });
+ │     delete p.jobId;
+ │     emit({ t: 'job', job: { ...job } });
+ │     emit({ t: 'provider', status: { ...p } });
+ │     if (job.provider === 'detector') emit({ t: 'daemon', status: daemonStatus() });""")
+ │ s=s.replace("""    info: () => ({ contract: 'onboard/1', codespaces: false, cwd: '/workspaces/demo', links: [{ id: 'ism', label: 'ISM
+ │ (ism.microwiseai.com)', url: 'https://ism.microwiseai.com' }], mock: true }),""","""    info: () => ({ contract: 'onboard/1', codespaces:
+ │ false, cwd: '/workspaces/demo', links: [{ id: 'ism', label: 'ISM (ism.microwiseai.com)', url: 'https://ism.microwiseai.com', hint: 'Sign in on
+ │ the ISM dashboard (your IST account and subscriptions).' }], mock: true }),""")
+ │ s=s.replace("""    'controller.open': () =>""","""    'daemon.status': () => daemonStatus(),
+ │     'daemon.start': () => daemonAction('start'),
+ │     'daemon.stop': () => daemonAction('stop'),
+ │     'daemon.restart': () => daemonAction('restart'),
+ │     'controller.open': () =>""")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ node --check web/transport.js && node --check web/app.js && echo ok
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

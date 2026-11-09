@@ -1,0 +1,50 @@
+  lines 2 to 30 are: echo l2 through echo l30, one per line.
+
+● Bash(rm -f /nonexistent/TOPA
+      echo l2…)
+  ⎿  Waiting…
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Tip: auto mode handles these prompts for you — choose "switch to auto mode" below
+ Remove a nonexistent test path, then print l2 through l30
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ rm -f /nonexistent/TOPA
+ │ echo l2
+ │ echo l3
+ │ echo l4
+ │ echo l5
+ │ echo l6
+ │ echo l7
+ │ echo l8
+ │ echo l9
+ │ echo l10
+ │ echo l11
+ │ echo l12
+ │ echo l13
+ │ echo l14
+ │ echo l15
+ │ echo l16
+ │ echo l17
+ │ echo l18
+ │ echo l19
+ │ echo l20
+ │ echo l21
+ │ echo l22
+ │ echo l23
+ │ echo l24
+ │ echo l25
+ │ echo l26
+ │ echo l27
+ │ echo l28
+ │ echo l29
+ │ echo l30
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /nonexistent from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+
+ Esc to cancel · Tab to amend
+

@@ -1,0 +1,52 @@
+[smon] ESCALATION setup-mgr-ctlui @ 2026-10-10T00:29:24.327Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(heredoc:exec:python3)
+target: python3 - <<'EOF'
+        p='test/ist-ui.test.ts'
+        s=open(p).read()
+        s=s.replace("import { buildState, listServers, nodeOk, openers, pickPort } from '../launcher/lib.mjs';","import { buildState, isServerCmdline, listServers, nodeOk, openers, pickPort, serverEntry } from '../launcher/lib.mjs';")
+        old="""  it('listServers drops stale info files (dead pid)', () => {"""
+        s=s.replace(old,"""  it('serverEntry: source checkout → server/cli.ts; installed package (no .ts) → dist/cli.js', () => {
+            const app = mkdtempSync(join(tmpdir(), 'istui-entry-'));
+            assert.equal(serverEntry(app), join(app, 'dist', 'cli.js'));
+            mkdirSync(join(app, 'server'));
+            writeFileSync(join(app, 'server', 'cli.ts'), '');
+            assert.equal(serverEntry(app), join(app, 'server', 'cli.ts'));
+          });
+          it('isServerCmdline: matches the .ts and the bundled server, only with serve', () => { assert.equal(isServerCmdline('node\\0/x/server/cli.ts\\0serve\\0--port\\0 1'), true); assert.equal(isServerCmdline('node\\0/g/lib/node_modules/@ist/ist-control-ui/dist/cli.js\\0serve'), true); assert.equal(isServerCmdline('node\\0/x/dist/cli.js\\0--help'), false);
+            assert.equal(isServerCmdline('vim\\0serve.txt'), false);
+          });
+        """ + old)
+        open(p,'w').write(s)
+        EOF
+        
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ python3 - <<'EOF'
+ │ p='test/ist-ui.test.ts'
+ │ s=open(p).read()
+ │ s=s.replace("import { buildState, listServers, nodeOk, openers, pickPort } from '../launcher/lib.mjs';","import { buildState, isServerCmdline,
+ │ listServers, nodeOk, openers, pickPort, serverEntry } from '../launcher/lib.mjs';")
+ │ old="""  it('listServers drops stale info files (dead pid)', () => {"""
+ │ s=s.replace(old,"""  it('serverEntry: source checkout → server/cli.ts; installed package (no .ts) → dist/cli.js', () => {
+ │     const app = mkdtempSync(join(tmpdir(), 'istui-entry-'));
+ │     assert.equal(serverEntry(app), join(app, 'dist', 'cli.js'));
+ │     mkdirSync(join(app, 'server'));
+ │     writeFileSync(join(app, 'server', 'cli.ts'), '');
+ │     assert.equal(serverEntry(app), join(app, 'server', 'cli.ts'));
+ │   });
+ │   it('isServerCmdline: matches the .ts and the bundled server, only with serve', () => {
+ │     assert.equal(isServerCmdline('node\\0/x/server/cli.ts\\0serve\\0--port\\0 1'), true);
+ │     assert.equal(isServerCmdline('node\\0/g/lib/node_modules/@ist/ist-control-ui/dist/cli.js\\0serve'), true);
+ │     assert.equal(isServerCmdline('node\\0/x/dist/cli.js\\0--help'), false);
+ │     assert.equal(isServerCmdline('vim\\0serve.txt'), false);
+ │   });
+ │ """ + old)
+ │ open(p,'w').write(s)
+ │ EOF
+ │
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

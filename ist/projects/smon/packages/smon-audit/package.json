@@ -1,0 +1,39 @@
+{
+  "name": "@ist/smon-audit",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Session monitor audit - structured JSONL audit logging of smon auto-approval decisions (pure leaf, no smon-* deps)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.7",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/session-sync.smon-audit.git"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

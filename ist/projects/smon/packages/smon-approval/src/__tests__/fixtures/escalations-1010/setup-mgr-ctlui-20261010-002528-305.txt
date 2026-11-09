@@ -1,0 +1,66 @@
+[smon] ESCALATION setup-mgr-ctlui @ 2026-10-10T00:25:28.305Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(heredoc:exec:python3)
+target: python3 - <<'EOF'
+        import re
+        p='launcher/lib.mjs'
+        s=open(p).read()
+        s=s.replace("""export const DEFAULT_PORT = 7788;
+        ""","""export const DEFAULT_PORT = 7788;
+        
+        /**
+         * Server entry. A source checkout runs server/cli.ts (type-stripped by Node, never stale).
+         * An installed package has no .ts (Node won't type-strip under node_modules) and runs the bundle dist/cli.js.
+         */
+        export function serverEntry(app = APP_DIR) {
+          const ts = join(app, 'server', 'cli.ts');
+          return existsSync(ts) ? ts : join(app, 'dist', 'cli.js');
+        }
+        /** does a process command line look like our server? (server/cli.ts or dist/cli.js, `serve`) */
+        export const isServerCmdline = (cmd) => /(server\\/cli\\.ts|dist\\/cli\\.js)/.test(cmd) && cmd.includes('serve');
+        """)
+        s=s.replace("""    return cmd.includes('server/cli.ts') && cmd.includes('serve');""","""    return isServerCmdline(cmd);""") open(p,'w').write(s)
+        p='launcher/main.mjs'
+        s=open(p).read()
+        s=s.replace("import { APP_DIR, buildState, DEFAULT_PORT, listServers, openBrowser, pickPort, uiDir } from './lib.mjs';","import { APP_DIR, buildState, DEFAULT_PORT, listServers, openBrowser, pickPort, serverEntry, uiDir } from './lib.mjs';")
+        assert s.count("join(APP_DIR, 'server', 'cli.ts')")==2
+        s=s.replace("join(APP_DIR, 'server', 'cli.ts')","serverEntry()")
+        open(p,'w').write(s)
+        EOF
+        grep -n "serverEntry\|isServerCmdline" launcher/*.mjs
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ python3 - <<'EOF'
+ │ import re
+ │ p='launcher/lib.mjs'
+ │ s=open(p).read()
+ │ s=s.replace("""export const DEFAULT_PORT = 7788;
+ │ ""","""export const DEFAULT_PORT = 7788;
+ │
+ │ /**
+ │  * Server entry. A source checkout runs server/cli.ts (type-stripped by Node, never stale).
+ │  * An installed package has no .ts (Node won't type-strip under node_modules) and runs the bundle dist/cli.js.
+ │  */
+ │ export function serverEntry(app = APP_DIR) {
+ │   const ts = join(app, 'server', 'cli.ts');
+ │   return existsSync(ts) ? ts : join(app, 'dist', 'cli.js');
+ │ }
+ │ /** does a process command line look like our server? (server/cli.ts or dist/cli.js, `serve`) */
+ │ export const isServerCmdline = (cmd) => /(server\\/cli\\.ts|dist\\/cli\\.js)/.test(cmd) && cmd.includes('serve');
+ │ """)
+ │ s=s.replace("""    return cmd.includes('server/cli.ts') && cmd.includes('serve');""","""    return isServerCmdline(cmd);""")
+ │ open(p,'w').write(s)
+ │ p='launcher/main.mjs'
+ │ s=open(p).read()
+ │ s=s.replace("import { APP_DIR, buildState, DEFAULT_PORT, listServers, openBrowser, pickPort, uiDir } from './lib.mjs';","import { APP_DIR,
+ │ buildState, DEFAULT_PORT, listServers, openBrowser, pickPort, serverEntry, uiDir } from './lib.mjs';")
+ │ assert s.count("join(APP_DIR, 'server', 'cli.ts')")==2
+ │ s=s.replace("join(APP_DIR, 'server', 'cli.ts')","serverEntry()")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ grep -n "serverEntry\|isServerCmdline" launcher/*.mjs
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

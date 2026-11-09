@@ -1,0 +1,41 @@
+{
+  "name": "@ist/istate",
+  "version": "0.6.1",
+  "description": "Scoped JSON state store (session / namespace / global) with sidecar metadata and GC",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "istate": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc && chmod +x dist/cli.js",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "golden": "npm run build && node golden/currentsession.golden.cjs",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "state",
+    "ist",
+    "istate",
+    "cli"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.sesh.state.git"
+  },
+  "dependencies": {
+    "@ist/istate-events": "^0.1.1"
+  }
+}

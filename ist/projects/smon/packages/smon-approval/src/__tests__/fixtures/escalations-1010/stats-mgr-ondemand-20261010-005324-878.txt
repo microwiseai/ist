@@ -1,0 +1,14 @@
+[smon] ESCALATION stats-mgr-ondemand @ 2026-10-10T00:53:24.878Z
+
+bash:execute — DENY (safety): tierD:deny:Dangerous command: git reset --hard origin
+target: P=/home/user/manager24/workspace-center/integrated-session-tools/projects/ist-stats/packages/backend; mkdir -p ~/.ist/prod-stats-collector/retired && git -C $P format-patch -1 03671aa -o ~/.ist/prod-stats-collector/retired/ && git -C $P reset --hard origin/main && git -C $P rev-parse HEAD origin/main && git -C $P status -sb | head -3; ls -la ~/.ist/prod-stats-collector/retired/
+──────── screen: prompt ────────
+ Bash command
+ Save WIP patch and reset to origin/main
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ P=/home/user/manager24/workspace-center/integrated-session-tools/projects/ist-stats/packages/backend; mkdir -p
+ │ ~/.ist/prod-stats-collector/retired && git -C $P format-patch -1 03671aa -o ~/.ist/prod-stats-collector/retired/ && git -C $P reset --hard
+ │ origin/main && git -C $P rev-parse HEAD origin/main && git -C $P status -sb | head -3; ls -la ~/.ist/prod-stats-collector/retired/
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

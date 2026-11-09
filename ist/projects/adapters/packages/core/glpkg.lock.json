@@ -1,0 +1,22 @@
+{
+  "generatedFor": "@ist/adapters-core@0.4.4",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:b55c3323f756734b4e115e9047a0c438e704922adc8515eb98c23d205d4802a0",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/cli-host-core",
+      "requestedBy": [
+        "@ist/adapters-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.1"
+    }
+  ]
+}

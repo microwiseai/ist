@@ -1,0 +1,50 @@
+{
+  "name": "@ist/istate-events",
+  "version": "0.1.1",
+  "description": "istate key-change history log - types + best-effort JSONL writer + tolerant reader for ~/.ist/logs/istate-events (pure leaf, no deps, CommonJS)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "ist",
+    "istate",
+    "history",
+    "event-log"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5.9.3"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.istate.istate-events.git"
+  }
+}

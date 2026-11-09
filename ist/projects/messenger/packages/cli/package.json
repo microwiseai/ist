@@ -1,0 +1,48 @@
+{
+  "name": "@ist/messenger-cli",
+  "version": "0.8.2",
+  "description": "CLI for session-to-session messaging (imessenger)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "bin": {
+    "imessenger": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "test": "tsc && vitest run",
+    "lint": "eslint src"
+  },
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "@ist/basic-messenger": "^0.5.0",
+    "@ist/detector-client": "^0.7.1",
+    "@ist/messenger-status": "^0.5.0",
+    "@ist/send-retry": "^0.5.2"
+  },
+  "glpkg": {
+    "groups": {
+      "microwiseai": [
+        "@ist/basic-messenger"
+      ]
+    },
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.messenger.packages.cli.git"
+  }
+}

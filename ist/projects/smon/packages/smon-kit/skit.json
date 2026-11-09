@@ -1,0 +1,62 @@
+{
+  "name": "@ist/smon-kit",
+  "version": "0.7.0",
+  "description": "Free live session monitoring add-on for @ist/tda-kit - smon watch, auto-approval, troubleshooting.",
+  "type": "skit",
+  "pricing": {
+    "price": 0,
+    "currency": "USD",
+    "billing": "one-time"
+  },
+  "runtime": {
+    "description": "Free: the smon runtime (@ist/smon-cli) is installed alongside so `smon` runs out of the box.",
+    "entitlements": [
+      "@ist/smon-cli",
+      "@ist/smon-core",
+      "@ist/smon-approval"
+    ]
+  },
+  "dependencies": {
+    "npm": {
+      "@ist/smon-cli": "^0.10.6"
+    }
+  },
+  "profilePermissions": {
+    "description": "On install, grant smon execution perms to the TDA manager profile. See PERMISSION-OVERLAY.md.",
+    "tda-manager": [
+      "Bash(smon:*)",
+      "Bash(speek:*)",
+      "Bash(swait:*)"
+    ]
+  },
+  "files": [
+    "skit.json",
+    "PERMISSION-OVERLAY.md",
+    "prompts/smon-usage.md",
+    "prompts/smon-approval.md",
+    "prompts/smon-troubleshoot.md",
+    "LICENSE"
+  ],
+  "components": {
+    "prompts": [
+      {
+        "name": "smon-usage",
+        "file": "prompts/smon-usage.md",
+        "description": "smon watch usage, full option list (0.8.7), waiting-state triage via smon status (judging/escalated/pending/unwatched), strategy guide, self-watch, notify-only, prompts/gatekeeper"
+      },
+      {
+        "name": "smon-approval",
+        "file": "prompts/smon-approval.md",
+        "description": "Auto-approval: smon pass passbook (pass/hold/block, scopes, request, explain), Tier model and built-in protections, per-segment compound checks, strategies, adapters"
+      },
+      {
+        "name": "smon-troubleshoot",
+        "file": "prompts/smon-troubleshoot.md",
+        "description": "Troubleshooting smon: smon status triage, pass explain verdicts, circuit breaker, self-watch/manager guard, expired token, known issues (trust dialog, unparseable prompt)"
+      }
+    ]
+  },
+  "install": {
+    "prompts": "~/.ist/prompts/global/"
+  }
+}

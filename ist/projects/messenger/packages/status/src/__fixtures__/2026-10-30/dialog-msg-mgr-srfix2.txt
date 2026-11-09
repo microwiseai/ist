@@ -1,0 +1,33 @@
+● Bash(sed -n 1,60p CHANGELOG.md; grep -n "version" package.json)
+  ⎿  # Changelog
+
+     ## Unreleased
+     … +58 lines (ctrl+o to expand)
+
+● Bash(python3 - <<'EOF'
+      p='CHANGELOG.md'; s=open(p).read()…)
+  ⎿  Lifecycle scripts included in @ist/send-retry@0.5.0:
+       prepack
+         rm -rf dist && tsc
+     … +13 lines (ctrl+o to expand)
+
+● Bash(sed -i 's/  (char count within max(5, 2%) for codex)\. A large/  (or its char count within max(5, 2%), for a `chars` fold). A large/'
+      CHANGELOG.md; grep -n "for…)
+  ⎿  Waiting…
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Build and run full test suite
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ sed -i 's/  (char count within max(5, 2%) for codex)\. A large/  (or its char count within max(5, 2%), for a `chars` fold). A large/' CHANGELOG.md;
+ │ grep -n "for a \`chars\` fold" CHANGELOG.md; npm run build 2>&1 | tail -3; npx vitest run 2>&1 | grep -E "×|Test Files|Tests |FAIL" | head -20
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ sed command contains operations that require explicit approval (e.g., write commands, execute commands)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: sed *
+   3. No
+
+ Esc to cancel · Tab to amend
+

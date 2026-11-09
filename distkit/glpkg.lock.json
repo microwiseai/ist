@@ -1,0 +1,38 @@
+{
+  "lockVersion": 1,
+  "kind": "resolved-lock",
+  "subset": "all",
+  "source": {
+    "manifest": "package.json",
+    "manifestVersion": "0.1.0",
+    "registry": {},
+    "derivedFrom": "package-lock.json"
+  },
+  "resolvedAt": "2026-08-09T06:15:21.848Z",
+  "members": [
+    {
+      "id": "microwiseai.distkit.schema",
+      "npmName": "@microwiseai/distkit-schema",
+      "gitlabGroup": "microwiseai",
+      "gitlabGroupId": 110834981,
+      "repoCoordinate": {
+        "cloneUrl": "https://gitlab.com/microwiseai/distkit.schema.git",
+        "projectPath": "microwiseai/distkit.schema",
+        "projectId": 85210195
+      },
+      "visibility": "private",
+      "version": "0.2.2",
+      "commitSha": "5c124cf2c256fec22ee838ffc132f94210db56f3",
+      "ref": {
+        "branch": "main",
+        "tag": "v0.2.2",
+        "sha": "5c124cf2c256fec22ee838ffc132f94210db56f3",
+        "dirty": false
+      },
+      "memberType": "npm-lib",
+      "installer": "glpkg",
+      "provenance": "manifest-repository"
+    }
+  ],
+  "edges": []
+}

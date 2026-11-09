@@ -1,0 +1,75 @@
+[
+  {
+    "case": "vscode-integrated-terminal",
+    "isVSCode": true,
+    "confidence": "high",
+    "runningInIntegratedTerminal": true,
+    "vscodeInstalled": true,
+    "signals": {
+      "term_program_vscode": true,
+      "vscode_injection": true,
+      "vscode_ipc_hook_cli": true,
+      "vscode_git_ipc_handle": false,
+      "vscode_pid": false,
+      "vscode_nonce": false,
+      "vscode_cwd": false,
+      "git_askpass_vscode": false,
+      "settings_json": false
+    }
+  },
+  {
+    "case": "leaked-vscode-pid-in-xterm",
+    "isVSCode": true,
+    "confidence": "medium",
+    "runningInIntegratedTerminal": true,
+    "vscodeInstalled": true,
+    "signals": {
+      "term_program_vscode": false,
+      "vscode_injection": false,
+      "vscode_ipc_hook_cli": false,
+      "vscode_git_ipc_handle": false,
+      "vscode_pid": true,
+      "vscode_nonce": false,
+      "vscode_cwd": false,
+      "git_askpass_vscode": false,
+      "settings_json": false
+    }
+  },
+  {
+    "case": "env-stripped-but-installed",
+    "isVSCode": true,
+    "confidence": "low",
+    "runningInIntegratedTerminal": false,
+    "vscodeInstalled": true,
+    "signals": {
+      "term_program_vscode": false,
+      "vscode_injection": false,
+      "vscode_ipc_hook_cli": false,
+      "vscode_git_ipc_handle": false,
+      "vscode_pid": false,
+      "vscode_nonce": false,
+      "vscode_cwd": false,
+      "git_askpass_vscode": false,
+      "settings_json": true
+    },
+    "settingsPath": "/home/crimson/.config/Code/User/settings.json"
+  },
+  {
+    "case": "plain-macos-terminal",
+    "isVSCode": false,
+    "confidence": "none",
+    "runningInIntegratedTerminal": false,
+    "vscodeInstalled": false,
+    "signals": {
+      "term_program_vscode": false,
+      "vscode_injection": false,
+      "vscode_ipc_hook_cli": false,
+      "vscode_git_ipc_handle": false,
+      "vscode_pid": false,
+      "vscode_nonce": false,
+      "vscode_cwd": false,
+      "git_askpass_vscode": false,
+      "settings_json": false
+    }
+  }
+]

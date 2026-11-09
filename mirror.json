@@ -1,0 +1,2619 @@
+{
+  "kind": "mirror-manifest",
+  "manifestVersion": 1,
+  "snapshot": {
+    "name": "@ist/beta",
+    "version": "0.3.0",
+    "source": "snapshot"
+  },
+  "revisionMode": "locked",
+  "generatedAt": "2026-11-09T12:12:57.145Z",
+  "lockResolvedAt": "2026-11-09T12:10:34.812Z",
+  "strippedNamespace": [
+    "microwiseai"
+  ],
+  "excludedDirs": [
+    "dist"
+  ],
+  "repos": [
+    {
+      "path": "distkit",
+      "repo": "https://gitlab.com/microwiseai/distkit",
+      "projectPath": "microwiseai/distkit",
+      "sha": "4d813b6c4232e2053dbc878d2e535279113967e2",
+      "ref": {
+        "tag": "v0.6.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.6.2",
+      "members": [
+        {
+          "name": "@microwiseai/distkit",
+          "version": "0.6.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 85,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "distkit/schema",
+      "repo": "https://gitlab.com/microwiseai/distkit.schema",
+      "projectPath": "microwiseai/distkit.schema",
+      "sha": "5e74ffaec4d634015bddb1c9b897d3398a32327c",
+      "ref": {
+        "tag": "v0.5.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.5.2",
+      "members": [
+        {
+          "name": "@microwiseai/distkit-schema",
+          "version": "0.5.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 14,
+      "excludedIgnored": 0,
+      "nestedIn": "distkit",
+      "warnings": []
+    },
+    {
+      "path": "ist/experimental/conpty-attach",
+      "repo": "https://gitlab.com/microwiseai/ist.experimental.conpty-attach",
+      "projectPath": "microwiseai/ist.experimental.conpty-attach",
+      "sha": "119d8a1cee7ff05ae34b163625d84b3f714b4c85",
+      "ref": {
+        "tag": "v0.3.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.3.1",
+      "members": [
+        {
+          "name": "@ist/conpty-attach",
+          "version": "0.2.2",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/conpty-attach",
+          "version": "0.3.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 29,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/experimental/conpty-supervisor",
+      "repo": "https://gitlab.com/microwiseai/ist.experimental.conpty-supervisor",
+      "projectPath": "microwiseai/ist.experimental.conpty-supervisor",
+      "sha": "029bd99fe10bf5b0504a8a3c1248cb735d7245df",
+      "ref": {
+        "tag": "v0.6.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.6.0",
+      "members": [
+        {
+          "name": "@ist/conpty-supervisor",
+          "version": "0.5.4",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/conpty-supervisor",
+          "version": "0.6.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 52,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/experimental/room/room-token-agent",
+      "repo": "https://gitlab.com/microwiseai/ist.experimental.room.room-token-agent",
+      "projectPath": "microwiseai/ist.experimental.room.room-token-agent",
+      "sha": "3f8ee8bd82d625e362969f4f985b1b3aa4d547b5",
+      "ref": {
+        "tag": "v0.1.3",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.3",
+      "members": [
+        {
+          "name": "@ist/room-token-agent",
+          "version": "0.1.3",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 19,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/experimental/room/room-types",
+      "repo": "https://gitlab.com/microwiseai/ist.experimental.room.room-types",
+      "projectPath": "microwiseai/ist.experimental.room.room-types",
+      "sha": "ae8de155b3ac9a2045849fb52deb6e27fdcb2d13",
+      "ref": {
+        "tag": "v0.1.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.1",
+      "members": [
+        {
+          "name": "@ist/room-types",
+          "version": "0.1.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 13,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/packages/adapter-claude",
+      "repo": "https://gitlab.com/microwiseai/ist.packages.adapter-claude",
+      "projectPath": "microwiseai/ist.packages.adapter-claude",
+      "sha": "6480432014ab59be1d308b97ea9638a0be219ce8",
+      "ref": {
+        "tag": "v0.2.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.2.2",
+      "members": [
+        {
+          "name": "@ist/adapter-claude",
+          "version": "0.2.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 10,
+      "excludedIgnored": 13,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/packages/core",
+      "repo": "https://gitlab.com/microwiseai/ist.packages.core",
+      "projectPath": "microwiseai/ist.packages.core",
+      "sha": "1d282e11f06be1725c25d60b122c84707ade1f57",
+      "ref": {
+        "tag": "v0.4.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.4.0",
+      "members": [
+        {
+          "name": "@ist/core",
+          "version": "0.3.11",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/core",
+          "version": "0.4.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 23,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/packages/session-surface",
+      "repo": "https://gitlab.com/microwiseai/ist.packages.session-surface",
+      "projectPath": "microwiseai/ist.packages.session-surface",
+      "sha": "585273b0f1d7833ca6f0bcac7300455438512a42",
+      "ref": {
+        "tag": null,
+        "branch": "master"
+      },
+      "unpinned": true,
+      "unpinnedReason": "tag-missing",
+      "version": "0.1.0",
+      "members": [
+        {
+          "name": "@ist/session-surface",
+          "version": "0.1.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 18,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/packages/terminal-backend",
+      "repo": "https://gitlab.com/microwiseai/ist.packages.terminal-backend",
+      "projectPath": "microwiseai/ist.packages.terminal-backend",
+      "sha": "8cad9af4936e5e9f22fcba20f3b9a97088f8a765",
+      "ref": {
+        "tag": "v0.6.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.6.0",
+      "members": [
+        {
+          "name": "@ist/terminal-backend",
+          "version": "0.2.1",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/terminal-backend",
+          "version": "0.3.0",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/terminal-backend",
+          "version": "0.4.0",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/terminal-backend",
+          "version": "0.5.5",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/terminal-backend",
+          "version": "0.6.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 82,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/packages/terminal-display",
+      "repo": "https://gitlab.com/microwiseai/ist.packages.terminal-display",
+      "projectPath": "microwiseai/ist.packages.terminal-display",
+      "sha": "0896df3b92fcd5f1d87c64bc57efaac9d6a9a9af",
+      "ref": {
+        "tag": "v0.7.0-beta.5",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.7.0-beta.5",
+      "members": [
+        {
+          "name": "@ist/terminal-display",
+          "version": "0.5.2",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/terminal-display",
+          "version": "0.7.0-beta.4",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/terminal-display",
+          "version": "0.7.0-beta.5",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 34,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/packages/vscode-config",
+      "repo": "https://gitlab.com/microwiseai/ist.packages.vscode-config",
+      "projectPath": "microwiseai/ist.packages.vscode-config",
+      "sha": "86db6200a59f799aedcb3ca9ce051bb0df1871d3",
+      "ref": {
+        "tag": "v0.1.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.1",
+      "members": [
+        {
+          "name": "@ist/vscode-config",
+          "version": "0.1.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 20,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/adapters/packages/agy",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.adapters.packages.agy",
+      "projectPath": "microwiseai/ist.projects.adapters.packages.agy",
+      "sha": "3b8eb7e4e29bfe4d327e497583f15d3df34bad31",
+      "ref": {
+        "tag": "v0.1.3",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.3",
+      "members": [
+        {
+          "name": "@ist/adapters-agy",
+          "version": "0.1.3",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 10,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/adapters/packages/claude",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.adapters.packages.claude",
+      "projectPath": "microwiseai/ist.projects.adapters.packages.claude",
+      "sha": "538a77c1999123483e0c0f57b2818d2a4365631a",
+      "ref": {
+        "tag": "v0.2.6",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.2.6",
+      "members": [
+        {
+          "name": "@ist/adapters-claude",
+          "version": "0.2.6",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 11,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/adapters/packages/codex",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.adapters.packages.codex",
+      "projectPath": "microwiseai/ist.projects.adapters.packages.codex",
+      "sha": "0095886814df824953d494668758625602fd77ca",
+      "ref": {
+        "tag": "v0.6.5",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.6.5",
+      "members": [
+        {
+          "name": "@ist/adapters-codex",
+          "version": "0.6.5",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 14,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/adapters/packages/copilot",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.adapters.packages.copilot",
+      "projectPath": "microwiseai/ist.projects.adapters.packages.copilot",
+      "sha": "045ac6f3fa7352cce63aa2c6da595be87932da1d",
+      "ref": {
+        "tag": "v0.1.4",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.4",
+      "members": [
+        {
+          "name": "@ist/adapters-copilot",
+          "version": "0.1.4",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 16,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/adapters/packages/core",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.adapters.packages.core",
+      "projectPath": "microwiseai/ist.projects.adapters.packages.core",
+      "sha": "665388346b7f9aac854e0da583ac782da7f8d805",
+      "ref": {
+        "tag": "v0.4.5",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.4.5",
+      "members": [
+        {
+          "name": "@ist/adapters-core",
+          "version": "0.4.3",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/adapters-core",
+          "version": "0.4.4",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/adapters-core",
+          "version": "0.4.5",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 20,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/adapters/packages/cursor",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.adapters.packages.cursor",
+      "projectPath": "microwiseai/ist.projects.adapters.packages.cursor",
+      "sha": "c7d5e95b6c769ef22c56cbd3b171aba56bcdb651",
+      "ref": {
+        "tag": null,
+        "branch": "master"
+      },
+      "unpinned": true,
+      "unpinnedReason": "tag-missing",
+      "version": "0.3.0",
+      "members": [
+        {
+          "name": "@ist/adapters-cursor",
+          "version": "0.3.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 8,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/adapters/packages/gemini",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.adapters.packages.gemini",
+      "projectPath": "microwiseai/ist.projects.adapters.packages.gemini",
+      "sha": "cc34e8088bbab03299a946002a5e6b216c29d1be",
+      "ref": {
+        "tag": "v0.3.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.3.2",
+      "members": [
+        {
+          "name": "@ist/adapters-gemini",
+          "version": "0.3.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 6,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/cli-host/packages/agy",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.cli-host.packages.agy",
+      "projectPath": "microwiseai/ist.projects.cli-host.packages.agy",
+      "sha": "4ee7dcd54cd718d0e5023266508409d30a319dca",
+      "ref": {
+        "tag": "v0.1.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.1",
+      "members": [
+        {
+          "name": "@ist/cli-host-agy",
+          "version": "0.1.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 14,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/cli-host/packages/claude",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.cli-host.packages.claude",
+      "projectPath": "microwiseai/ist.projects.cli-host.packages.claude",
+      "sha": "40d697f1983b0b2c3d8a8b8245a94b801230d9a7",
+      "ref": {
+        "tag": "v0.1.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.2",
+      "members": [
+        {
+          "name": "@ist/cli-host-claude",
+          "version": "0.1.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 17,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/cli-host/packages/codex",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.cli-host.packages.codex",
+      "projectPath": "microwiseai/ist.projects.cli-host.packages.codex",
+      "sha": "8e4da14cecc33bdafc5610a43290acfcc77c5831",
+      "ref": {
+        "tag": "v0.1.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.1",
+      "members": [
+        {
+          "name": "@ist/cli-host-codex",
+          "version": "0.1.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 16,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/cli-host/packages/copilot",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.cli-host.packages.copilot",
+      "projectPath": "microwiseai/ist.projects.cli-host.packages.copilot",
+      "sha": "64e5e1f3690ce0c01022d4968c7026f6c4b30bf3",
+      "ref": {
+        "tag": "v0.1.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.2",
+      "members": [
+        {
+          "name": "@ist/cli-host-copilot",
+          "version": "0.1.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 15,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/cli-host/packages/core",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.cli-host.packages.core",
+      "projectPath": "microwiseai/ist.projects.cli-host.packages.core",
+      "sha": "c2bca60a720756c2cbc3a8b4ba717f324627055c",
+      "ref": {
+        "tag": "v0.1.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.1",
+      "members": [
+        {
+          "name": "@ist/cli-host-core",
+          "version": "0.1.0",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/cli-host-core",
+          "version": "0.1.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 22,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/cli-prompt-inject",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.cli-prompt-inject",
+      "projectPath": "microwiseai/ist.projects.cli-prompt-inject",
+      "sha": "3862f212c3d0fd0002e13a090f12a860f28a88a5",
+      "ref": {
+        "tag": "v0.1.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.2",
+      "members": [
+        {
+          "name": "@ist/cli-prompt-inject",
+          "version": "0.1.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 10,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/cli-startup",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.cli-startup",
+      "projectPath": "microwiseai/ist.projects.cli-startup",
+      "sha": "4b0d6d0533c6be84c29798f346779e1d1d858cb6",
+      "ref": {
+        "tag": "v0.3.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.3.1",
+      "members": [
+        {
+          "name": "@ist/cli-startup",
+          "version": "0.2.1",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/cli-startup",
+          "version": "0.3.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 17,
+      "excludedIgnored": 14,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/detectors/packages/claude",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.detectors.packages.claude",
+      "projectPath": "microwiseai/ist.projects.detectors.packages.claude",
+      "sha": "f5c92cb06b926057874057690b9f1405ac76012a",
+      "ref": {
+        "tag": "v0.3.7",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.3.7",
+      "members": [
+        {
+          "name": "@ist/patterns-claude",
+          "version": "0.3.7",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 27,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/detectors/packages/codex",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.detectors.packages.codex",
+      "projectPath": "microwiseai/ist.projects.detectors.packages.codex",
+      "sha": "51c51d75ba46f6c77497a5e8c0ebdfd1b8dbfc26",
+      "ref": {
+        "tag": "v0.5.3",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.5.3",
+      "members": [
+        {
+          "name": "@ist/patterns-codex",
+          "version": "0.5.3",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 9,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/detectors/packages/copilot",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.detectors.packages.copilot",
+      "projectPath": "microwiseai/ist.projects.detectors.packages.copilot",
+      "sha": "eb11db3d5ffd4c5d4eb453a6e3dfb7bbd5b244cf",
+      "ref": {
+        "tag": "v0.2.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.2.0",
+      "members": [
+        {
+          "name": "@ist/patterns-copilot",
+          "version": "0.2.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 12,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/detectors/packages/core",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.detectors.packages.core",
+      "projectPath": "microwiseai/ist.projects.detectors.packages.core",
+      "sha": "dd73b9369174722df2a94238a2d501f9d99b0f43",
+      "ref": {
+        "tag": null,
+        "branch": "master"
+      },
+      "unpinned": true,
+      "unpinnedReason": "tag-missing",
+      "version": "0.5.1",
+      "members": [
+        {
+          "name": "@ist/patterns-core",
+          "version": "0.5.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 8,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/detectors/packages/cursor",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.detectors.packages.cursor",
+      "projectPath": "microwiseai/ist.projects.detectors.packages.cursor",
+      "sha": "984dfe486237caafa3398fbd419bc5d564812367",
+      "ref": {
+        "tag": null,
+        "branch": "master"
+      },
+      "unpinned": true,
+      "unpinnedReason": "tag-missing",
+      "version": "0.3.4",
+      "members": [
+        {
+          "name": "@ist/patterns-cursor",
+          "version": "0.3.4",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 11,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/ist-detector/packages/agent",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.ist-detector.packages.agent",
+      "projectPath": "microwiseai/ist.projects.ist-detector.packages.agent",
+      "sha": "cd8296e477c47d3a41c4b9298c32e197c06cac70",
+      "ref": {
+        "tag": "v0.11.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.11.1",
+      "members": [
+        {
+          "name": "@ist/detector-agent",
+          "version": "0.11.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 48,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/ist-detector/packages/client",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.ist-detector.packages.client",
+      "projectPath": "microwiseai/ist.projects.ist-detector.packages.client",
+      "sha": "4e5e6f3b3d4c93169d63076394297404b8e47660",
+      "ref": {
+        "tag": "v0.7.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.7.1",
+      "members": [
+        {
+          "name": "@ist/detector-client",
+          "version": "0.7.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 13,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/ist-detector/packages/connection-config",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.ist-detector.packages.connection-config",
+      "projectPath": "microwiseai/ist.projects.ist-detector.packages.connection-config",
+      "sha": "fe8520fca0588606a1e54b374ed291b4c5d27b74",
+      "ref": {
+        "tag": "v0.2.4",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.2.4",
+      "members": [
+        {
+          "name": "@ist/connection-config",
+          "version": "0.1.17",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/connection-config",
+          "version": "0.2.4",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 22,
+      "excludedIgnored": 14,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/ist-detector/packages/detector-events",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.ist-detector.packages.detector-events",
+      "projectPath": "microwiseai/ist.projects.ist-detector.packages.detector-events",
+      "sha": "b249e1cda900493e91db659f5985bb4c712fe025",
+      "ref": {
+        "tag": "v0.1.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.0",
+      "members": [
+        {
+          "name": "@ist/detector-events",
+          "version": "0.1.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 16,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/ist-detector/packages/interface",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.ist-detector.packages.interface",
+      "projectPath": "microwiseai/ist.projects.ist-detector.packages.interface",
+      "sha": "dae4ac8ad680533d2e2ed5c0d31fc610698ef873",
+      "ref": {
+        "tag": null,
+        "branch": "main"
+      },
+      "unpinned": true,
+      "unpinnedReason": "tag-missing",
+      "version": "0.4.1",
+      "members": [
+        {
+          "name": "@ist/detector-interface",
+          "version": "0.4.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 12,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/ist-detector/packages/types",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.ist-detector.packages.types",
+      "projectPath": "microwiseai/ist.projects.ist-detector.packages.types",
+      "sha": "8be5767999ecd5264438b9b3bc3a730aab23a9b1",
+      "ref": {
+        "tag": "v0.4.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.4.2",
+      "members": [
+        {
+          "name": "@ist/detection-types",
+          "version": "0.4.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 9,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/ist-identity/packages/cli-auth",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.ist-identity.packages.cli-auth",
+      "projectPath": "microwiseai/ist.projects.ist-identity.packages.cli-auth",
+      "sha": "37ed685eb9fabe8ee240ca457a4bb8e86c58d84c",
+      "ref": {
+        "tag": null,
+        "branch": "master"
+      },
+      "unpinned": true,
+      "unpinnedReason": "tag-missing",
+      "version": "2.0.7",
+      "members": [
+        {
+          "name": "@microwiseai/cli-auth",
+          "version": "2.0.7",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 31,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/ist-identity/packages/identity",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.ist-identity.packages.identity",
+      "projectPath": "microwiseai/ist.projects.ist-identity.packages.identity",
+      "sha": "c8a0c4b81280aec7e9c51ee7e88c5d480edab7d4",
+      "ref": {
+        "tag": "v0.1.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.2",
+      "members": [
+        {
+          "name": "@microwiseai/identity",
+          "version": "0.1.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 12,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/istate/packages/istate",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.istate.packages.istate",
+      "projectPath": "microwiseai/ist.projects.istate.packages.istate",
+      "sha": "0ac1fcf0f36570994218b916eb0a4e719c4ebdef",
+      "ref": {
+        "tag": "v0.6.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.6.1",
+      "members": [
+        {
+          "name": "@ist/istate",
+          "version": "0.6.1",
+          "source": "npm",
+          "checkedOut": true
+        },
+        {
+          "name": "@ist/sesh-state",
+          "version": "0.4.1",
+          "source": "npm",
+          "checkedOut": false
+        }
+      ],
+      "files": 34,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/istate/packages/istate-events",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.istate.packages.istate-events",
+      "projectPath": "microwiseai/ist.projects.istate.packages.istate-events",
+      "sha": "add1d1d3c6aea9e097b78a07ec304634f5d5dd3b",
+      "ref": {
+        "tag": "v0.1.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.1",
+      "members": [
+        {
+          "name": "@ist/istate-events",
+          "version": "0.1.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 14,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/loggable-session/packages/cli",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.loggable-session.packages.cli",
+      "projectPath": "microwiseai/ist.projects.loggable-session.packages.cli",
+      "sha": "1099770dcb117f50d720e1025bc56aeb7dae4c70",
+      "ref": {
+        "tag": "v0.2.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.2.0",
+      "members": [
+        {
+          "name": "@ist/loggable-cli",
+          "version": "0.2.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 15,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/loggable-session/packages/core",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.loggable-session.packages.core",
+      "projectPath": "microwiseai/ist.projects.loggable-session.packages.core",
+      "sha": "e983278341fbe5780b52cca35fc1b36b66978bd3",
+      "ref": {
+        "tag": "v0.9.6",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.9.6",
+      "members": [
+        {
+          "name": "@ist/loggable-core",
+          "version": "0.7.1",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/loggable-core",
+          "version": "0.9.6",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 75,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/loggable-session/packages/sync",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.loggable-session.packages.sync",
+      "projectPath": "microwiseai/ist.projects.loggable-session.packages.sync",
+      "sha": "a167bd2b805e990cda785a60257eeb409d42315e",
+      "ref": {
+        "tag": "v0.2.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.2.0",
+      "members": [
+        {
+          "name": "@ist/loggable-sync",
+          "version": "0.2.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 11,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/loggable-session/packages/tail",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.loggable-session.packages.tail",
+      "projectPath": "microwiseai/ist.projects.loggable-session.packages.tail",
+      "sha": "1a4e5d0e5c948263dd85d7f9a2651e917c1e3bd6",
+      "ref": {
+        "tag": "v0.3.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.3.0",
+      "members": [
+        {
+          "name": "@ist/loggable-tail",
+          "version": "0.3.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 11,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/loggable-session/packages/turn",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.loggable-session.packages.turn",
+      "projectPath": "microwiseai/ist.projects.loggable-session.packages.turn",
+      "sha": "359b665f992ae756acbe9c6f46c6d1b15c77d3f3",
+      "ref": {
+        "tag": "v0.3.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.3.0",
+      "members": [
+        {
+          "name": "@ist/loggable-turn",
+          "version": "0.3.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 11,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/messenger/packages/basic",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.messenger.packages.basic",
+      "projectPath": "microwiseai/ist.projects.messenger.packages.basic",
+      "sha": "89a8db93cae130eed0043f610e5cd149e56a2e9a",
+      "ref": {
+        "tag": "v0.5.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.5.0",
+      "members": [
+        {
+          "name": "@ist/basic-messenger",
+          "version": "0.2.3",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/basic-messenger",
+          "version": "0.3.1",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/basic-messenger",
+          "version": "0.5.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 31,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/messenger/packages/cli",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.messenger.packages.cli",
+      "projectPath": "microwiseai/ist.projects.messenger.packages.cli",
+      "sha": "59a6d1e14d0cf1b1d297dcb486f1a85e116c40e6",
+      "ref": {
+        "tag": "v0.8.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.8.2",
+      "members": [
+        {
+          "name": "@ist/messenger-cli",
+          "version": "0.8.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 50,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/messenger/packages/events",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.messenger.packages.events",
+      "projectPath": "microwiseai/ist.projects.messenger.packages.events",
+      "sha": "cbdb2e964d186086184d206dc765a90992dd35c5",
+      "ref": {
+        "tag": "v0.1.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.0",
+      "members": [
+        {
+          "name": "@ist/messenger-events",
+          "version": "0.1.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 18,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/messenger/packages/inbox",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.messenger.packages.inbox",
+      "projectPath": "microwiseai/ist.projects.messenger.packages.inbox",
+      "sha": "a4828c3ecb8782b1d00df23c206284c4b90f5694",
+      "ref": {
+        "tag": "v0.1.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.2",
+      "members": [
+        {
+          "name": "@ist/messenger-inbox",
+          "version": "0.1.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 11,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/messenger/packages/messenger-kit",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.messenger.packages.messenger-kit",
+      "projectPath": "microwiseai/ist.projects.messenger.packages.messenger-kit",
+      "sha": "ba19bc127eea18489239a9ee95a2a4b2ea927ed4",
+      "ref": {
+        "tag": null,
+        "branch": "master"
+      },
+      "unpinned": true,
+      "unpinnedReason": "tag-missing",
+      "version": "0.4.0",
+      "members": [
+        {
+          "name": "@ist/messenger-kit",
+          "version": "0.4.0",
+          "source": "skit",
+          "checkedOut": true
+        }
+      ],
+      "files": 4,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/messenger/packages/send-retry",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.messenger.packages.send-retry",
+      "projectPath": "microwiseai/ist.projects.messenger.packages.send-retry",
+      "sha": "1a1ff0ca558915ea3c8cf8ba23a6e17433ab4df7",
+      "ref": {
+        "tag": "v0.5.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.5.2",
+      "members": [
+        {
+          "name": "@ist/send-retry",
+          "version": "0.5.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 46,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/messenger/packages/status",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.messenger.packages.status",
+      "projectPath": "microwiseai/ist.projects.messenger.packages.status",
+      "sha": "bb9044346b18a692b7353bb1baad62aabdb479ce",
+      "ref": {
+        "tag": "v0.5.4",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.5.4",
+      "members": [
+        {
+          "name": "@ist/messenger-status",
+          "version": "0.5.4",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 96,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/sesh/packages/cli",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.sesh.packages.cli",
+      "projectPath": "microwiseai/ist.projects.sesh.packages.cli",
+      "sha": "a7657b3f2ec3cc25aa97d1b7cc8ed8a6fbc7df78",
+      "ref": {
+        "tag": "v0.12.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.12.0",
+      "members": [
+        {
+          "name": "@ist/sesh",
+          "version": "0.12.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 27,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/sesh/packages/core",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.sesh.packages.core",
+      "projectPath": "microwiseai/ist.projects.sesh.packages.core",
+      "sha": "c11c22b557bc3a216cfd24650ee64d5d6803f4d1",
+      "ref": {
+        "tag": "v0.6.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.6.0",
+      "members": [
+        {
+          "name": "@ist/sesh-core",
+          "version": "0.2.6",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/sesh-core",
+          "version": "0.6.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 19,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/sesh/packages/prompt",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.sesh.packages.prompt",
+      "projectPath": "microwiseai/ist.projects.sesh.packages.prompt",
+      "sha": "976c571b20a7ecd89902c834484e2d821d65cc9f",
+      "ref": {
+        "tag": "v0.6.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.6.0",
+      "members": [
+        {
+          "name": "@ist/sesh-prompt",
+          "version": "0.6.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 21,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/sesh/packages/session",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.sesh.packages.session",
+      "projectPath": "microwiseai/ist.projects.sesh.packages.session",
+      "sha": "882b29eeb40862c71efc89cd3a0a961f2ad6b8ec",
+      "ref": {
+        "tag": "v0.7.3",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.7.3",
+      "members": [
+        {
+          "name": "@ist/sesh-session",
+          "version": "0.4.3",
+          "source": "npm",
+          "checkedOut": false
+        },
+        {
+          "name": "@ist/sesh-session",
+          "version": "0.7.3",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 39,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/smon/packages/sbot",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.smon.packages.sbot",
+      "projectPath": "microwiseai/ist.projects.smon.packages.sbot",
+      "sha": "8eb05b32bff116ea1685ff2b145f155be486c329",
+      "ref": {
+        "tag": "v2.7.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "2.7.2",
+      "members": [
+        {
+          "name": "@ist/sbot",
+          "version": "2.7.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 114,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/smon/packages/smon-approval",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.smon.packages.smon-approval",
+      "projectPath": "microwiseai/ist.projects.smon.packages.smon-approval",
+      "sha": "dc1997e85095e3367ab3b69d8dcd97c2c935f86c",
+      "ref": {
+        "tag": "v0.7.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.7.1",
+      "members": [
+        {
+          "name": "@ist/smon-approval",
+          "version": "0.7.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 212,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/smon/packages/smon-audit",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.smon.packages.smon-audit",
+      "projectPath": "microwiseai/ist.projects.smon.packages.smon-audit",
+      "sha": "569e44c0b348e337750e15833a8a412de2c36fd2",
+      "ref": {
+        "tag": "v0.2.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.2.0",
+      "members": [
+        {
+          "name": "@ist/smon-audit",
+          "version": "0.2.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 7,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/smon/packages/smon-cli",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.smon.packages.smon-cli",
+      "projectPath": "microwiseai/ist.projects.smon.packages.smon-cli",
+      "sha": "0f035f95398f14c933d2bafb903e1d9aa2eaee94",
+      "ref": {
+        "tag": "v0.10.6",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.10.6",
+      "members": [
+        {
+          "name": "@ist/smon-cli",
+          "version": "0.10.6",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 143,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/smon/packages/smon-core",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.smon.packages.smon-core",
+      "projectPath": "microwiseai/ist.projects.smon.packages.smon-core",
+      "sha": "f3d5bc6c836511372082ef71919f81ad903e24a2",
+      "ref": {
+        "tag": "v0.4.4",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.4.4",
+      "members": [
+        {
+          "name": "@ist/smon-core",
+          "version": "0.4.4",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 74,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/smon/packages/smon-debugger",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.smon.packages.smon-debugger",
+      "projectPath": "microwiseai/ist.projects.smon.packages.smon-debugger",
+      "sha": "94a61f6b8e8bcc38475d660a362b02a66234a055",
+      "ref": {
+        "tag": "v0.1.4",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.4",
+      "members": [
+        {
+          "name": "@ist/smon-debugger",
+          "version": "0.1.4",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 9,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/smon/packages/smon-events",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.smon.packages.smon-events",
+      "projectPath": "microwiseai/ist.projects.smon.packages.smon-events",
+      "sha": "59204c4bde7548b44ed46c88c57cb4474c13d165",
+      "ref": {
+        "tag": "v0.2.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.2.0",
+      "members": [
+        {
+          "name": "@ist/smon-events",
+          "version": "0.2.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 16,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/smon/packages/smon-kit",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.smon.packages.smon-kit",
+      "projectPath": "microwiseai/ist.projects.smon.packages.smon-kit",
+      "sha": "7efb1145912d075d1c3a8c16fafc5634ef374b8e",
+      "ref": {
+        "tag": "v0.7.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.7.0",
+      "members": [
+        {
+          "name": "@ist/smon-kit",
+          "version": "0.7.0",
+          "source": "skit",
+          "checkedOut": true
+        }
+      ],
+      "files": 7,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/tda/packages/cli",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.tda.packages.cli",
+      "projectPath": "microwiseai/ist.projects.tda.packages.cli",
+      "sha": "7e17bad423d0467a43a4313ac94d968642b1e2ba",
+      "ref": {
+        "tag": "v0.1.11",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.11",
+      "members": [
+        {
+          "name": "@ist/tda",
+          "version": "0.1.11",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 30,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/tda/packages/tda-kit",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.tda.packages.tda-kit",
+      "projectPath": "microwiseai/ist.projects.tda.packages.tda-kit",
+      "sha": "ea5a9220e7921c4b4e929e819317ed39fccb6e45",
+      "ref": {
+        "tag": "v0.13.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.13.1",
+      "members": [
+        {
+          "name": "@ist/tda-kit",
+          "version": "0.13.1",
+          "source": "skit",
+          "checkedOut": true
+        }
+      ],
+      "files": 16,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/token-tracking/experimental/cursor-token-reader",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.token-tracking.experimental.cursor-token-reader",
+      "projectPath": "microwiseai/ist.projects.token-tracking.experimental.cursor-token-reader",
+      "sha": "9591be78a05e459c4d704c4fe3ed24aae1a153c4",
+      "ref": {
+        "tag": "v0.1.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.0",
+      "members": [
+        {
+          "name": "@ist/cursor-token-reader",
+          "version": "0.1.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 5,
+      "excludedIgnored": 4,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/token-tracking/packages/claude-token-reader",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.token-tracking.packages.claude-token-reader",
+      "projectPath": "microwiseai/ist.projects.token-tracking.packages.claude-token-reader",
+      "sha": "0d6d5244b5ce4b57b2146c3c73489fb1db70d55d",
+      "ref": {
+        "tag": "v0.2.2",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.2.2",
+      "members": [
+        {
+          "name": "@ist/claude-token-reader",
+          "version": "0.2.2",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 18,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/token-tracking/packages/codex-token-reader",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.token-tracking.packages.codex-token-reader",
+      "projectPath": "microwiseai/ist.projects.token-tracking.packages.codex-token-reader",
+      "sha": "3089500c82e2be277cff4addc5124ec60ff30803",
+      "ref": {
+        "tag": "v0.1.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.1",
+      "members": [
+        {
+          "name": "@ist/codex-token-reader",
+          "version": "0.1.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 7,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/token-tracking/packages/gemini-token-reader",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.token-tracking.packages.gemini-token-reader",
+      "projectPath": "microwiseai/ist.projects.token-tracking.packages.gemini-token-reader",
+      "sha": "15a0fa5f8bd807fd9052761c7bb067959706326d",
+      "ref": {
+        "tag": "v0.1.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.1",
+      "members": [
+        {
+          "name": "@ist/gemini-token-reader",
+          "version": "0.1.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 6,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/token-tracking/packages/token-estimator",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.token-tracking.packages.token-estimator",
+      "projectPath": "microwiseai/ist.projects.token-tracking.packages.token-estimator",
+      "sha": "9f70bbf5b63f34fd0805b8b77a91a4738ef3a962",
+      "ref": {
+        "tag": "v0.1.0",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.0",
+      "members": [
+        {
+          "name": "@ist/token-estimator",
+          "version": "0.1.0",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 3,
+      "excludedIgnored": 4,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/token-tracking/packages/token-reader-types",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.token-tracking.packages.token-reader-types",
+      "projectPath": "microwiseai/ist.projects.token-tracking.packages.token-reader-types",
+      "sha": "7d3ef14c3e783fdce24715d8296385308b1e50e1",
+      "ref": {
+        "tag": "v0.1.1",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.1",
+      "members": [
+        {
+          "name": "@ist/token-reader-types",
+          "version": "0.1.1",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 7,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/projects/token-tracking/packages/token-stats-core",
+      "repo": "https://gitlab.com/microwiseai/ist.projects.token-tracking.packages.token-stats-core",
+      "projectPath": "microwiseai/ist.projects.token-tracking.packages.token-stats-core",
+      "sha": "3a9f06b9e72e811b3c6b6b6fb8b1022ea99f64fb",
+      "ref": {
+        "tag": "v0.1.5",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.5",
+      "members": [
+        {
+          "name": "@ist/token-stats-core",
+          "version": "0.1.5",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 27,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "ist/task-force/multi-env-ui/packages/session-classifier",
+      "repo": "https://gitlab.com/microwiseai/ist.task-force.multi-env-ui.packages.session-classifier",
+      "projectPath": "microwiseai/ist.task-force.multi-env-ui.packages.session-classifier",
+      "sha": "aba8dc53eecfbf9fe55457d94aaac82b47419288",
+      "ref": {
+        "tag": null,
+        "branch": "master"
+      },
+      "unpinned": true,
+      "unpinnedReason": "dev-version",
+      "version": "0.2.0-dev.1790425449431",
+      "members": [
+        {
+          "name": "@ist/session-classifier",
+          "version": "0.2.0-dev.1790425449431",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 19,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    },
+    {
+      "path": "mwd/projects/pkg-suite/projects/skit/packages/skit-cli",
+      "repo": "https://gitlab.com/microwiseai/mwd.projects.pkg-suite.projects.skit.packages.skit-cli",
+      "projectPath": "microwiseai/mwd.projects.pkg-suite.projects.skit.packages.skit-cli",
+      "sha": "c6ef52bdf9ef34e53f792a35bb319e5b7abee668",
+      "ref": {
+        "tag": "v0.1.44",
+        "branch": null
+      },
+      "unpinned": false,
+      "unpinnedReason": null,
+      "version": "0.1.44",
+      "members": [
+        {
+          "name": "@microwiseai/skit",
+          "version": "0.1.44",
+          "source": "npm",
+          "checkedOut": true
+        }
+      ],
+      "files": 74,
+      "excludedIgnored": 0,
+      "nestedIn": null,
+      "warnings": []
+    }
+  ],
+  "members": [
+    {
+      "name": "@ist/adapter-claude",
+      "version": "0.2.2",
+      "source": "npm",
+      "path": "ist/packages/adapter-claude"
+    },
+    {
+      "name": "@ist/adapters-agy",
+      "version": "0.1.3",
+      "source": "npm",
+      "path": "ist/projects/adapters/packages/agy"
+    },
+    {
+      "name": "@ist/adapters-claude",
+      "version": "0.2.6",
+      "source": "npm",
+      "path": "ist/projects/adapters/packages/claude"
+    },
+    {
+      "name": "@ist/adapters-codex",
+      "version": "0.6.5",
+      "source": "npm",
+      "path": "ist/projects/adapters/packages/codex"
+    },
+    {
+      "name": "@ist/adapters-copilot",
+      "version": "0.1.4",
+      "source": "npm",
+      "path": "ist/projects/adapters/packages/copilot"
+    },
+    {
+      "name": "@ist/adapters-core",
+      "version": "0.4.3",
+      "source": "npm",
+      "path": "ist/projects/adapters/packages/core"
+    },
+    {
+      "name": "@ist/adapters-core",
+      "version": "0.4.4",
+      "source": "npm",
+      "path": "ist/projects/adapters/packages/core"
+    },
+    {
+      "name": "@ist/adapters-core",
+      "version": "0.4.5",
+      "source": "npm",
+      "path": "ist/projects/adapters/packages/core"
+    },
+    {
+      "name": "@ist/adapters-cursor",
+      "version": "0.3.0",
+      "source": "npm",
+      "path": "ist/projects/adapters/packages/cursor"
+    },
+    {
+      "name": "@ist/adapters-gemini",
+      "version": "0.3.2",
+      "source": "npm",
+      "path": "ist/projects/adapters/packages/gemini"
+    },
+    {
+      "name": "@ist/basic-messenger",
+      "version": "0.2.3",
+      "source": "npm",
+      "path": "ist/projects/messenger/packages/basic"
+    },
+    {
+      "name": "@ist/basic-messenger",
+      "version": "0.3.1",
+      "source": "npm",
+      "path": "ist/projects/messenger/packages/basic"
+    },
+    {
+      "name": "@ist/basic-messenger",
+      "version": "0.5.0",
+      "source": "npm",
+      "path": "ist/projects/messenger/packages/basic"
+    },
+    {
+      "name": "@ist/claude-token-reader",
+      "version": "0.2.2",
+      "source": "npm",
+      "path": "ist/projects/token-tracking/packages/claude-token-reader"
+    },
+    {
+      "name": "@ist/cli-host-agy",
+      "version": "0.1.1",
+      "source": "npm",
+      "path": "ist/projects/cli-host/packages/agy"
+    },
+    {
+      "name": "@ist/cli-host-claude",
+      "version": "0.1.2",
+      "source": "npm",
+      "path": "ist/projects/cli-host/packages/claude"
+    },
+    {
+      "name": "@ist/cli-host-codex",
+      "version": "0.1.1",
+      "source": "npm",
+      "path": "ist/projects/cli-host/packages/codex"
+    },
+    {
+      "name": "@ist/cli-host-copilot",
+      "version": "0.1.2",
+      "source": "npm",
+      "path": "ist/projects/cli-host/packages/copilot"
+    },
+    {
+      "name": "@ist/cli-host-core",
+      "version": "0.1.0",
+      "source": "npm",
+      "path": "ist/projects/cli-host/packages/core"
+    },
+    {
+      "name": "@ist/cli-host-core",
+      "version": "0.1.1",
+      "source": "npm",
+      "path": "ist/projects/cli-host/packages/core"
+    },
+    {
+      "name": "@ist/cli-prompt-inject",
+      "version": "0.1.2",
+      "source": "npm",
+      "path": "ist/projects/cli-prompt-inject"
+    },
+    {
+      "name": "@ist/cli-startup",
+      "version": "0.2.1",
+      "source": "npm",
+      "path": "ist/projects/cli-startup"
+    },
+    {
+      "name": "@ist/cli-startup",
+      "version": "0.3.1",
+      "source": "npm",
+      "path": "ist/projects/cli-startup"
+    },
+    {
+      "name": "@ist/codex-token-reader",
+      "version": "0.1.1",
+      "source": "npm",
+      "path": "ist/projects/token-tracking/packages/codex-token-reader"
+    },
+    {
+      "name": "@ist/connection-config",
+      "version": "0.1.17",
+      "source": "npm",
+      "path": "ist/projects/ist-detector/packages/connection-config"
+    },
+    {
+      "name": "@ist/connection-config",
+      "version": "0.2.4",
+      "source": "npm",
+      "path": "ist/projects/ist-detector/packages/connection-config"
+    },
+    {
+      "name": "@ist/conpty-attach",
+      "version": "0.2.2",
+      "source": "npm",
+      "path": "ist/experimental/conpty-attach"
+    },
+    {
+      "name": "@ist/conpty-attach",
+      "version": "0.3.1",
+      "source": "npm",
+      "path": "ist/experimental/conpty-attach"
+    },
+    {
+      "name": "@ist/conpty-supervisor",
+      "version": "0.5.4",
+      "source": "npm",
+      "path": "ist/experimental/conpty-supervisor"
+    },
+    {
+      "name": "@ist/conpty-supervisor",
+      "version": "0.6.0",
+      "source": "npm",
+      "path": "ist/experimental/conpty-supervisor"
+    },
+    {
+      "name": "@ist/core",
+      "version": "0.3.11",
+      "source": "npm",
+      "path": "ist/packages/core"
+    },
+    {
+      "name": "@ist/core",
+      "version": "0.4.0",
+      "source": "npm",
+      "path": "ist/packages/core"
+    },
+    {
+      "name": "@ist/cursor-token-reader",
+      "version": "0.1.0",
+      "source": "npm",
+      "path": "ist/projects/token-tracking/experimental/cursor-token-reader"
+    },
+    {
+      "name": "@ist/detection-types",
+      "version": "0.4.2",
+      "source": "npm",
+      "path": "ist/projects/ist-detector/packages/types"
+    },
+    {
+      "name": "@ist/detector-agent",
+      "version": "0.11.1",
+      "source": "npm",
+      "path": "ist/projects/ist-detector/packages/agent"
+    },
+    {
+      "name": "@ist/detector-client",
+      "version": "0.7.1",
+      "source": "npm",
+      "path": "ist/projects/ist-detector/packages/client"
+    },
+    {
+      "name": "@ist/detector-events",
+      "version": "0.1.0",
+      "source": "npm",
+      "path": "ist/projects/ist-detector/packages/detector-events"
+    },
+    {
+      "name": "@ist/detector-interface",
+      "version": "0.4.1",
+      "source": "npm",
+      "path": "ist/projects/ist-detector/packages/interface"
+    },
+    {
+      "name": "@ist/gemini-token-reader",
+      "version": "0.1.1",
+      "source": "npm",
+      "path": "ist/projects/token-tracking/packages/gemini-token-reader"
+    },
+    {
+      "name": "@ist/istate-events",
+      "version": "0.1.1",
+      "source": "npm",
+      "path": "ist/projects/istate/packages/istate-events"
+    },
+    {
+      "name": "@ist/istate",
+      "version": "0.6.1",
+      "source": "npm",
+      "path": "ist/projects/istate/packages/istate"
+    },
+    {
+      "name": "@ist/loggable-cli",
+      "version": "0.2.0",
+      "source": "npm",
+      "path": "ist/projects/loggable-session/packages/cli"
+    },
+    {
+      "name": "@ist/loggable-core",
+      "version": "0.7.1",
+      "source": "npm",
+      "path": "ist/projects/loggable-session/packages/core"
+    },
+    {
+      "name": "@ist/loggable-core",
+      "version": "0.9.6",
+      "source": "npm",
+      "path": "ist/projects/loggable-session/packages/core"
+    },
+    {
+      "name": "@ist/loggable-sync",
+      "version": "0.2.0",
+      "source": "npm",
+      "path": "ist/projects/loggable-session/packages/sync"
+    },
+    {
+      "name": "@ist/loggable-tail",
+      "version": "0.3.0",
+      "source": "npm",
+      "path": "ist/projects/loggable-session/packages/tail"
+    },
+    {
+      "name": "@ist/loggable-turn",
+      "version": "0.3.0",
+      "source": "npm",
+      "path": "ist/projects/loggable-session/packages/turn"
+    },
+    {
+      "name": "@ist/messenger-cli",
+      "version": "0.8.2",
+      "source": "npm",
+      "path": "ist/projects/messenger/packages/cli"
+    },
+    {
+      "name": "@ist/messenger-events",
+      "version": "0.1.0",
+      "source": "npm",
+      "path": "ist/projects/messenger/packages/events"
+    },
+    {
+      "name": "@ist/messenger-inbox",
+      "version": "0.1.2",
+      "source": "npm",
+      "path": "ist/projects/messenger/packages/inbox"
+    },
+    {
+      "name": "@ist/messenger-kit",
+      "version": "0.4.0",
+      "source": "skit",
+      "path": "ist/projects/messenger/packages/messenger-kit"
+    },
+    {
+      "name": "@ist/messenger-status",
+      "version": "0.5.4",
+      "source": "npm",
+      "path": "ist/projects/messenger/packages/status"
+    },
+    {
+      "name": "@ist/patterns-claude",
+      "version": "0.3.7",
+      "source": "npm",
+      "path": "ist/projects/detectors/packages/claude"
+    },
+    {
+      "name": "@ist/patterns-codex",
+      "version": "0.5.3",
+      "source": "npm",
+      "path": "ist/projects/detectors/packages/codex"
+    },
+    {
+      "name": "@ist/patterns-copilot",
+      "version": "0.2.0",
+      "source": "npm",
+      "path": "ist/projects/detectors/packages/copilot"
+    },
+    {
+      "name": "@ist/patterns-core",
+      "version": "0.5.1",
+      "source": "npm",
+      "path": "ist/projects/detectors/packages/core"
+    },
+    {
+      "name": "@ist/patterns-cursor",
+      "version": "0.3.4",
+      "source": "npm",
+      "path": "ist/projects/detectors/packages/cursor"
+    },
+    {
+      "name": "@ist/room-token-agent",
+      "version": "0.1.3",
+      "source": "npm",
+      "path": "ist/experimental/room/room-token-agent"
+    },
+    {
+      "name": "@ist/room-types",
+      "version": "0.1.1",
+      "source": "npm",
+      "path": "ist/experimental/room/room-types"
+    },
+    {
+      "name": "@ist/sbot",
+      "version": "2.7.2",
+      "source": "npm",
+      "path": "ist/projects/smon/packages/sbot"
+    },
+    {
+      "name": "@ist/send-retry",
+      "version": "0.5.2",
+      "source": "npm",
+      "path": "ist/projects/messenger/packages/send-retry"
+    },
+    {
+      "name": "@ist/sesh-core",
+      "version": "0.2.6",
+      "source": "npm",
+      "path": "ist/projects/sesh/packages/core"
+    },
+    {
+      "name": "@ist/sesh-core",
+      "version": "0.6.0",
+      "source": "npm",
+      "path": "ist/projects/sesh/packages/core"
+    },
+    {
+      "name": "@ist/sesh-prompt",
+      "version": "0.6.0",
+      "source": "npm",
+      "path": "ist/projects/sesh/packages/prompt"
+    },
+    {
+      "name": "@ist/sesh-session",
+      "version": "0.4.3",
+      "source": "npm",
+      "path": "ist/projects/sesh/packages/session"
+    },
+    {
+      "name": "@ist/sesh-session",
+      "version": "0.7.3",
+      "source": "npm",
+      "path": "ist/projects/sesh/packages/session"
+    },
+    {
+      "name": "@ist/sesh-state",
+      "version": "0.4.1",
+      "source": "npm",
+      "path": "ist/projects/istate/packages/istate"
+    },
+    {
+      "name": "@ist/sesh",
+      "version": "0.12.0",
+      "source": "npm",
+      "path": "ist/projects/sesh/packages/cli"
+    },
+    {
+      "name": "@ist/session-classifier",
+      "version": "0.2.0-dev.1790425449431",
+      "source": "npm",
+      "path": "ist/task-force/multi-env-ui/packages/session-classifier"
+    },
+    {
+      "name": "@ist/session-surface",
+      "version": "0.1.0",
+      "source": "npm",
+      "path": "ist/packages/session-surface"
+    },
+    {
+      "name": "@ist/smon-approval",
+      "version": "0.7.1",
+      "source": "npm",
+      "path": "ist/projects/smon/packages/smon-approval"
+    },
+    {
+      "name": "@ist/smon-audit",
+      "version": "0.2.0",
+      "source": "npm",
+      "path": "ist/projects/smon/packages/smon-audit"
+    },
+    {
+      "name": "@ist/smon-cli",
+      "version": "0.10.6",
+      "source": "npm",
+      "path": "ist/projects/smon/packages/smon-cli"
+    },
+    {
+      "name": "@ist/smon-core",
+      "version": "0.4.4",
+      "source": "npm",
+      "path": "ist/projects/smon/packages/smon-core"
+    },
+    {
+      "name": "@ist/smon-debugger",
+      "version": "0.1.4",
+      "source": "npm",
+      "path": "ist/projects/smon/packages/smon-debugger"
+    },
+    {
+      "name": "@ist/smon-events",
+      "version": "0.2.0",
+      "source": "npm",
+      "path": "ist/projects/smon/packages/smon-events"
+    },
+    {
+      "name": "@ist/smon-kit",
+      "version": "0.7.0",
+      "source": "skit",
+      "path": "ist/projects/smon/packages/smon-kit"
+    },
+    {
+      "name": "@ist/tda-kit",
+      "version": "0.13.1",
+      "source": "skit",
+      "path": "ist/projects/tda/packages/tda-kit"
+    },
+    {
+      "name": "@ist/tda",
+      "version": "0.1.11",
+      "source": "npm",
+      "path": "ist/projects/tda/packages/cli"
+    },
+    {
+      "name": "@ist/terminal-backend",
+      "version": "0.2.1",
+      "source": "npm",
+      "path": "ist/packages/terminal-backend"
+    },
+    {
+      "name": "@ist/terminal-backend",
+      "version": "0.3.0",
+      "source": "npm",
+      "path": "ist/packages/terminal-backend"
+    },
+    {
+      "name": "@ist/terminal-backend",
+      "version": "0.4.0",
+      "source": "npm",
+      "path": "ist/packages/terminal-backend"
+    },
+    {
+      "name": "@ist/terminal-backend",
+      "version": "0.5.5",
+      "source": "npm",
+      "path": "ist/packages/terminal-backend"
+    },
+    {
+      "name": "@ist/terminal-backend",
+      "version": "0.6.0",
+      "source": "npm",
+      "path": "ist/packages/terminal-backend"
+    },
+    {
+      "name": "@ist/terminal-display",
+      "version": "0.5.2",
+      "source": "npm",
+      "path": "ist/packages/terminal-display"
+    },
+    {
+      "name": "@ist/terminal-display",
+      "version": "0.7.0-beta.4",
+      "source": "npm",
+      "path": "ist/packages/terminal-display"
+    },
+    {
+      "name": "@ist/terminal-display",
+      "version": "0.7.0-beta.5",
+      "source": "npm",
+      "path": "ist/packages/terminal-display"
+    },
+    {
+      "name": "@ist/token-estimator",
+      "version": "0.1.0",
+      "source": "npm",
+      "path": "ist/projects/token-tracking/packages/token-estimator"
+    },
+    {
+      "name": "@ist/token-reader-types",
+      "version": "0.1.1",
+      "source": "npm",
+      "path": "ist/projects/token-tracking/packages/token-reader-types"
+    },
+    {
+      "name": "@ist/token-stats-core",
+      "version": "0.1.5",
+      "source": "npm",
+      "path": "ist/projects/token-tracking/packages/token-stats-core"
+    },
+    {
+      "name": "@ist/vscode-config",
+      "version": "0.1.1",
+      "source": "npm",
+      "path": "ist/packages/vscode-config"
+    },
+    {
+      "name": "@microwiseai/cli-auth",
+      "version": "2.0.7",
+      "source": "npm",
+      "path": "ist/projects/ist-identity/packages/cli-auth"
+    },
+    {
+      "name": "@microwiseai/distkit-schema",
+      "version": "0.5.2",
+      "source": "npm",
+      "path": "distkit/schema"
+    },
+    {
+      "name": "@microwiseai/distkit",
+      "version": "0.6.2",
+      "source": "npm",
+      "path": "distkit"
+    },
+    {
+      "name": "@microwiseai/identity",
+      "version": "0.1.2",
+      "source": "npm",
+      "path": "ist/projects/ist-identity/packages/identity"
+    },
+    {
+      "name": "@microwiseai/skit",
+      "version": "0.1.44",
+      "source": "npm",
+      "path": "mwd/projects/pkg-suite/projects/skit/packages/skit-cli"
+    }
+  ],
+  "notIncluded": []
+}

@@ -1,0 +1,24 @@
+[38;5;231m●[39m 각 패키지가 독립 repo군요. prereq 체크는 [38;5;153msetup-cli[39m에 있을 텐데 아까 안 잡혔으니 다른 문자열로 다시 찾을게요.
+
+[38;5;246m●[39m [1mBash[0m(cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-setup/packages/setup-cli
+      echo "=== repo ==="; git log --oneline -3 2>&1 | head…)
+[38;5;246m  ⎿  Waiting…[39m
+
+[38;5;153m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m [1m[38;5;153mBash command[0m
+
+   cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-setup/packages/setup-cli
+   echo "=== repo ==="; git log --oneline -3 2>&1 | head; echo "ver:"; node -e "console.log(require('./package.json').version)" 2>/dev/null
+   echo "=== grep prereq-related ==="
+   grep -rniE "prerequisit|IST Credential|tmux|Claude Code|credentials|required by|authenticated|isLoggedIn|getToken|getProxyAuthToken|IST_SESSION_TOKEN" src
+   2>/dev/null | grep -viE "test|\.spec\." | head -40
+   [38;5;246mGrep[39m [38;5;246msetup-cli[39m [38;5;246msource[39m [38;5;246mfor[39m [38;5;246mprereq[39m [38;5;246mcheck[39m
+
+ This command changes directory before running git, which can execute untrusted hooks from the target directory. Approve only if you trust it.
+
+ Do you want to proceed?
+ [38;5;153m❯[39m [38;5;246m1.[39m [38;5;153mYes[39m
+   [38;5;246m2.[39m No
+
+ [38;5;246mEsc[39m [38;5;246mto[39m [38;5;246mcancel[39m [38;5;246m·[39m [38;5;246mTab[39m [38;5;246mto[39m [38;5;246mamend[39m [38;5;246m·[39m [38;5;246mctrl+e[39m [38;5;246mto[39m [38;5;246mexplain[39m
+

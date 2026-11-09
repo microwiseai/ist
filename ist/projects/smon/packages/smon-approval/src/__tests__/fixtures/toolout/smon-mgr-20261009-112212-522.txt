@@ -1,0 +1,25 @@
+[smon] ESCALATION smon-mgr @ 2026-10-09T11:22:12.522Z
+
+Unparseable/unknown permission prompt — smon will NOT auto-approve. Manual check needed.
+──────── screen: tail 20 (prompt block not found — fallback) ────────
+  ⎿  Cannot send: session 'smon-mgr-a-ops' is waiting for permission (screen: esc-footer)
+       Use 'imessenger approve' to answer the pending prompt first
+     Sent to smon-mgr-a-cli
+● Bash(bash /tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon/5636baf1-aea7-4c60-a62a-b9d9e3b7a42f/
+      scratchpad/esc.sh smo…)
+  ⎿   This command requires approval
+      Do you want to proceed?
+      ❯ 1. Yes
+     … +5 lines (ctrl+o to expand)
+❯ [smon] ESCALATE smon-mgr-a-ops bash:execute screen=/home/crimson/.ist/smon/escalations/smon-mgr-a-ops-20261009-112052-423.txt
+  target_truncated=1 reason="human review required (bot not consulted): tierD:no-mat…" target="ls -la ~/.ist/profiles 2>/dev/null; grep -rnE
+  'permissionMode|acceptEdits|bypas…"
+❯ [smon] ESCALATE smon-mgr-a-ops bash:execute screen=/home/crimson/.ist/smon/escalations/smon-mgr-a-ops-20261009-112053-114.txt
+  target_truncated=1 reason="human review required (bot not consulted): tierD:no-mat…" target="ls -la ~/.ist/profiles 2>/dev/null; grep -rnE
+  'permissionMode|acceptEdits|bypas…"
+✽ Manifesting… (42s · ↓ 2.2k tokens)
+────────────────────
+❯
+────────────────────
+  ⏸ manual mode on · esc to interrupt · ← for agents                                                                          ◐ medium · /effort
+────────────────────────

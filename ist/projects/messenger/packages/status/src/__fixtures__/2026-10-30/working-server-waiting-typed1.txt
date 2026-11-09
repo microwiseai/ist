@@ -1,0 +1,33 @@
+
+● Bash(S=/tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-messenger/b3056815-d73c-4278-8b3d-4e7ad9fce188/scrat
+      chpad; M=$(npm…)
+  ⎿  win-dev server= idle screen= esc-footer ::       /home/crimson/manager24/workspace-center/integrated-session-tools/experimental/win-d |    3. N
+     o |  Esc to cancel · Tab to amend
+     smon-mgr-dip-approval server= active screen= esc-footer ::       /home/crimson/manager24/workspace-center/integrated-session-tools/projects/smo
+     … +15 lines (ctrl+o to expand)
+
+● Found live server false-positives (lgs-mgr and my own session: server=waiting, screen=idle prompt). Checking whether the server's init carries any
+  timestamp for staleness.
+
+● Bash(S=/tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-messenger/b3056815-d73c-4278-8b3d-4e7ad9fce188/scrat
+      chpad; M=$(npm…)
+  ⎿  {
+      "name": "win-dev",
+      "claudeStatus": {
+     … +50 lines (ctrl+o to expand)
+
+● Server data has a fresh timestamp (not age-stale) but is sometimes wrong/lagging ("permission prompt in prompt area (priority)"). Sampling 90s to
+  quantify server-vs-screen disagreement.
+
+  Bash(S=/tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-messenger/b3056815-d73c-4278-8b3d-4e7ad9fce188/scrat
+      chpad; M=$(npm…)
+  ⎿  Running… (16s · timeout 3m)
+     (ctrl+b ctrl+b (twice) to run in background)
+
+✶ Clauding… (3m 44s · ↓ 11.7k tokens)
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 1
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ accept edits on (shift+tab to cycle)
+

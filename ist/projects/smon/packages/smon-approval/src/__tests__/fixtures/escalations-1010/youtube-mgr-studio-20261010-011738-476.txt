@@ -1,0 +1,24 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T01:17:38.476Z
+
+bash:execute — DENY (safety): tierD:deny:remote-write:curl write(unparseable)
+target: (timeout 15 node server/index.js --port 4778 > /tmp/claude-1000/live.log 2>&1 &); sleep 1.2; curl -s -XPOST -H 'Content-Type:
+        application/json' -d '{"panes":[{"id":"g1","name":"/x/y/a.ts","languageId":"typescript","kind":"text","lines":["let a=1"],"focused":true}],"terminals":[{"name":"some name","processId":9223,"active":true}]}' http://127.0.0.1:4778/api/vscode/state; sleep 1.5; curl -s http://127.0.0.1:4778/api/state; echo; timeout 2 curl -sN http://127.0.0.1:4778/api/events | grep -A1 'event: terminal' | head -2 |
+        cut -c1-300
+──────── screen: prompt ────────
+ Bash command
+ Live smoke test with real tmux pid mapping
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ (timeout 15 node server/index.js --port 4778 > /tmp/claude-1000/live.log 2>&1 &); sleep 1.2; curl -s -XPOST -H 'Content-Type:
+ │ application/json' -d '{"panes":[{"id":"g1","name":"/x/y/a.ts","languageId":"typescript","kind":"text","lines":["let
+ │ a=1"],"focused":true}],"terminals":[{"name":"some name","processId":9223,"active":true}]}' http://127.0.0.1:4778/api/vscode/state; sleep 1.5;
+ │ curl -s http://127.0.0.1:4778/api/state; echo; timeout 2 curl -sN http://127.0.0.1:4778/api/events | grep -A1 'event: terminal' | head -2 |
+ │ cut -c1-300
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command can't be checked before it runs
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

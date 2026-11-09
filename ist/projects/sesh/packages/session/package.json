@@ -1,0 +1,44 @@
+{
+  "name": "@ist/sesh-session",
+  "version": "0.7.3",
+  "description": "Session CRUD and loggable integration for @ist/sesh",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "session",
+    "sesh",
+    "ist"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@ist/cli-prompt-inject": "^0.1.2",
+    "@ist/loggable-core": "^0.9.2",
+    "@ist/messenger-events": "^0.1.0",
+    "@ist/sesh-core": "^0.6.0",
+    "@ist/terminal-backend": "^0.5.3",
+    "@ist/terminal-display": "0.7.0-beta.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist-sesh-session.git"
+  }
+}

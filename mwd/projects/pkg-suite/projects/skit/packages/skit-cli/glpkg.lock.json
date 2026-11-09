@@ -1,0 +1,64 @@
+{
+  "lockVersion": 1,
+  "kind": "resolved-lock",
+  "subset": "all",
+  "source": {
+    "manifest": "package.json",
+    "manifestVersion": "0.1.34",
+    "registry": {},
+    "derivedFrom": "package-lock.json"
+  },
+  "resolvedAt": "2026-08-12T08:12:53.149Z",
+  "members": [
+    {
+      "id": "microwiseai.distkit",
+      "npmName": "@microwiseai/distkit",
+      "gitlabGroup": "microwiseai",
+      "gitlabGroupId": null,
+      "repoCoordinate": {
+        "cloneUrl": "https://gitlab.com/microwiseai/distkit.git",
+        "projectPath": "microwiseai/distkit"
+      },
+      "visibility": "unknown",
+      "version": null,
+      "commitSha": null,
+      "ref": {
+        "branch": null,
+        "tag": null,
+        "sha": null,
+        "dirty": false
+      },
+      "memberType": "npm-lib",
+      "installer": "glpkg",
+      "provenance": "manifest-repository"
+    },
+    {
+      "id": "microwiseai.distkit.schema",
+      "npmName": "@microwiseai/distkit-schema",
+      "gitlabGroup": "microwiseai",
+      "gitlabGroupId": null,
+      "repoCoordinate": {
+        "cloneUrl": "https://gitlab.com/microwiseai/distkit.schema.git",
+        "projectPath": "microwiseai/distkit.schema"
+      },
+      "visibility": "unknown",
+      "version": null,
+      "commitSha": null,
+      "ref": {
+        "branch": null,
+        "tag": null,
+        "sha": null,
+        "dirty": false
+      },
+      "memberType": "npm-lib",
+      "installer": "glpkg",
+      "provenance": "manifest-repository"
+    }
+  ],
+  "edges": [
+    [
+      "microwiseai.distkit",
+      "microwiseai.distkit.schema"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:28:26.530Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:command-substitution; route=human(opaque)
+target: S=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad; cd $(ls -d $S/extra.* | head -1); rm -rf l
+        X() { env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_CHILD_SESSION
+        CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 "$@"; }
+        X claude -p "Without using any tool: what codeword appears in your CLAUDE.md / project instructions? Answer CODEWORD=<x> or CODEWORD=NONE."
+        --tools "" --model haiku --output-format json --no-session-persistence --max-budget-usd 0.2 --setting-sources user --append-system-prompt-file
+        CLAUDE.md | python3 -c 'import json,sys; print("E2 full:", json.load(sys.stdin)["result"].strip())'
+        X claude -p 'Run exactly one Bash call: `mkdir l`. Nothing else.' --model haiku --output-format stream-json --verbose --permission-prompts
+        none --no-session-persistence --max-budget-usd 0.2 --setting-sources user --add-dir "$PWD" > e9.jsonl 2>e9.err; echo "E9 user + --add-dir . +
+        local allow mkdir: mkdir=$([ -d l ] && echo RAN || echo blocked) $(cat e9.err)"
+──────── screen: prompt ────────
+ Bash command
+ Check add-dir allow leakage and E2
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ S=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-5
+ │ 32ff4882465/scratchpad; cd $(ls -d $S/extra.* | head -1); rm -rf l
+ │ X() { env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_CHILD_SESSION
+ │ CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 "$@"; }
+ │ X claude -p "Without using any tool: what codeword appears in your CLAUDE.md / project instructions? Answer CODEWORD=<x> or CODEWORD=NONE."
+ │ --tools "" --model haiku --output-format json --no-session-persistence --max-budget-usd 0.2 --setting-sources user --append-system-prompt-file
+ │ CLAUDE.md | python3 -c 'import json,sys; print("E2 full:", json.load(sys.stdin)["result"].strip())'
+ │ X claude -p 'Run exactly one Bash call: `mkdir l`. Nothing else.' --model haiku --output-format stream-json --verbose --permission-prompts
+ │ none --no-session-persistence --max-budget-usd 0.2 --setting-sources user --add-dir "$PWD" > e9.jsonl 2>e9.err; echo "E9 user + --add-dir . +
+ │ local allow mkdir: mkdir=$([ -d l ] && echo RAN || echo blocked) $(cat e9.err)"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains brace with quote character (expansion obfuscation)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

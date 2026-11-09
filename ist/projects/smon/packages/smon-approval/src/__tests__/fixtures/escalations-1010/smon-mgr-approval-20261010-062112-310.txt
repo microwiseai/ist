@@ -1,0 +1,67 @@
+[smon] ESCALATION smon-mgr-approval @ 2026-10-10T06:21:12.310Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target: python3 - <<'EOF'
+        p='src/unparseablePolicy.ts'
+        s=open(p).read()
+        s=s.replace("import { maskDataQuotes } from './segmentCommand.js'","import { hasElision } from './segmentCommand.js'")
+        old="""  // (d) not fully visible
+          if (maskDataQuotes(text).includes('…')) return { route: 'human', why: 'truncated' }
+          if (/^(trailing-backslash|incomplete)/.test(reason)) return { route: 'human', why: reason }"""
+        new="""  // (d) not fully visible: an elision mark outside a closed quote, or the
+          // producer's `truncated` flag (sbot: scrolled-off / partial dialog). A false
+          // sbot flag on a fully visible dialog is cleared before the gate
+          // (dialogCompleteness.wholeCommandVisible), so what still says 'truncated'
+          // here really is truncated.
+          if (reason === 'truncated' || hasElision(text)) return { route: 'human', why: 'truncated' }
+          if (/^(trailing-backslash|incomplete)/.test(reason)) return { route: 'human', why: reason }"""
+        assert old in s; s=s.replace(old,new)
+        old2="""  if (text.includes('…')) return { route: 'human', why: 'truncated' }
+          // Heredoc bodies"""
+        assert old2 in s; s=s.replace(old2,"""  if (hasElision(text)) return { route: 'human', why: 'truncated' }
+          // Heredoc bodies""")
+        old3="""  if (reason === 'truncated' || text.includes('…')) return 'truncated'"""
+        assert old3 in s; s=s.replace(old3,"""  if (reason === 'truncated' || hasElision(text)) return 'truncated'""")
+        s=s.replace(""" *   (d) the command is not fully visible: a '…' outside message text, an
+         *       unterminated heredoc, a trailing backslash / incomplete statement""",""" *   (d) the command is not fully visible: the producer's truncated flag, a
+         *       '…' outside a closed quote, an unterminated heredoc, a trailing
+         *       backslash / incomplete statement""")
+        open(p,'w').write(s)
+        EOF
+        grep -n "maskDataQuotes\|hasElision" src/unparseablePolicy.ts
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ python3 - <<'EOF'
+ │ p='src/unparseablePolicy.ts'
+ │ s=open(p).read()
+ │ s=s.replace("import { maskDataQuotes } from './segmentCommand.js'","import { hasElision } from './segmentCommand.js'")
+ │ old="""  // (d) not fully visible
+ │   if (maskDataQuotes(text).includes('…')) return { route: 'human', why: 'truncated' }
+ │   if (/^(trailing-backslash|incomplete)/.test(reason)) return { route: 'human', why: reason }"""
+ │ new="""  // (d) not fully visible: an elision mark outside a closed quote, or the
+ │   // producer's `truncated` flag (sbot: scrolled-off / partial dialog). A false
+ │   // sbot flag on a fully visible dialog is cleared before the gate
+ │   // (dialogCompleteness.wholeCommandVisible), so what still says 'truncated'
+ │   // here really is truncated.
+ │   if (reason === 'truncated' || hasElision(text)) return { route: 'human', why: 'truncated' }
+ │   if (/^(trailing-backslash|incomplete)/.test(reason)) return { route: 'human', why: reason }"""
+ │ assert old in s; s=s.replace(old,new)
+ │ old2="""  if (text.includes('…')) return { route: 'human', why: 'truncated' }
+ │   // Heredoc bodies"""
+ │ assert old2 in s; s=s.replace(old2,"""  if (hasElision(text)) return { route: 'human', why: 'truncated' }
+ │   // Heredoc bodies""")
+ │ old3="""  if (reason === 'truncated' || text.includes('…')) return 'truncated'"""
+ │ assert old3 in s; s=s.replace(old3,"""  if (reason === 'truncated' || hasElision(text)) return 'truncated'""")
+ │ s=s.replace(""" *   (d) the command is not fully visible: a '…' outside message text, an
+ │  *       unterminated heredoc, a trailing backslash / incomplete statement""",""" *   (d) the command is not fully visible: the producer's
+ │ truncated flag, a
+ │  *       '…' outside a closed quote, an unterminated heredoc, a trailing
+ │  *       backslash / incomplete statement""")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ grep -n "maskDataQuotes\|hasElision" src/unparseablePolicy.ts
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

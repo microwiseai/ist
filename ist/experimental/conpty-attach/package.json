@@ -1,0 +1,49 @@
+{
+  "name": "@ist/conpty-attach",
+  "version": "0.3.1",
+  "description": "PoC console-attach bridge for the Windows ConPTY supervisor: connects a real Windows console (raw/VT mode) to a supervisor-daemon session over the named pipe — live output streaming + raw key forwarding + resize + detach key. Consumes @ist/conpty-supervisor read-only; promotion target for ConPtyBackend.attachInteractive().",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "ist",
+    "conpty",
+    "attach",
+    "interactive",
+    "terminal",
+    "poc"
+  ],
+  "author": "MicroWise",
+  "license": "MIT",
+  "dependencies": {
+    "@ist/conpty-supervisor": "^0.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "node-pty": "1.1.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  },
+  "files": [
+    "dist",
+    "payload"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.experimental.conpty-attach.git"
+  }
+}

@@ -1,0 +1,14 @@
+> After that, reply with just: QUEUED-OK
+-  ctrl+x ctrl+s to send now
+
+✶ Cooking… (5s · thinking)
+  ⎿  Tip: Running multiple Claude sessions? Press ← on an empty prompt to see
+
+     them all in one place
+
+────────────────────────────────────────────────────────────────────────────────
+
+>
+────────────────────────────────────────────────────────────────────────────────
+
+  ⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt

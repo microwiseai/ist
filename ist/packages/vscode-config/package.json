@@ -1,0 +1,56 @@
+{
+  "name": "@ist/vscode-config",
+  "version": "0.1.1",
+  "description": "Detect the VS Code (or fork) instance hosting this terminal and idempotently, JSONC-safely inject its settings (desktop User / remote·serve-web·WSL Machine targets). Powers isesh's automatic terminal tab title (${sequence}).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "vscode",
+    "settings",
+    "jsonc",
+    "idempotent",
+    "config",
+    "ist",
+    "remote",
+    "wsl",
+    "serve-web"
+  ],
+  "author": "microwiseai",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.packages.vscode-config.git"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  }
+}

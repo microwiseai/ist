@@ -1,0 +1,12 @@
+{
+  "name": "@ist/beta",
+  "version": "0.1.4",
+  "registry": {
+    "@ist": { "group": "microwiseai", "url": "https://registry-proxy.example.workers.dev/" },
+    "@microwiseai": { "group": "microwiseai", "url": "https://registry-proxy.example.workers.dev/" }
+  },
+  "install": {
+    "@ist/loggable-cli": "0.1.16",
+    "@microwiseai/skit": "0.1.19"
+  }
+}

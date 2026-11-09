@@ -1,0 +1,37 @@
+{
+  "name": "@ist/sesh-prompt",
+  "version": "0.6.0",
+  "description": "Prompt template management for @ist/sesh",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "prompt",
+    "template",
+    "sesh",
+    "ist"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@ist/sesh-core": "^0.6.0",
+    "@ist/sesh-session": "^0.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist-sesh-prompt.git"
+  }
+}

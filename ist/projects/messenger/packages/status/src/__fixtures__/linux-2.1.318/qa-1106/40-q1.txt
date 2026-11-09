@@ -1,0 +1,50 @@
+  are: echo l2 through echo l30, one per line.
+
+● Bash(echo TOP-A
+      echo l2…)
+  ⎿  TOP-A
+     l2
+     l3
+     … +27 lines (ctrl+o to expand)
+
+● The command ran once and printed TOP-A followed by l2 through l30, 30 lines in total.
+
+✻ Sautéed for 4s · done 6:20 PM
+
+❯ Same again, exactly one Bash call of 30 lines, but line 1 is now: echo TOP-B
+
+● Bash(echo TOP-B
+      echo l2…)
+  ⎿  TOP-B
+     l2
+     l3
+     … +27 lines (ctrl+o to expand)
+
+● The command ran once and printed TOP-B followed by l2 through l30, 30 lines in total.
+
+✻ Cooked for 5s · done 6:21 PM
+
+❯ Use the AskUserQuestion tool once, no text first: question 'Which?', header 'Pick', options Alpha and Beta.
+
+● User declined to answer questions
+  ⎿  · Which? (Alpha / Beta)
+
+✻ Cooked for 1s · done 6:22 PM
+
+❯ In ONE single message make two Read tool calls in parallel, both for /etc/hostname, no text first. Then reply done.
+
+● Reading 1 file… (ctrl+o to expand)
+  ⎿  /etc/hostname
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Read file                                                                                                       1 of 2
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Read(/etc/hostname)
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, allow reading from /etc during this session
+   3. No
+
+ Esc to cancel · Tab to amend
+

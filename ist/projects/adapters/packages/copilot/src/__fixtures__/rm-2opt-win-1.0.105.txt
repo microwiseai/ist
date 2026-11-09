@@ -1,0 +1,30 @@
+ [Current]  Sessions   Issues   Pull requests   Gists
+
+                                                                                                   ┃
+ $ Shell Count lines in a.txt and b.txt in the current folder 3 lines…                             ┃
+   Get-Content a.txt, b.txt | Measure-Object -Line                                                 ┃
+                                                                                                   ┃
+ ● The line count is 2.                                                                            ┃
+                                                                                                   ┃
+ ❯ Run the shell command `Set-Content c.txt gamma; Remove-Item b.txt` in this folder.        06:36 ┃
+                                                                                                   ┃
+ ● Copilot Fusion selected GPT-6 Luna because it was the best choice out of the models available   ┃
+   in your plan.                                                                                   ┃
+                                                                                                   ┃
+ $ Shell Write gamma to c.txt and remove b.txt                                                     ┃
+   Set-Content c.txt gamma; Remove-Item b.txt                                                      ┃
+                                                                                                   ┃
+╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Write gamma to c.txt and remove b.txt                                                            │
+│ ──────────────────────────────────────────────────────────────────────────────────────────────── │
+│ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │ Set-Content c.txt gamma; Remove-Item b.txt                                                   │ │
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                  │
+│ Do you want to run this command?                                                                 │
+│                                                                                                  │
+│ ❯ 1. Yes                                                                                         │
+│   2. No, and tell Copilot what to do differently (Esc to stop)                                   │
+│                                                                                                  │
+│ ↑/↓ to navigate · enter to select · esc to cancel                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯

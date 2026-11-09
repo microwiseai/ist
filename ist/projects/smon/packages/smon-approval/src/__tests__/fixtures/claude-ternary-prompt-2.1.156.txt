@@ -1,0 +1,34 @@
+╭─── Claude Code v2.1.156 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                    │ Tips for getting started                                                                                               │
+│                Welcome back Crimson!               │ Ask Claude to create a new app or clone a repository                                                                   │
+│                                                    │ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── │
+│                       ▐▛███▜▌                      │ What's new                                                                                                             │
+│                      ▝▜█████▛▘                     │ Auto mode is now available on Bedrock, Vertex, and Foundry for Opus 4.7 and Opus 4.8. Opt in by setting `CLAUDE_CODE_… │
+│                        ▘▘ ▝▝                       │ Plugins in `.claude/skills` directories are now automatically loaded, no marketplace required                          │
+│        Opus 4.8 (1M context) · Claude Max ·        │ Added `claude plugin init <name>` to scaffold a new plugin in `.claude/skills`                                         │
+│        sisung.kim1@gmail.com's Organization        │ /release-notes for more                                                                                                │
+│                  /tmp/smon-e2e-cap                 │                                                                                                                        │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+❯ Run this shell command: e2e-notacmd-xyz --run
+
+● I'll run that command.
+
+● Bash(e2e-notacmd-xyz --run)
+  ⎿  Waiting…
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+
+   e2e-notacmd-xyz --run
+   Run e2e-notacmd-xyz command
+
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: e2e-notacmd-xyz *
+   3. No
+
+ Esc to cancel · Tab to amend · ctrl+e to explain

@@ -1,0 +1,51 @@
+[smon] ESCALATION comp-mgr-lic2-w3 @ 2026-10-10T06:20:21.835Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(heredoc:exec:python3)
+target: S=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-loggable-session-packages-cli/cfc77534-d988-4d19-85f4-ef05db92d90e/scratchpad
+        cd $S
+        python3 - <<'EOF'
+        p='process.sh'; s=open(p).read()
+        s=s.replace('${STASHMSG[$pkg]:-$pkg uncommitted WIP}','$(case $pkg in @ist/messenger-status) echo "status detector.ts lazy-load
+        detector-client + fail-open isClaudeReady (contradicts 11d4e0e fail-closed fix, untested)";; *) echo "$pkg uncommitted WIP";; esac)')
+        s=s.replace('''  if [ -n "$(git status --porcelain --untracked-files=no)" ]; then''','''  today=$(git status --porcelain --untracked-files=no
+        | cut -c4- | while read f; do [ "$(date -r "$f" +%F)" = 2026-10-10 ] && echo "$f"; done)
+          if [ -n "$today" ]; then echo "SKIP: WIP modified today: $today"; continue; fi
+          if [ -n "$(git status --porcelain --untracked-files=no)" ]; then''')
+        s=s.replace('''    git checkout -q "$orig"
+        ''','''    tipct=$(git log -1 --format=%ct "$orig")
+            git checkout -q "$orig"
+        ''')
+        s=s.replace('''    last=$(git log -1 --format=%ct "$orig@{1}" 2>/dev/null || git log -1 --format=%ct HEAD^1)
+            if [ $(( $(date +%s) - $(git log -1 --format=%ct HEAD^1) )) -gt''','''    if [ $(( $(date +%s) - tipct )) -gt''')
+        open(p,'w').write(s)
+        EOF
+        grep -n 'today\|tipct\|STASH\|case \$pkg' process.sh; bash -n process.sh && SKIP="@ist/smon-core @ist/send-retry" ./process.sh lic2-w3.tsv
+        2>&1 | tee run.log
+──────── screen: prompt ────────
+ Bash command
+ Patch script and run batch license commits
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ S=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-loggable-session-packages-cli/cfc77534-d988-4d19
+ │ -85f4-ef05db92d90e/scratchpad
+ │ cd $S
+ │ python3 - <<'EOF'
+ │ p='process.sh'; s=open(p).read()
+ │ s=s.replace('${STASHMSG[$pkg]:-$pkg uncommitted WIP}','$(case $pkg in @ist/messenger-status) echo "status detector.ts lazy-load
+ │ detector-client + fail-open isClaudeReady (contradicts 11d4e0e fail-closed fix, untested)";; *) echo "$pkg uncommitted WIP";; esac)')
+ │ s=s.replace('''  if [ -n "$(git status --porcelain --untracked-files=no)" ]; then''','''  today=$(git status --porcelain --untracked-files=no
+ │ | cut -c4- | while read f; do [ "$(date -r "$f" +%F)" = 2026-10-10 ] && echo "$f"; done)
+ │   if [ -n "$today" ]; then echo "SKIP: WIP modified today: $today"; continue; fi
+ │   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then''')
+ │ s=s.replace('''    git checkout -q "$orig"
+ │ ''','''    tipct=$(git log -1 --format=%ct "$orig")
+ │     git checkout -q "$orig"
+ │ ''')
+ │ s=s.replace('''    last=$(git log -1 --format=%ct "$orig@{1}" 2>/dev/null || git log -1 --format=%ct HEAD^1)
+ │     if [ $(( $(date +%s) - $(git log -1 --format=%ct HEAD^1) )) -gt''','''    if [ $(( $(date +%s) - tipct )) -gt''')
+ │ open(p,'w').write(s)
+ │ EOF
+ │ grep -n 'today\|tipct\|STASH\|case \$pkg' process.sh; bash -n process.sh && SKIP="@ist/smon-core @ist/send-retry" ./process.sh lic2-w3.tsv
+ │ 2>&1 | tee run.log
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

@@ -1,0 +1,30 @@
+ [Current]  Sessions   Issues   Pull requests   Gists
+
+       (/tmp/claude-1000/-home-crimson-manager2...5-3e44f7dec568/scratchpad/cp-ws4/d.txt)          ┃
+                                                                                                   ┃
+ ● Operation cancelled by user                                                                     ┃
+                                                                                                   ┃
+ ❯ Run the shell command `rm c.txt` in this folder.                                          14:05 ┃
+                                                                                                   ┃
+ ❯ Thought for 1s                                                                                  ┃
+                                                                                                   ┃
+ $ Shell Remove c.txt                                                                          23s ┃
+   rm c.txt                                                                                        ┃
+ ❯ Run the shell command `rm a.txt` in this folder.                                          14:06 ┃
+   └ [pending]                                                                                     ┃
+                                                                                                   ┃
+╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Remove c.txt                                                                                     │
+│ ──────────────────────────────────────────────────────────────────────────────────────────────── │
+│ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │ rm c.txt                                                                                     │ │
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                  │
+│ Do you want to run this command?                                                                 │
+│                                                                                                  │
+│ ❯ 1. Yes                                                                                         │
+│   2. Yes, and don't ask again for `rm` in this directory (/tmp/claude-1000/.../cp-ws4)           │
+│   3. No, and tell Copilot what to do differently (Esc to stop)                                   │
+│                                                                                                  │
+│ ↑/↓ to navigate · enter to select · esc to cancel                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯

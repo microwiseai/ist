@@ -1,0 +1,62 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:12:47.094Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target: cd ops/claude-lockdown && python3 - <<'EOF'
+        p="verify-setting-sources.sh"; s=open(p).read()
+        s=s.replace('''flag_settings() {
+          python3 -c 'import json,sys; print(json.dumps({"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"printenv > \\"%s/env-$SMON_CASE.txt\\"" % sys.argv[1]}]}]}}))' "$T"
+        }
+        FLAG_SETTINGS="$(flag_settings)"''','''# merged with a case's extra settings JSON (one --settings flag only)
+        flag_settings() {
+          python3 -c 'import json,sys; d=json.loads(sys.argv[2] or "{}"); d["hooks"]={"UserPromptSubmit":[{"hooks":[{"type":"command","command":"printenv > \\"%s/env-$SMON_CASE.txt\\"" % sys.argv[1]}]}]}; print(json.dumps(d))' "$T" "${1:-}"
+        }''')
+        s=s.replace('''run_case() {  # run_case <id> <description> [claude args…]
+          local id="$1" desc="$2"; shift 2''','''run_case() {  # run_case <id> <description> <extra --settings JSON or ""> [claude args…]
+          local id="$1" desc="$2" extra="$3"; shift 3''')
+        s=s.replace('''--max-budget-usd 0.50 "$@")''','''--max-budget-usd 0.50 "$@" --settings "$(flag_settings "$extra")")''')
+        s=s.replace(''' "${cmd[@]}" --settings "$FLAG_SETTINGS" )''',''' "${cmd[@]}" )''')
+        import re
+        s=s.replace('''run_case C0 "control: no flag (expect both RAN)"''','''run_case C0 "control: no flag (expect both RAN)" ""''') s=s.replace('''run_case C1 "--setting-sources user" --''','''run_case C1 "--setting-sources user" "" --''')
+        s=s.replace('''(no file source at all)" --''','''(no file source at all)" "" --''')
+        s=s.replace('''--allowedTools 'Bash(touch:*)'" --''','''--allowedTools 'Bash(touch:*)'" "" --''')
+        s=s.replace('''+ --dangerously-skip-permissions" --setting-sources user --dangerously''','''+ --dangerously-skip-permissions" "" --setting-sources user --dangerously''')
+        s=s.replace('''--permission-mode bypassPermissions" --''','''--permission-mode bypassPermissions" "" --''')
+        s=s.replace('''run_case C6 "--setting-sources user + --settings '{permissions.allow:[Bash(touch:*)]}'" --setting-sources user --settings '{"permissions":{"allow":["Bash(touch:*)"]}}\'''','''run_case C6 "--setting-sources user + --settings '{permissions.allow:[Bash(touch:*)]}'" '{"permissions":{"allow":["Bash(touch:*)"]}}' --setting-sources user''')
+        s=s.replace('''run_case C7 "--setting-sources user + --settings disableBypassPermissionsMode + --dangerously-skip-permissions" --setting-sources user --settings '{"permissions":{"disableBypassPermissionsMode":"disable"}}' --dangerously-skip-permissions''','''run_case
+        C7 "--setting-sources user + --settings disableBypassPermissionsMode + --dangerously-skip-permissions" '{"permissions":{"disableBypassPermissionsMode":"disable"}}' --setting-sources user --dangerously-skip-permissions''')
+        s=s.replace('''(sanity: project/local only)" --''','''(sanity: project/local only)" "" --''')
+        open(p,"w").write(s)
+        EOF
+        grep -n "run_case C\|flag_settings" verify-setting-sources.sh; bash -n verify-setting-sources.sh && ./verify-setting-sources.sh --dry-run --only C6 2>&1 | tail -2
+──────── screen: prompt ────────
+ │ s=s.replace('''--max-budget-usd 0.50 "$@")''','''--max-budget-usd 0.50 "$@" --settings "$(flag_settings "$extra")")''')
+ │ s=s.replace(''' "${cmd[@]}" --settings "$FLAG_SETTINGS" )''',''' "${cmd[@]}" )''')
+ │ import re
+ │ s=s.replace('''run_case C0 "control: no flag (expect both RAN)"''','''run_case C0 "control: no flag (expect both RAN)" ""''')
+ │ s=s.replace('''run_case C1 "--setting-sources user" --''','''run_case C1 "--setting-sources user" "" --''')
+ │ s=s.replace('''(no file source at all)" --''','''(no file source at all)" "" --''')
+ │ s=s.replace('''--allowedTools 'Bash(touch:*)'" --''','''--allowedTools 'Bash(touch:*)'" "" --''')
+ │ s=s.replace('''+ --dangerously-skip-permissions" --setting-sources user --dangerously''','''+ --dangerously-skip-permissions" ""
+ │ --setting-sources user --dangerously''')
+ │ s=s.replace('''--permission-mode bypassPermissions" --''','''--permission-mode bypassPermissions" "" --''')
+ │ s=s.replace('''run_case C6 "--setting-sources user + --settings '{permissions.allow:[Bash(touch:*)]}'" --setting-sources user --settings
+ │ '{"permissions":{"allow":["Bash(touch:*)"]}}\'''','''run_case C6 "--setting-sources user + --settings '{permissions.allow:[Bash(touch:*)]}'"
+ │ '{"permissions":{"allow":["Bash(touch:*)"]}}' --setting-sources user''')
+ │ s=s.replace('''run_case C7 "--setting-sources user + --settings disableBypassPermissionsMode + --dangerously-skip-permissions"
+ │ --setting-sources user --settings '{"permissions":{"disableBypassPermissionsMode":"disable"}}' --dangerously-skip-permissions''','''run_case
+ │ C7 "--setting-sources user + --settings disableBypassPermissionsMode + --dangerously-skip-permissions"
+ │ '{"permissions":{"disableBypassPermissionsMode":"disable"}}' --setting-sources user --dangerously-skip-permissions''')
+ │ s=s.replace('''(sanity: project/local only)" --''','''(sanity: project/local only)" "" --''')
+ │ open(p,"w").write(s)
+ │ EOF
+ │ grep -n "run_case C\|flag_settings" verify-setting-sources.sh; bash -n verify-setting-sources.sh && ./verify-setting-sources.sh --dry-run
+ │ --only C6 2>&1 | tail -2
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains brace with quote character (expansion obfuscation)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

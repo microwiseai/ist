@@ -1,0 +1,23 @@
+[smon] ESCALATION keeper-mgr @ 2026-10-09T06:56:54.158Z
+
+bash:execute — no deterministic match (entry level: gate-only); manual check needed.
+target: cd ~; isesh start keeper-mgr-arch -p tda-worker -w
+        /home/crimson/manager24/workspace-center/integrated-session-tools/projects/context-keeper/architecture --state manager=keeper-mgr -d 2>&1 |
+        tail -3
+──────── screen: prompt ────────
+ Bash command
+ Start architecture repo worker
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd ~; isesh start keeper-mgr-arch -p tda-worker -w
+ │ /home/crimson/manager24/workspace-center/integrated-session-tools/projects/context-keeper/architecture --state manager=keeper-mgr -d 2>&1 |
+ │ tail -3
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and allow access to /home/crimson and isesh start commands
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

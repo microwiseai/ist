@@ -1,0 +1,21 @@
+[smon] ESCALATION smon-mgr-approval @ 2026-10-10T11:18:46.054Z
+
+bash:execute — DENY (safety): tierD:deny:rules-guard:protected-path write (unparseable)
+target: sed -e 's/user/user/g' ~/.ist/smon/escalations/smon-mgr-approval-20261010-111420-143.txt > src/__tests__/fixtures/rulesguard-1010/smon-mgr-approval-20261010-111420-143.txt; head -12 src/__tests__/fixtures/rulesguard-1010/smon-mgr-approval-20261010-111420-143.txt; grep -rn "exec-code" src --include=*.ts | grep -v __tests__
+        | head
+──────── screen: prompt ────────
+ Bash command
+ Copy fixture and find exec-code classification
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ sed -e 's/user/user/g' ~/.ist/smon/escalations/smon-mgr-approval-20261010-111420-143.txt >
+ │ src/__tests__/fixtures/rulesguard-1010/smon-mgr-approval-20261010-111420-143.txt; head -12
+ │ src/__tests__/fixtures/rulesguard-1010/smon-mgr-approval-20261010-111420-143.txt; grep -rn "exec-code" src --include=*.ts | grep -v __tests__
+ │ | head
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /home/user/.ist/smon/escalations from this project
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

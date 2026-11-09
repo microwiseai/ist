@@ -1,0 +1,47 @@
+{
+  "name": "@ist/adapters-claude",
+  "version": "0.2.6",
+  "description": "Claude Code adapter for IST adapters framework",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "claude-code",
+    "adapter",
+    "ist",
+    "session-tools"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@ist/adapters-core": "0.4.3",
+    "@ist/cli-host-claude": "0.1.2",
+    "@ist/patterns-claude": "^0.3.5"
+  },
+  "devDependencies": {
+    "@ist/patterns-claude": "^0.3.5",
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.3"
+  },
+  "glpkg": {
+    "groups": {
+      "microwiseai": [
+        "@ist/adapters-core",
+        "@ist/cli-host-claude"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.adapters.packages.claude.git"
+  }
+}

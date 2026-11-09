@@ -1,0 +1,56 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:31:17.780Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(heredoc:exec:python3)
+target: cd ops/claude-lockdown && python3 - <<'EOF'
+        p="verify-setting-sources.sh"; s=open(p).read()
+        s=s.replace('''#   ./verify-setting-sources.sh --only C1,C2 # run a subset''','''#   ./verify-setting-sources.sh --only C1,C2 # run a subset
+        #   ./verify-setting-sources.sh --dir <dir>  # use <dir> as the test repo (created/overwritten
+        #                                            # probe files; kept). Use a TRUSTED dir for the
+        #                                            # project-allow control: in an untrusted workspace
+        #                                            # Claude Code already ignores .claude/settings.json allow''')
+        s=s.replace('''DRY=0; KEEP=0; ONLY=""''','''DRY=0; KEEP=0; ONLY=""; DIR=""''')
+        s=s.replace('''    --only) ONLY=",$2,"; shift ;;''','''    --only) ONLY=",$2,"; shift ;;
+            --dir) DIR="$2"; KEEP=1; shift ;;''')
+        s=s.replace('''T="$(mktemp -d "${TMPDIR:-/tmp}/claude-setting-sources.XXXXXX")"''','''if [ -n "$DIR" ]; then mkdir -p "$DIR"; T="$(cd "$DIR"
+        && pwd)"
+          rm -rf "$T"/p-C* "$T"/l-C* "$T"/env-C*.txt "$T"/.hook-proj-C* "$T"/C*.jsonl "$T"/C*.err
+        else T="$(mktemp -d "${TMPDIR:-/tmp}/claude-setting-sources.XXXXXX")"; fi''')
+        s=s.replace('''git -C "$T" init -q''','''[ -d "$T/.git" ] || git -C "$T" init -q''')
+        open(p,"w").write(s)
+        EOF
+        bash -n verify-setting-sources.sh && echo ok
+        S=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad
+        cp -p ~/.claude.json $S/claude.json.backup-before-trust && ls -la $S/claude.json.backup-before-trust && mkdir -p $S/trusted-repo &&
+        ./verify-setting-sources.sh --dir $S/trusted-repo --only XX | tail -2; ls -A $S/trusted-repo $S/trusted-repo/.claude
+──────── screen: prompt ────────
+ │ cd ops/claude-lockdown && python3 - <<'EOF'
+ │ p="verify-setting-sources.sh"; s=open(p).read()
+ │ s=s.replace('''#   ./verify-setting-sources.sh --only C1,C2 # run a subset''','''#   ./verify-setting-sources.sh --only C1,C2 # run a subset
+ │ #   ./verify-setting-sources.sh --dir <dir>  # use <dir> as the test repo (created/overwritten
+ │ #                                            # probe files; kept). Use a TRUSTED dir for the
+ │ #                                            # project-allow control: in an untrusted workspace
+ │ #                                            # Claude Code already ignores .claude/settings.json allow''')
+ │ s=s.replace('''DRY=0; KEEP=0; ONLY=""''','''DRY=0; KEEP=0; ONLY=""; DIR=""''')
+ │ s=s.replace('''    --only) ONLY=",$2,"; shift ;;''','''    --only) ONLY=",$2,"; shift ;;
+ │     --dir) DIR="$2"; KEEP=1; shift ;;''')
+ │ s=s.replace('''T="$(mktemp -d "${TMPDIR:-/tmp}/claude-setting-sources.XXXXXX")"''','''if [ -n "$DIR" ]; then mkdir -p "$DIR"; T="$(cd "$DIR"
+ │ && pwd)"
+ │   rm -rf "$T"/p-C* "$T"/l-C* "$T"/env-C*.txt "$T"/.hook-proj-C* "$T"/C*.jsonl "$T"/C*.err
+ │ else T="$(mktemp -d "${TMPDIR:-/tmp}/claude-setting-sources.XXXXXX")"; fi''')
+ │ s=s.replace('''git -C "$T" init -q''','''[ -d "$T/.git" ] || git -C "$T" init -q''')
+ │ open(p,"w").write(s)
+ │ EOF
+ │ bash -n verify-setting-sources.sh && echo ok
+ │ S=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-5
+ │ 32ff4882465/scratchpad
+ │ cp -p ~/.claude.json $S/claude.json.backup-before-trust && ls -la $S/claude.json.backup-before-trust && mkdir -p $S/trusted-repo &&
+ │ ./verify-setting-sources.sh --dir $S/trusted-repo --only XX | tail -2; ls -A $S/trusted-repo $S/trusted-repo/.claude
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ A variable in this command can't be checked before it runs
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

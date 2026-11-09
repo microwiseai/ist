@@ -1,0 +1,23 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T01:39:05.715Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:sensitive-path:secret file .npmrc (*/node_modules/*)
+target: cd /home/user/manager24/workspace-center/microwiseai/business/marketing/projects/youtube/projects && ls; for d in */; do [ -f
+        "$d/package.json" ] && node -e "const p=require('./$d/package.json');console.log('$d',p.name,p.version,JSON.stringify(p.publishConfig||{}),JSON.stringify(p.bin||{}),JSON.stringify(p.files||[]))"; git -C $d remote -v 2>/dev/null | head -1; done; find . -maxdepth 4 -name package.json
+        -not -path '*/node_modules/*' | head -20; glpkg config scope:list 2>&1 | head; grep -E "^(@[^:]+:)?registry=" ~/.npmrc 2>/dev/null
+──────── screen: prompt ────────
+ Bash command
+ Inspect sibling package naming and registry lines
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /home/user/manager24/workspace-center/microwiseai/business/marketing/projects/youtube/projects && ls; for d in */; do [ -f
+ │ "$d/package.json" ] && node -e "const p=require('./$d/package.json');console.log('$d',p.name,p.version,JSON.stringify(p.publishConfig||{}),JSO
+ │ N.stringify(p.bin||{}),JSON.stringify(p.files||[]))"; git -C $d remote -v 2>/dev/null | head -1; done; find . -maxdepth 4 -name package.json
+ │ -not -path '*/node_modules/*' | head -20; glpkg config scope:list 2>&1 | head; grep -E "^(@[^:]+:)?registry=" ~/.npmrc 2>/dev/null
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ A variable in this command can't be checked before it runs
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

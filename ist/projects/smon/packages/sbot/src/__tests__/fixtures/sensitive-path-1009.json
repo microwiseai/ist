@@ -1,0 +1,122 @@
+[
+ {
+  "source": "audit-2026-10-09 2026-10-09T00:37:38.824Z pkg-suite-mgr-rv-critic",
+  "was": "secret file .npmrc (decisions/*)",
+  "expect": null,
+  "cmd": "pwd; skit prompt show conventions --profile tda-worker 2>/dev/null | head -50; echo ---; ls decisions designs; wc -c decisions/*\nDESIGN-BACKLOG.md"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T00:37:38.939Z pkg-suite-mgr-rv-distkit",
+  "was": "secret file .npmrc ($A/designs/*)",
+  "expect": null,
+  "cmd": "pwd; skit prompt show conventions --profile tda-worker 2>/dev/null | head -50 || skit prompt show conventions 2>/dev/null | head -50;\nA=/home/crimson/manager24/workspace-center/microwise-development/projects/pkg-suite/architecture; ls $A $A/decisions $A/designs; wc -c\n$A/decisions/* $A/DESIGN-BACKLOG.md $A/designs/*"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T01:54:14.062Z sesh-mgr-qaint-lcore",
+  "was": "secret file .npmrc (*/node_modules/*)",
+  "expect": null,
+  "cmd": "cd /home/crimson/manager24/workspace-center/integrated-session-tools && find . -type d -name \"profile-state\" -not -path \"*/node_modules/*\"\n2>/dev/null | head; grep -rnE\n\"\\b(loadProfile|listProfiles|saveProfile|deleteProfile|getProfilesDir|parseProfileFrontmatter|serializeProfileFrontmatter)\\b\" --include=*.ts\n--include=*.tsx --include=*.js --include=*.mjs --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git --exclude-dir=_recovered\n--exclude-dir=pre-src projects packages experimental 2>/dev/null | grep -v \"^projects/loggable-session/packages/core/\""
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T08:00:55.546Z smon-mgr-a-xref",
+  "was": "secret dir .ssh/ (~/.claude/projects/*/*.jsonl)",
+  "expect": null,
+  "cmd": "ls ~/.ist/smon/ | head -30; grep -rlE \"option 2|approve-and-remember\" ~/.ist/smon --include=*.log --include=*.jsonl 2>/dev/null | head; grep\n-rhoE \"imessenger approve[^\\\"]{0,60}\" ~/.claude/projects/*/*.jsonl 2>/dev/null | grep -E \" 2\\b|--option\" | sort | uniq -c | sort -rn | head"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T08:46:09.457Z msg-mgr-reinstall",
+  "was": "secret dir .ssh/ (*/dist)",
+  "expect": null,
+  "cmd": "cd ~/.nvm/versions/node/v22.19.0/lib/node_modules/@ist; grep -ohE '.{80}@anthropic-ai/claude-code.{80}'\ncodespace-env-e2e/dist/chunk-A22QYNIA.js | head -3; grep -rlE 'install -g|npm i -g' */dist 2>/dev/null | grep -v codespace | head; stat -c\n'%y' ~/.nvm/versions/node/v22.19.0/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe; date"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T01:07:29.268Z msg-mgr",
+  "was": "secret dir .ssh/ (packages/*/src)",
+  "expect": null,
+  "cmd": "ls packages experiments; for d in packages/*; do (cd $d && echo \"== $d $(git log --oneline -1 2>/dev/null)\"); done; grep -rln\n\"send-keys\\|sendKeys\\|paste-buffer\\|load-buffer\" packages/*/src 2>/dev/null"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T01:07:40.282Z smon-mgr",
+  "was": "secret dir .ssh/ (projects/*/.git)",
+  "expect": null,
+  "cmd": "cd /home/crimson/manager24/workspace-center/integrated-session-tools; ls; ls projects; for d in projects/smon/packages/*; do [ -d $d/.git ] &&\necho \"git: $d\"; done; ls -d projects/*/.git 2>/dev/null; which imessenger; readlink -f $(which imessenger)"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T01:47:25.945Z sesh-mgr-qaint-lcore",
+  "was": "secret dir .ssh/ (node_modules/@ist/core/dist/**/*.d.ts)",
+  "expect": null,
+  "cmd": "grep -n \"profile\\|Profile\" src/session-launch.ts src/session-surface-bridge.ts src/terminal-backend-bridge.ts src/utils.ts\nsrc/workspace-config.ts src/adapter-shim.ts | head; echo ---; grep -n \"profile\\|BuildCommandOptions\"\nnode_modules/@ist/adapters-core/dist/*.d.ts 2>/dev/null | head -20; ls node_modules/@ist/; cat node_modules/@ist/core/package.json | grep\n'\"version\"'; grep -n \"interface Profile\" -A40 node_modules/@ist/core/dist/*.d.ts node_modules/@ist/core/dist/**/*.d.ts 2>/dev/null | head -60"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T07:31:04.411Z msg-mgr-reinstall",
+  "was": "secret dir .ssh/ (~/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/*/dist)",
+  "expect": null,
+  "cmd": "ls -la --time-style=full-iso ~/.claude/daemon | head; grep -nE 'claude-code|npm (i|install)|install -g' ~/.bashrc ~/.profile ~/.bash_profile\n~/.zshrc 2>/dev/null | cut -c1-200; grep -rlE '@anthropic-ai/claude-code' ~/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/*/dist\n2>/dev/null | head"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T07:51:40.917Z smon-mgr-audit",
+  "was": "secret dir .ssh/ (*/.claude/settings*.json)",
+  "expect": null,
+  "cmd": "cd ~; python3 -I - <<'EOF'\nimport json,os\nfor f in ['.claude.json','.claude.json.backup']:\n  try: d=json.load(open(f))\n  except Exception as e: print(f,e); continue\n  pr=d.get('projects',{})\n  tot=sum(len(v.get('allowedTools',[]) or []) for v in pr.values())\n  print(f,'mtime',os.path.getmtime(f),'projects',len(pr),'allowedTools total',tot, 'nonempty',sum(1 for v in pr.values() if\nv.get('allowedTools')))\nEOF\nstat -c '%n %y' .claude.json.backup; find ~/manager24 -maxdepth 9 -path '*/.claude/settings*.json' -not -path '*/node_modules/*' 2>/dev/null >\n/tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-audit/7f43c855-61c0-4eb8-8438-813e1b7a5d4d/scratchpad/projsettings.txt; wc -l < /tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-audit/7f43c855-61c0-4eb8-8438-813e1b7a5d4d/scratchpad/projsettings.txt"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T07:38:49.718Z smon-mgr-audit",
+  "was": "secret file .npmrc (~/.ist/smon/escalations/*)",
+  "expect": null,
+  "cmd": "S=/tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-audit/7f43c855-61c0-4eb8-8438-813e1b7a5d4d/scratchpad; mkdir -p $S/mlogs $S/esc; cd ~/.ist/logs && find . -maxdepth 2 -path './*-mgr/*.txt' -newermt 2026-09-15 -print0 |\nxargs -0 cp --parents -p -t $S/mlogs; cp -p ~/.ist/smon/escalations/* $S/esc/ 2>/dev/null; cd $S; find mlogs -name '*.txt' | wc -l; du -sh\nmlogs esc; ls esc | sed -E 's/.*-([0-9]{8})-[0-9]{6}-[0-9]+\\.txt/\\1/' | sort | uniq -c | tail -25"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T07:51:36.431Z smon-mgr-cli",
+  "was": "IST credential ~/.ist/…/*.json (~/.ist/sessions/*.json)",
+  "expect": null,
+  "cmd": "ls ~/.ist/sessions | head -3; f=$(ls ~/.ist/sessions/*.json | head -1); cat $f | head -20; ls ~/.ist/sessions/smon-mgr-cli* 2>/dev/null; grep\n-rn \"workspace\" ~/.ist/sessions/smon-mgr-cli.json 2>/dev/null"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T06:48:42.464Z smon-mgr-core",
+  "was": "secret file .npmrc (/*)",
+  "expect": null,
+  "cmd": "  alerted: Map<string, number>\n  /**\n   * promptIdentitySig → emit time of an alert queued / held (e.g. manager\n   * dialog open) but not yet delivered. Suppresses duplicates like `alerted`\n   * does; moved to `alerted` on delivery, removed on failure / drop so the\n   * safety net can alert again (QA 1002 MED2). Cleared together with alerted.\n   */\n  alertInFlight: Map<string, number>\"\"\")\nrep(\"\"\"        alerted: new Map(),\n\"\"\",\"\"\"        alerted: new Map(),\n        alertInFlight: new Map(),\n\"\"\")\nrep(\"\"\"      alerted: new Map(),\n        curIdentity\"\"\",\"\"\"      alerted: new Map(),\n      alertInFlight: new Map(),\n        curIdentity\"\"\")\nrep(\"info.alerted.clear()\",\"info.alerted.clear()\\n__INFLIGHT__\",4)\nimport re\ns=re.sub(r\"\\n( *)(info\\.alerted\\.clear\\(\\)[^\\n]*)\\n__INFLIGHT__\", lambda m:\n\"\\n\"+m.group(1)+m.group(2)+\"\\n\"+m.group(1)+\"info.alertInFlight.clear()\", s)\nrep(\"\"\"    const alertedAt = info.alerted.get(identity)\n    if (alertedAt === undefined) {\"\"\",\"\"\"    const alertedAt = info.alerted.get(identity)\n    if (alertedAt === undefined && info.alertInFlight.has(identity)) {\n      this.notifier.log(`[DEBUG] ${name}: Safety net suppressed — alert for this prompt is queued / held, not yet delivered (id=${identity})`)\n    } else if (alertedAt === undefined) {\"\"\")\nrep(\"\"\"    if (!info.alerted.has(identity)) return false\n    this.notifier.log(`[DEBUG] ${name}: ${what} suppressed — same pending prompt already alerted (id=${identity})`)\"\"\",\"\"\"    if\n(info.alerted.has(identity)) {\n      this.notifier.log(`[DEBUG] ${name}: ${what} suppressed — same pending prompt already alerted (id=${identity})`)\n      return true\n    }\n    if (!info.alertInFlight.has(identity)) return false\n    this.notifier.log(`[DEBUG] ${name}: ${what} suppressed — alert for this prompt is queued / held, not yet delivered (id=${identity})`)\"\"\")\nrep(\"\"\"    const alerted = info.alerted\n    if (identity !== undefined) alerted.set(identity, now)\n    info.lastWaitingAlert = now\n    this.notifier.notify(name, 'escalation', message, true, {\n      isCurrent: this.escalationIsCurrent(name, info),\n      onOutcome: identity === undefined ? undefined : (o) => {\n        if (o.status !== 'delivered' && alerted.get(identity) === now) alerted.delete(identity)\n      },\"\"\",\"\"\"    // 1009: only a DELIVERED alert marks the prompt alerted. Until then it is\n    // in flight (held while the manager has a dialog open) — suppresses\n    // duplicates, and is dropped on failure so the safety net can retry.\n    const { alerted, alertInFlight } = info\n    if (identity !== undefined) alertInFlight.set(identity, now)\n    info.lastWaitingAlert = now\n    this.notifier.notify(name, 'escalation', message, true, {\n      isCurrent: this.escalationIsCurrent(name, info),\n      onOutcome: identity === undefined ? undefined : (o) => {\n        if (alertInFlight.get(identity) !== now) return // superseded / cleared (progress, episode end)\n        alertInFlight.delete(identity)\n        if (o.status === 'delivered') alerted.set(identity, now)\n      },\"\"\")\nopen(p,'w').write(s)\n\np='src/notifier.ts'; s=open(p).read()\na=\"\"\"      if (defaultDeliverer.isQueued(this.options.notifySession, key)) {\n        this.log(`[DEBUG] same message already queued for ${this.options.notifySession} — not sent again`)\n        return\n      }\"\"\"\nassert a in s\ns=s.replace(a,\"\"\"      const queued = defaultDeliverer.queuedOutcome(this.options.notifySession, key)\n      if (queued) {\n        this.log(`[DEBUG] same message already queued for ${this.options.notifySession} — not sent again`)\n        // The caller still learns the real outcome (merged into the queued job).\n        const cb = opts.onOutcome\n        if (cb) void queued.then((o) => { try { cb(o) } catch { /* ignore */ } })\n        return\n      }\"\"\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"alertInFlight\" src/monitor.ts; npx tsc --noEmit -p . 2>&1 | head"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T07:18:30.312Z state-mgr-state",
+  "was": "secret file .npmrc (*/)",
+  "expect": null,
+  "cmd": "    JSON.stringify(state, null, 2) + '\\\\n'\n  );\n}\n\n'''\ns=new_head+s[len(old_head):]\ns=s.replace('''/** Get current profile from environment or session config */\nexport function getCurrentProfile(): string | undefined {\n  return (\n    process.env.IST_PROFILE || process.env.LOGSESSION_PROFILE || undefined\n  );\n}''','''/**\n * Get the current namespace from the environment.\n *\n * Order: IST_STATE_NAMESPACE (neutral, preferred) -> IST_PROFILE ->\n * LOGSESSION_PROFILE (host-compat aliases). Undefined if none is set.\n */\nexport function getCurrentNamespace(): string | undefined {\n  return (\n    process.env.IST_STATE_NAMESPACE ||\n    process.env.IST_PROFILE ||\n    process.env.LOGSESSION_PROFILE ||\n    undefined\n  );\n}\n\n/** @deprecated Use {@link getCurrentNamespace}. */\nexport const getCurrentProfile: () => string | undefined = getCurrentNamespace;''')\ns=s.replace('''/**\n * Get state value with fallback through scopes\n * Checks: session -> profile -> global\n */\nexport function getStateWithFallback(\n  key: string,\n  sessionId?: string,\n  profile?: string\n): unknown {\n  const sid = sessionId || getCurrentSessionId();\n  const prof = profile || getCurrentProfile();\n\n  // 1. Check session state\n  const sessionValue = getState(key, 'session', sid);\n  if (sessionValue !== undefined) return sessionValue;\n\n  // 2. Check profile state (if profile is set)\n  if (prof) {\n    const profileValue = getState(key, 'profile', prof);\n    if (profileValue !== undefined) return profileValue;\n  }''','''/**\n * Get state value with fallback through scopes\n * Checks: session -> namespace -> global\n */\nexport function getStateWithFallback(\n  key: string,\n  sessionId?: string,\n  namespace?: string\n): unknown {\n  const sid = sessionId || getCurrentSessionId();\n  const ns = namespace || getCurrentNamespace();\n\n  // 1. Check session state\n  const sessionValue = getState(key, 'session', sid);\n  if (sessionValue !== undefined) return sessionValue;\n\n  // 2. Check namespace state (if a namespace is set)\n  if (ns) {\n    const nsValue = getState(key, 'namespace', ns);\n    if (nsValue !== undefined) return nsValue;\n  }''')\ns=s.replace(\"scope: StateScope = 'session'\",\"scope: StateScopeInput = 'session'\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"StateScope\\b\\|profile\" src/state.ts"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T05:38:17.078Z pkg-suite-mgr-manifest",
+  "was": "secret file .npmrc (./.git/*)",
+  "expect": null,
+  "cmd": "L=/home/crimson/manager24/workspace-center/microwise-development/projects/pkg-suite/glpkg2/packages/glpkg2.gitlab-locator; cd $L; git log\n--oneline | head; find . -path ./node_modules -prune -o -type f -not -path './.git/*' -print | head -60; cat package.json; cat README.md\n2>/dev/null | head -150"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T07:02:05.822Z glpkg-mgr-npm",
+  "was": "secret dir .ssh/ (../*/package.json)",
+  "expect": null,
+  "cmd": "git log -p --format='%h %s' -- package.json | grep -E '^[0-9a-f]{7} |\"@glpkg/.*-dev|\"@microwiseai/.*-dev' | head -30; echo ---; grep -rhoE\n'\"@(glpkg|microwiseai)/[^\"]+\": \"[^\"]*-dev[^\"]*\"' ../*/package.json ../../*/package.json 2>/dev/null | sort | uniq -c"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T04:22:04.887Z glpkg-mgr-repometa",
+  "was": "secret dir .ssh/ (src/**/*.ts)",
+  "expect": null,
+  "cmd": "cat > .ssotrc.json <<'EOF'\n{\n  \"scopes\": [\"@glpkg\"],\n  \"registry\": { \"type\": \"npm\" },\n  \"checkers\": {\n    \"types\": { \"include\": [\"src/**/*.ts\"], \"exclude\": [\"**/*.test.ts\", \"**/*.test-d.ts\"], \"severity\": \"error\" },\n    \"constants\": { \"severity\": \"warn\" },\n    \"versions\": { \"versionFiles\": [\"package.json\"], \"severity\": \"error\" }\n  }\n}\nEOF\nmwd-lint check . 2>&1 | tail -5; echo ---; timeout 120 npx -y dpdm -T --no-tree --no-warning --exclude\n'(node_modules|\\.test\\.ts$|\\.test-d\\.ts$)' --exit-code circular:1 'src/**/*.ts' 2>&1 | tail -6; echo \"dpdm exit $?\"; echo ---; timeout 120\nssot types . 2>&1 | tail -15"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T04:20:42.541Z market-mgr-web",
+  "was": "secret file .npmrc (dist/assets/*)",
+  "expect": null,
+  "cmd": "git stash -q && (pnpm lint 2>&1 | grep -c error); git stash pop -q; pnpm test 2>&1 | grep -E \"^# (pass|fail)\";\nVITE_API_URL=https://mymarket-store-api.sisung-kim1.workers.dev pnpm build 2>&1 | tail -15; ls dist; cat dist/_redirects; grep -l \"Visual\nshowcase\\|Conversion landing\\|ProductPreview\" dist/assets/* ; grep -l \"mymarket-store-api.sisung-kim1.workers.dev\" dist/assets/*; grep -c\n\"/licenses\" dist/assets/*.js"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T02:37:23.781Z comp-mgr-legal",
+  "was": "secret file .npmrc (~/.npmrc)",
+  "expect": "secret file .npmrc",
+  "cmd": "R=https://registry-proxy.sisung-kim1.workers.dev; curl -s -o /dev/null -w '%{http_code}\\n' \"$R/@ist%2fsesh\"; curl -s \"$R/@ist%2fsesh\" | head\n-c 600; echo; grep -h 'registry\\|_auth' ~/.npmrc 2>/dev/null | sed 's/=.*/=.../' | head"
+ },
+ {
+  "source": "audit-2026-10-09 2026-10-09T03:40:06.815Z sub-mgr-capux",
+  "was": "secret dir .ssh/ (~/.ssh/config)",
+  "expect": "secret dir .ssh/",
+  "cmd": "sed -n 1,25p ~/.ssh/config; timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=10 ist-detector-staging 'hostname; pm2 ls 2>/dev/null; docker ps\n--format \"{{.Names}} {{.Image}} {{.Status}} {{.Ports}}\" 2>/dev/null' 2>&1 | head -40"
+ }
+]

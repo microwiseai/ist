@@ -1,0 +1,81 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T06:22:15.952Z
+
+bash:execute — DENY (safety): tierD:deny:rules-guard:smon allow (unparseable)
+target: imessenger send smon-mgr "[COMPLETE] smon-mgr-lockdown 과제2 (A+B) — npm pack 완료, publish 안 함, 매니저 설치·실측 대기.
+        
+        tarball: /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad/ist-smon-cli-0.8.3.tgz
+         sha256 30aa3c0341a454e9b3ee2a1121cd43f9bdaf61fdf17a91c4165f5193ce4ea2d5, 213 files (package.json + dist만; __tests__/ops/.claude/evidence
+        0건)
+        커밋 (master, push 없음, tag 없음): 9eca0d0 feat 보호 규칙 + explain, 2bbbb16 version 0.8.3. build OK, test 43 files / 667 tests 전부 통과.
+        
+        B 코드: src/passbook/protect.ts. fleet HOLD 항목:
+         - cmd: smon pass add|hold|block|remove|migrate, smon allow add|deny|remove, smon rules add|deny|remove
+         - re: launcher 1건: npx smon …, npx @ist/smon-cli …, node …/smon-cli/dist/index.js … — legacy ^npx·^node 패턴으로 통과하던 경로
+         - provider 가 모든 view 앞에 넣음. passbook.json 이 깨져도 유지
+         - hold 는 legacy·fleet·crew·session 어떤 pass 보다 강함. block 은 여전히 hold 보다 강함
+         - request 수락(= pass add --from-request)도 포함
+         - 보호 안 함: pass request(요청만, 권한 부여 없음), list/explain/report
+         - smon allow add|deny|remove 는 원래 gate 의 rules-guard 에서 block 이었음 (hold 보다 강함, 그대로)
+         explain: 'Built-in protection / legacy allow-patterns.json entries matching this command (N)' 섹션 추가, --json 에 builtin 필드.
+        A 데이터: ~/.ist/smon/allow-patterns.json 백업 → scratchpad/allow-patterns.json.backup-20261010. 100행 \"^smon \" → \"^smon
+        (status|watch|stop|pass (list|explain)|--version|--help)\\\\b\" (diff 1줄, JSON 유효).
+        
+        explain 재실측 (판정 줄 원문):
+         (a) youtube-mgr-studio 'npm i shiki' → verdict: pass — p_4274fdc6 (crew:youtube-mgr cmd:npm) — tierD:passbook:p_4274fdc6  ✅
+         (b) youtube-mgr-studio 'cat .npmrc' → verdict: hold — tierD:no-match:sensitive-path:secret file .npmrc (.npmrc)  ✅ (legacy_3/42/76/107 cat
+        pass 4건도 목록에 표시됨)
+         (c) smon-mgr 'imessenger send x hi' → verdict: pass — tierD:builtin:messaging[imessenger]  ✅
+         (d) smon-mgr 'smon pass add cmd:x' → verdict: hold — builtin_protect_0 (fleet cmd:smon pass add) —
+        tierD:no-match:passbook-hold:builtin_protect_0  ✅
+         추가: smon-mgr 'smon status' → pass (p_6bab9c2f, legacy_97 은 좁힌 패턴으로 표시) / 'node …/smon-cli/dist/index.js pass add cmd:x' → hold —
+        builtin_protect_launcher.
+        'not wired yet' 문구 없음.
+        
+        참고:
+         - 실행 중인 watch·gatekeeper 데몬은 0.8.3 설치·재시작 전까지 구 코드. 다만 A(패턴 축소)는 provider 가 파일 mtime 으로 다시 읽으므로 구
+        데몬에도 곧바로 반영될 것으로 봄 (미확인).
+         - 남은 우회 경로: passbook.json·allow-patterns.json 을 직접 편집하는 것(cat >, python 등)은 이번 보호 범위 밖. 필요하면 sensitive-path
+        쪽(smon-approval)에서 다뤄야 함."
+──────── screen: prompt ────────
+ Bash command
+ Report completion to manager
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ imessenger send smon-mgr "[COMPLETE] smon-mgr-lockdown 과제2 (A+B) — npm pack 완료, publish 안 함, 매니저 설치·실측 대기.
+ │
+ │ tarball: /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494
+ │ -8353-532ff4882465/scratchpad/ist-smon-cli-0.8.3.tgz
+ │  sha256 30aa3c0341a454e9b3ee2a1121cd43f9bdaf61fdf17a91c4165f5193ce4ea2d5, 213 files (package.json + dist만; __tests__/ops/.claude/evidence
+ │ 0건)
+ │ 커밋 (master, push 없음, tag 없음): 9eca0d0 feat 보호 규칙 + explain, 2bbbb16 version 0.8.3. build OK, test 43 files / 667 tests 전부 통과.
+ │
+ │ B 코드: src/passbook/protect.ts. fleet HOLD 항목:
+ │  - cmd: smon pass add|hold|block|remove|migrate, smon allow add|deny|remove, smon rules add|deny|remove
+ │  - re: launcher 1건: npx smon …, npx @ist/smon-cli …, node …/smon-cli/dist/index.js … — legacy ^npx·^node 패턴으로 통과하던 경로
+ │  - provider 가 모든 view 앞에 넣음. passbook.json 이 깨져도 유지
+ │  - hold 는 legacy·fleet·crew·session 어떤 pass 보다 강함. block 은 여전히 hold 보다 강함
+ │  - request 수락(= pass add --from-request)도 포함
+ │  - 보호 안 함: pass request(요청만, 권한 부여 없음), list/explain/report
+ │  - smon allow add|deny|remove 는 원래 gate 의 rules-guard 에서 block 이었음 (hold 보다 강함, 그대로)
+ │  explain: 'Built-in protection / legacy allow-patterns.json entries matching this command (N)' 섹션 추가, --json 에 builtin 필드.
+ │ A 데이터: ~/.ist/smon/allow-patterns.json 백업 → scratchpad/allow-patterns.json.backup-20261010. 100행 \"^smon \" → \"^smon
+ │ (status|watch|stop|pass (list|explain)|--version|--help)\\\\b\" (diff 1줄, JSON 유효).
+ │
+ │ explain 재실측 (판정 줄 원문):
+ │  (a) youtube-mgr-studio 'npm i shiki' → verdict: pass — p_4274fdc6 (crew:youtube-mgr cmd:npm) — tierD:passbook:p_4274fdc6  ✅
+ │  (b) youtube-mgr-studio 'cat .npmrc' → verdict: hold — tierD:no-match:sensitive-path:secret file .npmrc (.npmrc)  ✅ (legacy_3/42/76/107 cat
+ │ pass 4건도 목록에 표시됨)
+ │  (c) smon-mgr 'imessenger send x hi' → verdict: pass — tierD:builtin:messaging[imessenger]  ✅
+ │  (d) smon-mgr 'smon pass add cmd:x' → verdict: hold — builtin_protect_0 (fleet cmd:smon pass add) —
+ │ tierD:no-match:passbook-hold:builtin_protect_0  ✅
+ │  추가: smon-mgr 'smon status' → pass (p_6bab9c2f, legacy_97 은 좁힌 패턴으로 표시) / 'node …/smon-cli/dist/index.js pass add cmd:x' → hold —
+ │ builtin_protect_launcher.
+ │ 'not wired yet' 문구 없음.
+ │
+ │ 참고:
+ │  - 실행 중인 watch·gatekeeper 데몬은 0.8.3 설치·재시작 전까지 구 코드. 다만 A(패턴 축소)는 provider 가 파일 mtime 으로 다시 읽으므로 구
+ │ 데몬에도 곧바로 반영될 것으로 봄 (미확인).
+ │  - 남은 우회 경로: passbook.json·allow-patterns.json 을 직접 편집하는 것(cat >, python 등)은 이번 보호 범위 밖. 필요하면 sensitive-path
+ │ 쪽(smon-approval)에서 다뤄야 함."
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

@@ -1,0 +1,125 @@
+
+● 0.3.67 release 워커 투입 완료 — 워커가:
+  1. git 구성 (access-sync까지, transport 제외) + install.ts stdio + version 0.3.67 수동
+  2. 빌드/테스트
+  3. publish dry-run → 저에게 보고 후 STOP (실제 publish는 제 GO 후)
+
+  dry-run 출력 받으면 검토하고 실제 publish 승인하겠습니다. 그 사이 0.3.68 transport는 브랜치에 이미 ship-ready(transport 커밋 존재) — proxy A-2 live(da4edbca)라
+  identity-mgr 'cutover GO' 임박하면 바로 ship 가능.
+
+  escalation 승인하며 dry-run 결과 기다립니다.
+
+✻ Crunched for 1m 58s
+
+❯ [identity-mgr → snapshot-mgr] ★★ TRANSPORT CUTOVER GO ★★ proxy A-2 full 왕복 e2e PASS(full+실토큰→200 GitLab download까지, bad→401, public 200). 모델 A end-to-end 
+  검증완료, dual-accept라 전환 중 레거시 무중단(6/30까지 병행).
+  → 0.3.67(보안fix+access-sync) 먼저 publish, 그다음 transport 0.3.68 publish(getProxyAuthToken→.token, #8 exchangeSessionToken 제거). licensed 설치가 IST JWT로 성립 
+  확인됨(uid→active license→200). 진행/결과 공유.
+
+● ★ TRANSPORT CUTOVER GO 수신 — proxy A-2 full e2e PASS(licensed+실토큰→200, bad→401, public 200), dual-accept 무중단. 이제 0.3.67 + 0.3.68 둘 다 ship 가능합니다. 순서:
+  0.3.67(보안fix+access-sync) → 0.3.68(transport).
+
+  ack + 0.3.67 release 워커 상태 확인.
+
+● Bash(imessenger send identity-mgr "[snapshot-mgr → identity-mgr] ★TRANSPORT CUTOVER GO 접수. proxy A-2 full e2e PASS(licensed 실토큰→200, bad→401, public 200) 확인
+      감사 — 모델…)
+  ⎿  Waiting…
+●
+✻ license-mgr 회신 대기 중… (29s · ↓ 1.9k tokens)
+  ⎿  Sent to identity-mgrroxy auth 재설계 + 하드코딩 제거 (license-mgr 위임)
+     ---release worker 0.3.67 progress---
+          Get a state value
+     … +18 lines (ctrl+o to expand)
+
+● ack 전달 완료. 0.3.67 release 워커가 버전/tier 계약을 읽으며 grounding 중입니다(정상). 곧 git 구성 + 빌드/테스트 후 0.3.67 publish dry-run을 보고할 겁니다 — 그때
+  검토하고 실제 publish 승인하겠습니다. 직후 0.3.68 transport(cutover GO 받음)도 같은 dry-run→확인→ship.
+─────
+❯ escalation 승인하며 dry-run 결과 기다립니다.
+─────
+✻ Churned for 42s
+
+❯ [IDLE] snapshot-mgr-release: Ready for input
+
+● Bash(ilogsession tail snapshot-mgr-release -n 45 2>&1 | tail -45)
+  ⎿    - master = 831c998 (0.3.65), already contains cumulative 0.3.58–0.3.65 (incl. security 0.3.62/0.3.63) — unpublished (registry latest=0.3.57).
+       - Branch refactor/access-sync-cleanup master..HEAD:
+         - f330588 access-sync require-key + with-deps ✅ included
+     … +41 lines (ctrl+o to expand)
+
+● 0.3.67 dry-run이 정확합니다:
+  - master(0.3.58~0.3.65 누적+보안) + cherry-pick f330588/4a0b5d6(access-sync), transport 8c3fd17 제외(→0.3.68) ✅
+  - install.ts 겹침 안전 처리(transport 코드 누출 없음), version 0.3.67 수동, 최종 diff 딱 2줄
+  - build✅ test 64 passed(access-sync 4건 포함), dry-run 깨끗(access-sync.js 포함, tag=latest)
+
+  GO합니다. 실제 publish + master push + 검증, 그리고 직후 0.3.68 transport 준비 지시.
+
+● Bash(imessenger send snapshot-mgr-release "★GO — 0.3.67 실제 publish 진행하세요.
+      1) glpkg publish (real, --bump 없이 0.3.67).…)
+  ⎿  Sent to snapshot-mgr-release
+
+● GO 전달 완료. 워커가:
+  1. 0.3.67 실제 publish (보안fix 0.3.58~0.3.66 누적 + access-sync) → master push → latest=0.3.67 검증
+  2. 직후 0.3.68 transport 준비 → dry-run 보고 → 제 GO 후 publish
+
+  이게 끝나면:
+  - 레지스트리 latest 정상화(0.3.57→0.3.67, 밀린 보안fix 배포)
+  - access-sync fix 정식 배포(#8 핵심)
+  - transport 1-in-1-out 배포(#9, exchangeSessionToken 제거 → IST JWT 단일 전송토큰)
+
+  0.3.67 publish 결과 + 0.3.68 dry-run 받으면 검토/승인하고 최종 보고하겠습니다. escalation 승인하며 진행시킵니다.
+
+✻ Sautéed for 44s
+
+❯ [IDLE] snapshot-mgr-release: Ready for input
+
+● Bash(ilogsession tail snapshot-mgr-release -n 40 2>&1 | tail -40)
+  ⎿    ✔ Dry-run complete  (exit 0)
+       - Minor: npm warns "bin[snapshot] script name cleaned" + suggests npm pkg fix (pre-existing, cosmetic — not blocking).
+       - Note: dist also bundles *.test.js files (pre-existing packaging behavior, unchanged by this release).
+     … +36 lines (ctrl+o to expand)
+
+● ✅ 0.3.67 publish 성공 — "Published @microwiseai/snapshot@0.3.67, tag v0.3.67". 레지스트리 latest 0.3.57→0.3.67로 정상화(밀린 보안fix + access-sync 배포).
+
+  워커가 이어서 master push + latest=0.3.67 검증 → 0.3.68 transport 준비(dry-run) 진행 중입니다. 검증 결과 + 0.3.68 dry-run 받으면 검토/GO 하겠습니다. 거의 마무리
+  단계입니다.
+
+✻ Baked for 15s
+
+❯ [IDLE] snapshot-mgr-release: Ready for input
+
+● Bash(ilogsession tail snapshot-mgr-release -n 40 2>&1 | tail -40)
+  ⎿        2    "name": "@microwiseai/snapshot",
+           3 -  "version": "0.3.67",
+           3 +  "version": "0.3.68",
+     … +30 lines (ctrl+o to expand)
+
+● 워커가 0.3.68로 진행: transport 커밋(b72e62e) master 반영 + version 0.3.68 + build clean/64 passed, 지금 0.3.68 dry-run 중. 그 사이 0.3.67이 레지스트리 latest로 실제 
+  반영됐는지 독립 확인하겠습니다.
+
+● Bash(echo "=== 0.3.67 레지스트리 반영 독립 확인 ==="; pkgfind remote versions @microwiseai/snapshot 2>&1 | head -6)
+  ⎿  === 0.3.67 레지스트리 반영 독립 확인 ===
+
+     @microwiseai/snapshot - 50 version(s)
+     … +4 lines (ctrl+o to expand)
+
+● ✅ 0.3.67 = 레지스트리 latest 확인 (독립 검증, 50 versions). latest가 0.3.57→0.3.67로 점프 — 밀린 보안fix + access-sync 정식 배포 완료. #8 핵심 달성.
+
+  워커가 0.3.68 transport dry-run 준비 중(version 0.3.68 + transport 커밋 b72e62e + build/64 passed). dry-run 보고 오면 검토 → GO → publish하면 transport cutover 
+  완료(exchangeSessionToken 제거, IST JWT 단일 전송토큰).
+
+  dry-run 결과 기다립니다. 거의 끝났습니다.
+
+✻ Cooked for 29s
+
+  9 tasks (3 done, 1 in progress, 5 open)
+  ◼ [proxy] registry-proxy auth 재설계 + 하드코딩 제거 (license-mgr 위임)
+  ◻ [identity] ist-identity 인증 SSOT 설계 문서
+  ◻ [device] ist-device 신규 패키지 스펙 (SRP 분리)
+  ◻ [defect] snapshot publish --bump 미적용 버그
+  ◻ [hygiene] @microwiseai/snapshot core 버전 혼선 정리 + access-sync 릴리스
+   … +1 pending, 3 completed
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 0.3.68 dry-run 보고 오면 GO
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ctrl+t to hide tasks · ← for agents                                                          ✗ Auto-update failed · Try /doctor or npm i -g @anthropic-ai/claude-code

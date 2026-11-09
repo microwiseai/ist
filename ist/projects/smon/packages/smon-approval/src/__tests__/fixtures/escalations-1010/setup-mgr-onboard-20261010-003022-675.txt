@@ -1,0 +1,90 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T00:30:22.675Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:sensitive-path:credential-like file ${d.token} (${d.token})
+target [truncated on screen]: open(p,'w').write(s)
+        
+        p='web/app.js'
+        s=open(p).read()
+        s=s.replace("controller: null, keyOpen","controller: null, daemon: null, keyOpen")
+        s=s.replace("""// ---------------------------------------------------------------- launch""","""// ---------------------------------------------------------------- daemon
+        const DAEMON_PILL = { running: ['ok', 'Running'], stopped: ['idle', 'Stopped'], unknown: ['warn', 'Unknown'] };
+        const PENDING_LABEL = { start: 'Starting…', stop: 'Stopping…', restart: 'Restarting…' };
+        
+        function renderDaemon() {
+          const root = $('daemon');
+          const d = state.daemon;
+          if (!d) { root.replaceChildren(h('div', { class: 'card' }, h('h3', {}, 'detector-agent'), h('div', { class: 'muted small' }, 'Checking…'))); return; }
+          const busy = !!d.pending || state.busy.has('daemon');
+          const act = (action) => async () => {
+            const r = await call('daemon', `daemon.${action}`);
+            if (r) { state.daemon = r; if (r.last && !r.last.ok) toast(r.last.message); }
+            renderDaemon();
+          };
+          const [cls, text] = !d.installed ? ['idle', 'Not installed'] : d.pending ? ['warn', PENDING_LABEL[d.pending]] : DAEMON_PILL[d.state] || DAEMON_PILL.unknown;
+          const running = d.state === 'running';
+          root.replaceChildren(h('div', { class: 'card' },
+            h('h3', {}, 'detector-agent', h('span', { class: `pill ${cls}` }, text)),
+            h('div', {}, d.summary),
+            h('div', { class: 'small muted' }, 'Watches your ist-- tmux sessions and sends them to the detection service. Runs in the background.'), d.token ? h('div', { class: 'small muted' }, `Token: ${d.token}`) : null,
+            d.installed ? h('div', { class: 'row' },
+              h('button', { class: running ? 'ghost' : undefined, disabled: busy || running || !d.canStart, title: d.canStart ? undefined : d.blockedReason, onclick: act('start') }, 'Start'),
+              h('button', { class: 'ghost', disabled: busy || d.state === 'stopped', onclick: act('stop') }, 'Stop'),
+              h('button', { class: 'ghost', disabled: busy || !d.canStart, title: d.canStart ? undefined : d.blockedReason, onclick: act('restart') }, 'Restart'),
+            ) : h('div', { class: 'small muted' }, 'Install it first (part of the ist bundle: snapshot install @ist/beta).'),
+            d.installed && !d.canStart && d.blockedReason ? h('div', { class: 'warn-line' }, '⚠ ', d.blockedReason) : null,
+            d.last ? h('div', { class: `small ${d.last.ok ? 'muted' : 'warn-line'}` }, `Last ${d.last.action}: ${d.last.message}`) : null,
+            d.logFile ? h('div', { class: 'small muted' }, 'Log: ', h('span', { class: 'mono' }, d.logFile)) : null,
+          ));
+        }
+        
+        // ---------------------------------------------------------------- launch""")
+        s=s.replace("""    h('h3', {}, l.label), h('div', { class: 'small muted' }, 'Your IST account and subscriptions.'),""","""    h('h3', {}, l.label), l.hint ? h('div', { class: 'small muted' }, l.hint) : null,""")
+        s=s.replace("function renderAll() { renderProviders(); renderLaunch(); renderEnv(); }","function renderAll() { renderProviders(); renderDaemon(); renderLaunch(); renderEnv(); }")
+        s=s.replace("""  const [info, providers, controller] = await Promise.all([""","""  const [info, providers, controller, daemon] = await Promise.all([""")
+        s=s.replace("""    T.rpc('controller.status').catch(() => null),
+          ]);
+          state.info = info;
+          state.controller = controller;""","""    T.rpc('controller.status').catch(() => null),
+            T.rpc('daemon.status').catch((e) => ({ installed: true, state: 'unknown', summary: `Status check failed: ${e.message}`, canStart: false })),
+          ]);
+          state.info = info;
+          state.controller = controller;
+          state.daemon = daemon;""")
+        s=s.replace("""  else if (e.t === 'provider') { state.providers.set(e.status.id, e.status); renderProviders(); }""","""  else if (e.t === 'provider') { state.providers.set(e.status.id, e.status); renderProviders(); }
+          else if (e.t === 'daemon') { state.daemon = e.status; renderDaemon(); }""")
+        open(p,'w').write(s)
+        EOF
+        grep -n "warn-line\|\.pill\|\.mono" web/styles.css
+──────── screen: prompt (top not on screen) ────────
+ │     d.installed && !d.canStart && d.blockedReason ? h('div', { class: 'warn-line' }, '⚠ ', d.blockedReason) : null,
+ │     d.last ? h('div', { class: `small ${d.last.ok ? 'muted' : 'warn-line'}` }, `Last ${d.last.action}: ${d.last.message}`) : null,
+ │     d.logFile ? h('div', { class: 'small muted' }, 'Log: ', h('span', { class: 'mono' }, d.logFile)) : null,
+ │   ));
+ │ }
+ │
+ │ // ---------------------------------------------------------------- launch""")
+ │ s=s.replace("""    h('h3', {}, l.label), h('div', { class: 'small muted' }, 'Your IST account and subscriptions.'),""","""    h('h3', {},
+ │ l.label), l.hint ? h('div', { class: 'small muted' }, l.hint) : null,""")
+ │ s=s.replace("function renderAll() { renderProviders(); renderLaunch(); renderEnv(); }","function renderAll() { renderProviders();
+ │ renderDaemon(); renderLaunch(); renderEnv(); }")
+ │ s=s.replace("""  const [info, providers, controller] = await Promise.all([""","""  const [info, providers, controller, daemon] = await
+ │ Promise.all([""")
+ │ s=s.replace("""    T.rpc('controller.status').catch(() => null),
+ │   ]);
+ │   state.info = info;
+ │   state.controller = controller;""","""    T.rpc('controller.status').catch(() => null),
+ │     T.rpc('daemon.status').catch((e) => ({ installed: true, state: 'unknown', summary: `Status check failed: ${e.message}`, canStart: false
+ │ })),
+ │   ]);
+ │   state.info = info;
+ │   state.controller = controller;
+ │   state.daemon = daemon;""")
+ │ s=s.replace("""  else if (e.t === 'provider') { state.providers.set(e.status.id, e.status); renderProviders(); }""","""  else if (e.t ===
+ │ 'provider') { state.providers.set(e.status.id, e.status); renderProviders(); }
+ │   else if (e.t === 'daemon') { state.daemon = e.status; renderDaemon(); }""")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ grep -n "warn-line\|\.pill\|\.mono" web/styles.css
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

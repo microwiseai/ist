@@ -1,0 +1,110 @@
+[smon] ESCALATION smon-mgr-core @ 2026-10-10T06:05:34.835Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:sensitive-path:secret dir .ssh/ (*/nconst)
+target [truncated on screen, cut at 4000 chars]:  * as incomplete (smon-approval `target [truncated on screen | cut at N chars]:`);
+         * smon-core itself never cuts. If the screen file cannot be written the line
+         * carries `screen=unavailable` and the full message as `full="<json>"`.
+         *
+         * Parsing is best-effort over the existing notice shapes (smon-approval
+         * formatEscalationNotice: "<type>:<action> — <reason>\\ntarget: …\\n        <cont>\\n──── screen …",
+         * monitor alerts "Waiting for Ns: …").
+         */
+        
+        '''
+        s=s.replace(old_hdr,new_hdr)
+        s=s.replace("export const MAX_LINE_CHARS = 300\nexport const TARGET_MAX = 80\n","")
+        s=s.replace("/** A single-line message longer than this also gets a detail file (it may be cut). */\nexport const DETAIL_FILE_OVER =
+        200\n","")
+        s=s.replace("const TARGET_LINE = /^\\s*target(?:\\s*\\[[^\\]]*\\])?\\s*:\\s*(.*)$/is\n",
+         "const TARGET_LINE = /^\\s*target(?:\\s*\\[([^\\]]*)\\])?\\s*:\\s*(.*)$/is\n/** smon-approval formatTargetLine indents a multi-line target's continuation lines by 8 spaces. */\nconst TARGET_CONT = /^ {8}(.*)$/s\n")
+        s=s.replace("const cut = (s: string, n: number): string => (s.length <= n ? s : n <= 1 ? s.slice(0, n) : s.slice(0, n - 1) + '…')\n","") s=s.replace("""  target: string | null
+          /** The notice""","""  target: string | null
+          /** The upstream notice flags the target as incomplete (`target [truncated …]:`). */
+          targetTruncated: boolean
+          /** The notice""")
+        s=s.replace("""  let target: string | null = null
+          for (const l of lines.slice(1)) {
+            const t = TARGET_LINE.exec(l)
+            if (t) { target = oneLine(t[1]); break }
+          }
+          const hasDetail = lines.slice(1).some((l) => l.trim().length > 0)
+          return { typeAction, reason, target, hasDetail }""","""  let target: string | null = null
+          let targetTruncated = false
+          for (let i = 1; i < lines.length; i++) {
+            const t = TARGET_LINE.exec(lines[i])
+            if (!t) continue
+            targetTruncated = t[1] !== undefined && /truncat|cut/i.test(t[1])
+            // Full target: the header line plus its 8-space-indented continuation lines.
+            const parts = [t[2].trim()]
+            for (let j = i + 1; j < lines.length; j++) {
+              const c = TARGET_CONT.exec(lines[j])
+              if (!c) break
+              parts.push(c[1].trimEnd())
+            }
+            target = parts.join('\\n').trim()
+            break
+          }
+          const hasDetail = lines.slice(1).some((l) => l.trim().length > 0)
+          return { typeAction, reason, target, targetTruncated, hasDetail }""")
+        old_fmt=s[s.index("  if (eventType === 'escalation') {\n    const head"):s.index("/** Does the original message")]
+        new_fmt="""  if (eventType === 'escalation') {
+            const head = `[smon] ESCALATE ${token(session)} ${p.typeAction ? token(p.typeAction) : '-'}${fileField}`
+            const flag = p.targetTruncated ? ' target_truncated=1' : ''
+            const target = p.target !== null ? ` target=${q(p.target)}` : ''
+            return `${head}${flag} reason=${q(p.reason)}${full}${target}`
+          }
+          const head = `[smon] ${token(eventType.toUpperCase())} ${token(session)}${fileField.replace(' screen=', ' detail=')}`
+          const text = p.typeAction ? `${p.typeAction} ${p.reason}` : p.reason
+          return `${head} text=${q(text)}${full}`
+        }
+        
+        """
+        s=s.replace(old_fmt,new_fmt)
+        s=s.replace("""/** Does the original message carry content that does not fit the one line? Pure. */
+        export function needsDetailFile(message: string): boolean {
+          // Multi-line, or a single line long enough to be cut in the ~300-char line.
+          return message.trim().includes('\\n') || oneLine(message).length > DETAIL_FILE_OVER
+        }""","""/** Is the original message multi-line (screen block → detail file)? Pure. */
+        export function needsDetailFile(message: string): boolean {
+          // Nothing is cut any more, so a long single line needs no file.
+          return message.trim().includes('\\n')
+        }""")
+        open(p,'w').write(s)
+        i='src/index.ts'
+        t=open(i).read().replace("  MAX_LINE_CHARS,\n","")
+        open(i,'w').write(t)
+        EOF
+        python3 /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-core/ad4e16de-527e-4408 -b515-fed91d7f632d/scratchpad/edit.py && git
+──────── screen: prompt (top not on screen) ────────
+ │ new_fmt="""  if (eventType === 'escalation') {
+ │     const head = `[smon] ESCALATE ${token(session)} ${p.typeAction ? token(p.typeAction) : '-'}${fileField}`
+ │     const flag = p.targetTruncated ? ' target_truncated=1' : ''
+ │     const target = p.target !== null ? ` target=${q(p.target)}` : ''
+ │     return `${head}${flag} reason=${q(p.reason)}${full}${target}`
+ │   }
+ │   const head = `[smon] ${token(eventType.toUpperCase())} ${token(session)}${fileField.replace(' screen=', ' detail=')}`
+ │   const text = p.typeAction ? `${p.typeAction} ${p.reason}` : p.reason
+ │   return `${head} text=${q(text)}${full}`
+ │ }
+ │
+ │ """
+ │ s=s.replace(old_fmt,new_fmt)
+ │ s=s.replace("""/** Does the original message carry content that does not fit the one line? Pure. */
+ │ export function needsDetailFile(message: string): boolean {
+ │   // Multi-line, or a single line long enough to be cut in the ~300-char line.
+ │   return message.trim().includes('\\n') || oneLine(message).length > DETAIL_FILE_OVER
+ │ }""","""/** Is the original message multi-line (screen block → detail file)? Pure. */
+ │ export function needsDetailFile(message: string): boolean {
+ │   // Nothing is cut any more, so a long single line needs no file.
+ │   return message.trim().includes('\\n')
+ │ }""")
+ │ open(p,'w').write(s)
+ │ i='src/index.ts'
+ │ t=open(i).read().replace("  MAX_LINE_CHARS,\n","")
+ │ open(i,'w').write(t)
+ │ EOF
+ │ python3 /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-core/ad4e16de-527e-4408
+ │ -b515-fed91d7f632d/scratchpad/edit.py && git diff --stat
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

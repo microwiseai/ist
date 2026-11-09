@@ -1,0 +1,24 @@
+ Bash command
+ Report completion to manager
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ imessenger send smon-mgr "[COMPLETE] smon-approval WIP 커밋 4404f2f (master, push/배포 없음). test 24파일 678 pass + 2 todo (3.7s), build OK.
+ │ 들어간 정책: (1) unparseable 라우팅 'policy' — 위험/해석불가만 humanOnly, 나머지 bot (MATCH 안 함). 기본값 'human'(이전 동작)이고 아직 아무
+ │ 데서도 연결 안 함 (2) rules-guard 오탐 수정 — 보호 디렉터리 안에서 읽기는 DENY 안 함, {id} 중괄호 오탐 수정, deny/review 두 가지 판정 (3) 결정
+ │ B: 세션 자기 scratchpad 쓰기 허용 (sessionContext/sessionPaths). sessionContextResolver를 연결해야 켜짐. 단 /tmp Write/Edit SAFE 해제는
+ │ 기본으로 켜짐 (4) DENY 반복 알림 억제 5m/15m/30m — 기본으로 켜짐.
+ │ 내가 고친 것: 실패 12건 중 9건은 이 머신 ~/.ist/sbot/config.json safePatterns(^touch/^cp/^mv/^echo)가 테스트에 섞인 문제라 테스트 HOME을
+ │ 격리(policy1009.test.ts:9). 1건은 scratchpad 안에서만 쓰는 명령(rm -rf \$S/wt/*)의 glob 오탐 sensitive 판정을 무시하게
+ │ 수정(deterministicGate.ts scratchpadOnly).
+ │ 남은 것(todo): (a) 'ls .[!.]*' — sbot 2.5.0이 감지 못 함, sbot 쪽 수정 필요 (b) 'X=\$(pwd); cp a \$X/b' — P0-b 쓰기 대상 가드 필요해서 미구현.
+ │ P0-a(설정 축소): 레포 안에는 없음. 위 sbot config safePatterns 축소를 말하는 거라면 손대지 않았음. P0-b: 이미 들어간 건 bot 경로에서
+ │ redirect/tee 대상만 workspace/scratchpad 안인지 보는 검사. cp/mv 목적지 검사는 없음. 연결(approver 옵션 주입)도 아직 안 함." 2>&1 | tail -2
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: imessenger send smon-mgr '[COMPLETE] smon-approval WIP 커밋 4404f2f (master, push/배포 없음). test 24파일 678
+      pass + 2 todo (3.7s), build OK. *
+   3. No
+
+ Esc to cancel · Tab to amend

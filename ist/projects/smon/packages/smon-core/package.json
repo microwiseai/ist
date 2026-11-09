@@ -1,0 +1,44 @@
+{
+  "name": "@ist/smon-core",
+  "version": "0.4.4",
+  "type": "module",
+  "description": "Session monitor core - state detection, WebSocket connection, notification sending",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@ist/connection-config": "^0.2.2",
+    "@ist/detector-client": "^0.7.0",
+    "@ist/messenger-inbox": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.7",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/session-sync.smon-core.git"
+  }
+}

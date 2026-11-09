@@ -1,0 +1,37 @@
+[smon] ESCALATION smon-mgr-approval @ 2026-10-10T10:57:03.981Z
+
+bash:execute — DENY (safety): tierD:deny:rules-guard:config-write:tsx (mentions protected path)
+target: F=~/.ist/smon/escalations/edu-mgr-r-mcp-20261010-085847-038.txt npx tsx -e "
+        import { readFileSync } from 'fs'
+        import { detectPermissionRequest, evaluateSafety } from '@ist/sbot'
+        import { evaluateTierD } from './src/deterministicGate.ts'
+        const lines = readFileSync(process.env.F, 'utf-8').split('\n')
+        const si = lines.findIndex((l) => /^─+ screen: /.test(l))
+        const scr = lines.slice(si + 1).join('\n')
+        const r = detectPermissionRequest(scr)
+        console.log(r); console.log(evaluateSafety(r)); console.log(evaluateTierD('s', r, { unparseableRouting: 'policy' })) console.log(evaluateTierD('s', r, { unparseableRouting: 'policy', autoApproveRules: { match: (t) => /.*/.test(t) ? '.*' : null } }))
+        "
+──────── screen: prompt ────────
+ Bash command
+ Probe sbot parse and current gate on fixture
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ F=~/.ist/smon/escalations/edu-mgr-r-mcp-20261010-085847-038.txt npx tsx -e "
+ │ import { readFileSync } from 'fs'
+ │ import { detectPermissionRequest, evaluateSafety } from '@ist/sbot'
+ │ import { evaluateTierD } from './src/deterministicGate.ts'
+ │ const lines = readFileSync(process.env.F, 'utf-8').split('\n')
+ │ const si = lines.findIndex((l) => /^─+ screen: /.test(l))
+ │ const scr = lines.slice(si + 1).join('\n')
+ │ const r = detectPermissionRequest(scr)
+ │ console.log(r); console.log(evaluateSafety(r)); console.log(evaluateTierD('s', r, { unparseableRouting: 'policy' }))
+ │ console.log(evaluateTierD('s', r, { unparseableRouting: 'policy', autoApproveRules: { match: (t) => /.*/.test(t) ? '.*' : null } }))
+ │ "
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Tilde in assignment value — bash may expand at assignment time
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

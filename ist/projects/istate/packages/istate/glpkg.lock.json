@@ -1,0 +1,22 @@
+{
+  "generatedFor": "@ist/istate@0.6.0",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:1243e40df7fb0a190a59b0af8fbc2af329fdbecb4cb14338dc69ec799bd81fe1",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/istate-events",
+      "requestedBy": [
+        "@ist/istate"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.1"
+    }
+  ]
+}

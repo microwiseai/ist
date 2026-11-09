@@ -1,0 +1,118 @@
+
+[38;5;114m●[39m [1mBash[0m(echo "######## cli-auth!1 → master ########"; cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity/packages/cli-auth && gl…)
+[38;5;246m  ⎿  [39m######## cli-auth!1 → master ########
+     ! No pipeline running on feat/cli-auth-v2
+     ✓ Merged
+     [94m]8;id=wnlvpg;https://gitlab.com/microwiseai/ist-identity.packages.cli-auth/-/merge_requests/1\https://gitlab.com/microwiseai/ist-identity.packages.cli-auth/-/merge_requests/1[39m]8;;\
+
+[38;5;231m●[39m cli-auth!1 merged. Now ist-cli and ist-sesh:
+
+[38;5;114m●[39m [1mBash[0m(echo "######## ist-cli!1 → master ########"; cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-cli && glab mr merge 1 -R microwi…)
+[38;5;246m  ⎿  [39m######## ist-cli!1 → master ########
+     ! No pipeline running on feat/cli-auth-v2-migration
+     ✓ Merged
+     [2m… +4 lines (ctrl+o to expand)[0m
+[38;5;246m  ⎿  Shell cwd was reset to /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity[39m
+
+[38;5;231m●[39m ist-cli merged. ist-sesh failed — the project [1mmoved[0m to [38;5;153mmicrowiseai/ist.sesh[39m (the earlier remote hint). Retrying with the canonical path:
+
+[38;5;114m●[39m [1mBash[0m(echo "######## ist.sesh!1 → main (moved project path) ########"; cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/sesh/packages/cli…)
+[38;5;246m  ⎿  [39m######## ist.sesh!1 → main (moved project path) ########
+     ! No pipeline running on feat/cli-auth-v2-migration
+     ✓ Merged
+     [94m]8;id=1ustb5u;https://gitlab.com/microwiseai/ist.sesh/-/merge_requests/1\https://gitlab.com/microwiseai/ist.sesh/-/merge_requests/1[39m]8;;\
+[38;5;246m  ⎿  Shell cwd was reset to /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity[39m
+
+[38;5;231m●[39m All 3 merged. Now safe local cleanup (cli-auth + ist-cli are clean; [1msesh left untouched[0m to preserve the foreign WIP):
+
+[38;5;246m●[39m [1mBash[0m(echo "######## cli-auth: back to master, prune local branch ########"
+      CLIAUTH=/home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-ide…)
+[38;5;246m  ⎿  Waiting…[39m
+[38;5;114m●[39m
+[38;5;174m✽[39m [38;5;174mPondering… [38;5;246m(1m 8s · ↓[39m [38;5;246m2.7k tokens)[39m
+     ######## cli-auth: back to master, prune local branch ########
+[38;5;244m─────[39mYour branch is up to date with 'origin/master'.
+ [38;5;246m [39m    create mode 100644 src/token.test.ts
+[38;5;244m─────[2m[39m… +15 lines (ctrl+o to expand)[0m
+
+[38;5;231m●[39m All 3 merged cleanly, local branches pruned (sesh preserved). Reporting to manager.
+
+[38;5;114m●[39m [1mBash[0m(imessenger send identity-mgr "[COMPLETE] MR 3개 머지 완료. 충돌 0.…)
+[38;5;246m  ⎿  [39mSent to identity-mgr
+
+[38;5;231m●[39m [1m✅ MR 3개 머지 완료 — cli-auth v2 트랙 종료[0m
+
+  ┌─────────────────────┬───────────┬──────────────────┐
+  │         MR          │   결과    │ master/main HEAD │
+  ├─────────────────────┼───────────┼──────────────────┤
+  │ [1mcli-auth!1[0m → master │ ✅ merged │ [38;5;153m44bf19b[39m          │
+  ├─────────────────────┼───────────┼──────────────────┤
+  │ [1mist-cli!1[0m → master  │ ✅ merged │ [38;5;153md3ed3e3[39m          │
+  ├─────────────────────┼───────────┼──────────────────┤
+  │ [1mist.sesh!1[0m → main   │ ✅ merged │ (remote main)    │
+  └─────────────────────┴───────────┴──────────────────┘
+
+  [1m처리 노트[0m:
+  - [1m충돌 0[0m, 전부 clean merge. 원격 소스 브랜치 [38;5;153m--remove-source-branch[39m로 삭제.
+  - [1mist-sesh moved 프로젝트[0m: 첫 머지 시도 [38;5;153m405 (moved project)[39m → 정식 경로 [38;5;153mmicrowiseai/ist.sesh[39m로 재시도 성공.
+  - [1m로컬 정리[0m: cli-auth·ist-cli는 default 브랜치 복귀 + 로컬 feature 브랜치 삭제. [1msesh는 보존[0m (타 세션 무관 WIP unstaged 유지 — 워킹트리/브랜치 미건드림; 머지는 remote
+  main에 반영).
+
+  [1m미검증 1건 (매니저 추적 / [38;5;153mauth-test-strategy[39m 최종 QA)[0m: [38;5;153msignInWithPopup→loopback[39m 브라우저 팝업 글루 — 헤드리스 e2e 미포함. 토큰 생산경로([38;5;153m/api/auth/provider[39m)는 e2e PASS.
+
+  매니저에 보고 완료. cli-auth v2 트랙 [1mpark[0m 합니다. 🟢 대기.
+
+[38;5;246m✻[39m [38;5;246mWorked for 1m 55s[39m
+
+[38;5;239m[48;5;237m❯ [38;5;231m[identity-mgr] 새 과제 3건(레거시 정리 인프라). 사용자 지시: 폐쇄안내를 단일 패키지로, 죽은 레거시 폴더 정리.[39m
+
+  [38;5;231m(1) ★@ist/auth-kit 스킷 publish: /home/crimson/manager24/workspace-center/skits/auth-kit/ 에 내가 작성해둠(skit.json + prompts/auth-ssot.md + [39m
+  [38;5;231mprompts/auth-migration.md). 검토 후 'skit pack' + 'skit publish'(@ist GitLab). publish 후 'skit prompt show auth-ssot'로 확인.[39m
+
+  [38;5;231m(2) ★@ist/sunset 패키지 scaffold(범용 폐기-안내 유틸, 경량·의존0):[39m
+  [38;5;231m   - export sunsetNotice({what, useInstead, removedAfter, docs}): void → 표준 안내를 stderr로(예: 'X is retired. Use Y. (this notice removed after <date>; see [39m
+  [38;5;231m<docs>)').[39m
+  [38;5;231m   - export sunsetExit(opts, code=1): 안내+process.exit(폐기된 CLI 명령용).[39m
+  [38;5;231m   - 선택: 알려진 retirement 레지스트리(auth 항목들 키로). README+테스트. 위치=ist-identity/packages/sunset 권장(또는 standalone, 네 판단). [39m
+  [38;5;231m미publish(scaffold+빌드+테스트만, 내 승인 후 publish).[39m
+
+  [38;5;231m(3) ★레거시 인벤토리+정리계획(보고만, 삭제 금지):[39m
+  [38;5;231m   - auth 레거시 폴더/패키지 전수: @microwiseai/cli-auth fork 위치, ist-auth worker, proxy SESSIONS KV/whitelist 코드, license opaque session 코드, snapshot [39m
+  [38;5;231mexchangeSessionToken, ~/.ist/session-token writer, 중복패키지(microwiseai-setup 등) 등.[39m
+  [38;5;231m   - 각각 분류: [DEAD 지금삭제안전] vs [IN-TRANSITION cutover후] vs [KEEP], + 소유 레포/매니저.[39m
+  [38;5;231m   - sunset stub으로 교체할 진입점 목록.[39m
+  [38;5;231m   결과 보고 → 내가 안전한 것만 삭제 라우팅(cutover 안 깨게). ★cross-repo 레거시 삭제는 절대 지금 하지 마라, 인벤토리·계획만.[39m
+  [38;5;231m지금 (1)(2)scaffold + (3)인벤토리. publish/삭제는 내 승인 후.[39m
+
+[38;5;231m[49m●[39m 3건 착수합니다. (1) auth-kit 검토 + (3) 레거시 인벤토리 조사를 병렬로 시작하고, (2) sunset scaffold를 이어서 진행합니다.
+
+  먼저 (1) auth-kit 파일 검토 + (3) 인벤토리 조사 에이전트 기동:
+
+[38;5;114m●[39m [1mBash[0m(AK=/home/crimson/manager24/workspace-center/skits/auth-kit; echo "=== tree ==="; find "$AK" -type f | sort; echo "=== skit.json ==="; cat "$AK/skit.json"; echo…)
+[38;5;246m  ⎿  [39m=== tree ===
+     /home/crimson/manager24/workspace-center/skits/auth-kit/prompts/auth-migration.md
+     /home/crimson/manager24/workspace-center/skits/auth-kit/prompts/auth-ssot.md
+     [2m… +127 lines (ctrl+o to expand)[0m
+
+[38;5;231m●[39m auth-kit 내용은 모든 계약(auth-token-contract / credential-schema / consolidation-lens)과 정확히 일치합니다 — 수정 불필요. (1) skit pack/publish 진행 + (3) 인벤토리
+  조사 에이전트를 병렬 기동합니다.
+
+[38;5;246m●[39m [1mExplore[0m(Legacy auth inventory + cleanup plan)
+[38;5;246m  ⎿  [1m[39mBash[0m(# Search for imports of deprecated auth packages…)
+     [1mBash[0m(find /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity/packages/identity-api -name "*.ts" | head -10…)
+     [38;5;246mRunning…[39m
+     [1mRead[0m(]8;id=ahx983;file:///home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity/packages/identity-api/src/index.ts\packages/identity-api/src/index.ts]8;;\)
+     [1mBash[0m(# Count @ist/auth consumers (not in node_modules)…)
+     [38;5;246mRunning…[39m
+     [38;5;246m… +61 tool uses (ctrl+o to expand)[39m
+     [38;5;246m(ctrl+b ctrl+b (twice) to run in background)[39m
+
+[38;5;174m✽[39m [38;5;216mIonizing…[38;5;174m [38;5;246m(18m 48s · ↓[39m [38;5;246m6.1k tokens)[39m
+
+[38;5;244m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[38;5;246m❯ [7m[39m [0m
+[38;5;244m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m  [38;5;147m⏵⏵ accept edits on[38;5;246m (shift+tab to cycle) · esc to interrupt · ↓ to manage[39m
+
+[1m  ● main[0m                                                                                                                                    [38;5;246m↑/↓ to select · Enter to view
+ [39m [38;5;246m◯[39m [38;5;246mExplore[39m  [38;5;246mLegacy[39m [38;5;246mauth[39m [38;5;246minventory[39m [38;5;246m+[39m [38;5;246mcleanup[39m [38;5;246mplan[39m                                                                                                                 [38;5;246m23m[39m [38;5;246m31s

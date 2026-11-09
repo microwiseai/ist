@@ -1,0 +1,33 @@
+✻ Churned for 8s · done 6:14 PM
+
+❯ [IDLE] smon-mgr: Ready for input
+
+● Bash(foreman flag show smon-mgr)
+  ⎿  smon-mgr: no owner request
+
+● Bash(smon prompt smon-mgr -n 10)
+  ⎿  ● Someone else (smon, most likely) answered that prompt before my key arrived. My key wasn't sent, and nothing stray was left in the input box.
+
+       smon-approval is now working on the A+B implementation. It's reading the start of handlePermission and the session-cleanup hooks. It also con
+     … +38 lines (ctrl+o to expand)
+
+● Bash(foreman flag set smon-mgr --kind question --why "H3: timing of sbot 2.7.0 stable (latest) release of a T1 smon package" --match "Next for
+      smon-cli: when smon-ap…)
+  ⎿  Waiting…
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Re-flag smon-mgr owner question
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ foreman flag set smon-mgr --kind question --why "H3: timing of sbot 2.7.0 stable (latest) release of a T1 smon package" --match "Next for smon-cli:
+ │ when smon-approval 0.9.0-beta.0 is out, it adds the await" --note "last line: The sbot 2.7.0 stable question stays with you"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: foreman flag *
+   3. No
+
+ Esc to cancel · Tab to amend
+

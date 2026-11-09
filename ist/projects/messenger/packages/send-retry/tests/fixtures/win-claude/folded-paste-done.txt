@@ -1,0 +1,18 @@
+  L037 바다 가나다 abc 가나다 abc 가나다 abc 가나다 abc 가나다 abc
+  L038 바다 가나다 abc 가나다 abc 가나다 abc 가나다 abc 가나다 abc
+  L039 바다 가나다 abc 가나다 abc 가나다 abc 가나다 abc 가나다 abc
+  L040 바다 가나다 abc 가나다 abc 가나다 abc 가나다 abc 가나다 abc
+  Q: How many lines starting with L did you receive? Reply with just the
+
+  number.
+
+● 40
+
+✻ Cogitated for 1s · done 6:15 AM
+
+────────────────────────────────────────────────────────────────────────────────
+
+>
+────────────────────────────────────────────────────────────────────────────────
+
+  paste again to expand                  √ Update installed · Restart to apply

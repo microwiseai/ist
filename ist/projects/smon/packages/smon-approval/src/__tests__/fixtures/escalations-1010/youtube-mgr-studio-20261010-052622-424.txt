@@ -1,0 +1,21 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T05:26:22.424Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:sensitive-path:secret file .npmrc (cli/.npmrc)
+target: cd /home/user/manager24/workspace-center/microwiseai/business/marketing/projects/youtube/projects/stream-bgm/packages && ls -a cli; node -e
+        "const p=require('./cli/package.json');console.log(JSON.stringify({repository:p.repository,publishConfig:p.publishConfig,deps:p.dependencies},null,1))"; grep -E "registry" cli/.npmrc core/.npmrc 2>/dev/null | sed -E 's/(_authToken|_auth|_password)=.*/\1=***/'; glab api
+        "groups/microwiseai/packages?package_name=@stream-bgm/cli&per_page=3" 2>/dev/null | node -e "let
+        s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{for(const p of
+        JSON.parse(s))console.log(p.name,p.version,p.package_type,p._links?.web_path)}catch(e){console.log('n/a',s.slice(0,200))}})"
+──────── screen: prompt ────────
+ Bash command
+ Check how @stream-bgm scope resolves to microwiseai group
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /home/user/manager24/workspace-center/microwiseai/business/marketing/projects/youtube/projects/stream-bgm/packages && ls -a cli; node -e
+ │ "const p=require('./cli/package.json');console.log(JSON.stringify({repository:p.repository,publishConfig:p.publishConfig,deps:p.dependencies}
+ │ ,null,1))"; grep -E "registry" cli/.npmrc core/.npmrc 2>/dev/null | sed -E 's/(_authToken|_auth|_password)=.*/\1=***/'; glab api
+ │ "groups/microwiseai/packages?package_name=@stream-bgm/cli&per_page=3" 2>/dev/null | node -e "let
+ │ s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{for(const p of
+ │ JSON.parse(s))console.log(p.name,p.version,p.package_type,p._links?.web_path)}catch(e){console.log('n/a',s.slice(0,200))}})"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

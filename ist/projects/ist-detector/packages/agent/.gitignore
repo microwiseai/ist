@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+coverage/
+.npmrc
+CAPTURE-ANALYSIS.md
+SEND-STOP-ANALYSIS.md

@@ -1,0 +1,24 @@
+
+
+> Answer in Korean, in one short sentence, without using any tools: what is     
+  2+3? Then draw a 3-wide box using box-drawing characters.                     
+
+● 2+3은 5입니다.
+  
+  ┌───┐
+  │   │                                                                         
+  └───┘                                                                         
+
+✻ Cooked for 2s · done 11:26 AM
+
+> Without using any tools, write a numbered list from 1 to 400 where each line  
+  is a different short English sentence about the sea.                          
+
+✻ Noodling… (7s · ↓ 473 tokens)
+  ⎿  Tip: Working on a plan or design doc? Ask Claude to publish it as an 
+     artifact — a polished web page you can open in your browser.
+                                                                                
+────────────────────────────────────────────────────────────────────────────────
+> 
+────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt

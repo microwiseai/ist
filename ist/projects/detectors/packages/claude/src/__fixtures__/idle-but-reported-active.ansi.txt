@@ -1,0 +1,126 @@
+[38;5;246m  ⎿  [39mAdded [1m2[0m lines, removed [1m2[0m lines
+     [2m[38;5;231m  4 [0m[38;5;231m > 대화 메모리에 의존하지 않고 **이 문서를 단일 출처**로 삼아 미반영 항목을 추적/재개한다.[39m
+     [2m[38;5;231m  5 [0m[38;5;231m >[39m
+     [2m[38;5;231m  6 [0m[38;5;231m > **작성/갱신:** 2026-05-31 (dash-room-mgr). 라운드: SSOT 통합 직후 QA → 수정 2 phase 완료.[39m
+     [38;5;167m[48;5;52m  7 -[38;5;231m> **상태 요약:** ✅ **전부 완료·live화** — QA 발견 코드 수정 + 재퍼블리시 라운드(§3) + push 끝. 남은 것은 dashboard vite-build 선재버그(§5, 별도 트랙)뿐.                        [39m[49m
+     [38;5;167m[48;5;52m  8 -[38;5;231m> **최종 latest:** room-types **0.1.1** / room-token-server **0.1.4** / room-service **0.1.6** / room-token-agent **0.1.2** (전부 publish+push 완료, 흐름 재검증 PASS).          [39m[49m
+     [38;5;77m[48;5;22m  7 +[38;5;231m> **상태 요약:** ✅ **전부 완료·live화** — QA 발견 코드 수정 + 재퍼블리시(§3) + dashboard [48;5;28m빌드[48;5;22m 선재버그(§5[48;5;28m)[48;5;22m [48;5;28m근본수정[48;5;22m [48;5;28m+ push 끝. **남은 [48;5;22m트랙[48;5;28m 없음[48;5;22m.[48;5;28m**[48;5;22m                              [39m[49m
+     [38;5;77m[48;5;22m  8 +[38;5;231m> **최종 latest:** room-types **0.1.1** / room-token-server **0.1.4** / room-service **0.[48;5;28m2[48;5;22m.[48;5;28m0[48;5;22m** / room-token-agent **0.1.2** (전부 publish+push, 흐름 재검증 PASS[48;5;28m, dashboard vite [39m[49m
+     [38;5;77m[48;5;22m    +[38;5;231m[48;5;28mbuild PASS[48;5;22m).                                                                                                                                                                     [39m[49m
+     [2m[38;5;231m [0m [2m[38;5;231m9[0m [38;5;231m >[39m [38;5;231m**검증[39m [38;5;231m도구[39m [38;5;231m주의:**[39m [38;5;231m`ssot`는[39m [38;5;231m`@ist`(GitLab)[39m [38;5;231m못[39m [38;5;231m읽어[39m [38;5;231mfalse-green[39m [38;5;231m→[39m [38;5;231m실제[39m [38;5;231m검증은[39m [38;5;231m`mwd-deps`/`mwd-lint`.[39m [38;5;231m(§5)[39m
+     [2m[38;5;231m 10[0m [38;5;231m [39m
+     [2m[38;5;231m 11[0m [38;5;231m ##[39m [38;5;231m0.[39m [38;5;231mSSOT[39m [38;5;231m통합[39m [38;5;231m베이스라인[39m
+
+[38;5;114m●[39m [1mUpdate[0m(]8;id=vitojw;file:///home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-dashboard/experimental/room/architecture/QA-FINDINGS.md\architecture/QA-FINDINGS.md]8;;\)
+[38;5;246m  ⎿  [39mAdded [1m1[0m line, removed [1m1[0m line
+     [2m[38;5;231m 71 [0m[38;5;231m ## 5. 🔧 도구/인프라 — 별도 트랙[39m
+     [2m[38;5;231m 72 [0m[38;5;231m - **의존 그래프 건강**(`mwd-deps`): 순환 0, room-types 단방향 단일출처, 잔존 wire 재정의 0, Axis B 분리.[39m
+     [2m[38;5;231m 73 [0m[38;5;231m - **`ssot` false-green**: `@ist` 못 읽음 → "통과"가 공허. (선택) ssot config에 GitLab custom registry 지정 후 재실행해야 도구검증 완료. 현재 mwd-deps가 대체.[39m
+     [38;5;167m[48;5;52m 74 -[38;5;231m- **🔴 room-dashboard 프로덕션 빌드 버그(선재, 별도 트랙):** `@ist/token-stats-core`가 `@ist/claude-token-reader` 정적 import → `node:fs` 브라우저 번들 유입(`jsonl-parser.js`) →[39m[49m
+     [38;5;167m[48;5;52m    -[38;5;231m `vite build` 실패. R0에서도 재현(SSOT 무관). dev 서버는 정상. **room 밖 공유 패키지(detector도 사용)라 cross-system — 별도 집중 트랙 필요.** TODO.md 티켓 기록됨.               [39m[49m
+     [38;5;77m[48;5;22m 74 +[38;5;231m- **✅ RESOLVED — room-dashboard 프로덕션 빌드 버그(선재):** 원인 = `room-service` barrel이 Node 전용 `localTokenService`(→`token-stats-core`→`claude-token-reader`→`node:fs`)를 [39m[49m
+     [38;5;77m[48;5;22m    +[38;5;231m브라우저로 끌어옴. **수정(A2, room-service 0.2.0):** Node 전용 스캔을 `@ist/room-service/local` subpath로 분리, 브라우저 barrel은 서버 데이터 전용(`getMergedRoomRanking`은 `opti[39m[49m
+     [38;5;77m[48;5;22m    +[38;5;231mons.localSummary` 주입 방식, 행위 보존). dashboard 핀 `^0.2.0`. **token-stats-core/claude-token-reader 무수정**(우리 경계에서만 끊음). 검증: `vite build` PASS(exit 0), typecheck[39m[49m
+     [38;5;77m[48;5;22m    +[38;5;231m 0, vitest 32/53, dist에 node:fs 없음. push 완료.                                                                                                                                [39m[49m
+     [2m[38;5;231m 75[0m [38;5;231m [39m
+     [2m[38;5;231m 76[0m [38;5;231m ##[39m [38;5;231m6.[39m [38;5;231m종합[39m
+     [2m[38;5;231m 77[0m [38;5;231m ✅[39m [38;5;231mSSOT[39m [38;5;231m통합[39m [38;5;231m+[39m [38;5;231mQA[39m [38;5;231mHIGH[39m [38;5;231m2[39m [38;5;231m/[39m [38;5;231mMED[39m [38;5;231m/[39m [38;5;231mLOW[39m [38;5;231m/[39m [38;5;231mProvider[39m [38;5;231m**전부[39m [38;5;231m수정·publish·push[39m [38;5;231m완료(live)**.[39m [38;5;231m흐름[39m [38;5;231m재검증[39m [38;5;231mPASS.[39m [38;5;231m**남은[39m [38;5;231m일은[39m [38;5;231m§5[39m [38;5;231mdashboard[39m [38;5;231mvite-build[39m [38;5;231m선재버그(별도[39m [38;5;231m트랙)뿐.**[39m
+
+[38;5;114m●[39m [1mUpdate[0m(]8;id=vitojw;file:///home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-dashboard/experimental/room/architecture/QA-FINDINGS.md\architecture/QA-FINDINGS.md]8;;\)
+[38;5;246m  ⎿  [39mAdded [1m1[0m line, removed [1m1[0m line
+     [2m[38;5;231m 74 [0m[38;5;231m - **✅ RESOLVED — room-dashboard 프로덕션 빌드 버그(선재):** 원인 = `room-service` barrel이 Node 전용 `localTokenService`(→`token-stats-core`→`claude-token-reader`→`node:fs`)를 [39m
+     [2m[38;5;231m    [0m[38;5;231m 브라우저로 끌어옴. **수정(A2, room-service 0.2.0):** Node 전용 스캔을 `@ist/room-service/local` subpath로 분리, 브라우저 barrel은 서버 데이터 전용(`getMergedRoomRanking`은 `opti[39m
+     [2m[38;5;231m    [0m[38;5;231m ons.localSummary` 주입 방식, 행위 보존). dashboard 핀 `^0.2.0`. **token-stats-core/claude-token-reader 무수정**(우리 경계에서만 끊음). 검증: `vite build` PASS(exit 0), typecheck[39m
+     [2m[38;5;231m    [0m[38;5;231m  0, vitest 32/53, dist에 node:fs 없음. push 완료.[39m
+     [2m[38;5;231m 75 [0m[38;5;231m [39m
+     [2m[38;5;231m 76 [0m[38;5;231m ## 6. 종합[39m
+     [38;5;167m[48;5;52m 77 -[38;5;231m✅ SSOT 통합 + QA HIGH 2 / MED / LOW / Provider **전부 수정·publish·push 완료(live)**. 흐름 재검증 PASS. **남은 일은 §5 dashboard vite-build 선재버그(별도 트랙)뿐.**            [39m[49m
+     [38;5;77m[48;5;22m 77 +[38;5;231m✅ [48;5;28m**전부 완료·live.** [48;5;22mSSOT 통합 + QA HIGH 2 / MED / LOW / Provider 수정[48;5;28m + dashboard 빌드 선재버그 근본수정 + [48;5;22mpublish [48;5;28m+ push[48;5;22m. 흐름 재검증 PASS[48;5;28m,[48;5;22m dashboard vite[48;5;28m [48;5;22mbuild [48;5;28mPASS.[48;5;22m [48;5;28m**미해[39m[49m
+     [38;5;77m[48;5;22m    +[38;5;231m[48;5;28m결 항목 없음[48;5;22m.**                                                                                                                                                                  [39m[49m
+
+[38;5;114m●[39m [1mBash[0m(cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-dashboard/experimental/room/architecture
+      git add QA-FINDINGS.md && git commit…)
+[38;5;246m  ⎿  [39mTo gitlab.com:microwiseai/ist.experimental.room.architecture.git
+        7cc709b..1d9e1ee  main -> main
+     === dispatch w2 to close TODO ticket ===
+     Sent to dash-room-mgr-w2
+[38;5;246m  ⎿  Shell cwd was reset to /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-dashboard/experimental/room[39m
+
+[38;5;246m●[39m [1mBash[0m(cd /tmp
+[38;5;114m●[39m     for i in $(seq 1 40); do…)
+[38;5;246m  ⎿  Running…[39m
+            [38;5;246m in the background (↓ to manage)[39m
+[38;5;174m✽[39m [38;5;180mHatching…[38;5;174m [38;5;246m(1m 33s · ↓[39m [38;5;246m5.2k tokens)[39m
+[38;5;231m●[39m 🎉 [1m버그까지 전부 해결 — 미해결 트랙 없음.[0m
+[38;5;244m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m  [1m최종 상태 (전부 live + push + 영속화)[0m
+
+  ┌────────────────────────┬────────┬──────────────────────────────────────┐
+  │         패키지         │ latest │                                      │
+  ├────────────────────────┼────────┼──────────────────────────────────────┤
+  │ [38;5;153m@ist/room-types[39m        │ [1m0.1.1[0m  │ Provider 닫힘                        │
+  ├────────────────────────┼────────┼──────────────────────────────────────┤
+  │ [38;5;153m@ist/room-token-server[39m │ [1m0.1.4[0m  │ inviteCode 누출 등 수정              │
+  ├────────────────────────┼────────┼──────────────────────────────────────┤
+  │ [38;5;153m@ist/room-service[39m      │ [1m0.2.0[0m  │ [38;5;153m/local[39m 경계 분리 (빌드버그 근본수정) │
+  ├────────────────────────┼────────┼──────────────────────────────────────┤
+  │ [38;5;153m@ist/room-token-agent[39m  │ [1m0.1.2[0m  │                                      │
+  └────────────────────────┴────────┴──────────────────────────────────────┘
+
+  - ✅ SSOT 통합 + QA(HIGH 2/MED/LOW/Provider) 수정 + [1mdashboard 프로덕션 빌드 정상화[0m 전부 완료
+  - ✅ 흐름 E2E PASS + [1mvite build PASS[0m
+  - ✅ 5개 코드 repo + architecture 문서 전부 push ([38;5;153mQA-FINDINGS.md[39m §5 RESOLVED, 미해결 항목 0)
+  - w2가 deferred TODO 티켓 closed 마킹 중
+
+  [1m남은 건 "작업"이 아니라 "정리/선택"[0m
+
+  [1m남은[0m [1m건[0m [1m"작업"이[0m [1m아니라[0m [1m"정리/선택"[0m
+
+  1. [1m너의[0m [1m원래[0m [1m목표[0m [1m—[0m [1m브라우저에서[0m [1m내[0m [1m실제[0m [1m토큰[0m [1m보기[0m (실 Google 로그인 + Firebase uid + :5175 접속 방법). 지금까진 bypass/스크립트로 계약만 검증. 이제 dashboard 빌드도 정상이라 배포 경로도
+  열렸어.
+  2. [1m정리:[0m idle 워커 10개 + 로컬스택(:3210 server 0.1.4) — stop 할지.
+
+  다음 뭐 할까? (a) 내 토큰 보기 E2E 진행 / (b) 워커·스택 정리하고 일단락 / (c) 계속 둘지
+
+[38;5;246m✻[39m [38;5;246mBrewed[39m [38;5;246mfor[39m [38;5;246m1m[39m [38;5;246m45s[39m [38;5;246m·[39m [38;5;246m1[39m [38;5;246mshell[39m [38;5;246mstill[39m [38;5;246mrunning[39m
+
+[38;5;114m●[39m Background command "Monitor w2 TODO ticket close" completed (exit code 0)
+
+[38;5;114m●[39m [1mBash[0m(ilogsession tail dash-room-mgr-w2 -n 14 2>&1 | tail -14)
+[38;5;246m [39m [38;5;246m⎿[39m [38;5;246m [39m  - 변경: - [ ] [BUG][deferred] → - [x] [BUG][RESOLVED], 본문에 RESOLVED (room-service 0.2.0, /local subpath split, vite build PASS) + 검증(빌드 exit 0/dist에 node:fs 0/typecheck 0/vit
+     est 32)
+       추가.
+     [2m…[0m [2m+14[0m [2mlines[0m [2m(ctrl+o[0m [2mto[0m [2mexpand)[0m
+
+[38;5;231m●[39m TODO 티켓도 closed 처리 완료 ([38;5;153m8ea3351[39m, room-dashboard main push). 모든 후속·문서·푸시 정리 끝 — [1m이번 작업 전 범위가 깔끔하게 마감됐어.[0m
+
+  이제 순수하게 네 선택만 남았어:
+  - [1m(a)[0m 원래 목표 — 브라우저에서 [1m내 실제 토큰 보기[0m E2E (실 로그인 + Firebase uid + :5175 접속 방법 정하기)
+  - [1m(b)[0m 여기서 일단락 — idle 워커 10개 + 로컬스택(:3210) stop 정리
+  - [1m(c)[0m 그대로 두기
+
+  뭐로 갈까?
+
+[38;5;246m✻[39m [38;5;246mBrewed for 15s[39m
+
+[38;5;239m[48;5;237m❯ [38;5;231m뭘 얘기하는건지 잘 모르겠어. 현 상황에서 할건 다 해둔 상태란 얘긴가. 다음에 더 해야할건 뭘까? 그걸 좀 정리해둘까?[39m
+
+[38;5;231m[49m●[39m 맞아 — 정리해줄게. 먼저 명확히: [1m이번 작업 스트림(SSOT 계약 통합 + QA + 빌드버그)은 전부 끝났고 live야.[0m 더 할 게 없어.
+
+  "다음에 할 것"은 별개의 다음 단계들이야. 그걸 영속 문서(architecture/TODO.md)에 정리해두자 — 다음 세션이 바로 이어가게. 현재 TODO 상태부터 확인할게.
+
+[38;5;114m●[39m [1mBash[0m(cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-dashboard/experimental/room/architecture
+      echo "=== TODO.md (current) ==="; cat…)
+[38;5;246m  ⎿  [39m=== TODO.md (current) ===
+     # Room Project — Remaining Work
+     [2m… +118 lines (ctrl+o to expand)[0m
+
+[38;5;231m●[39m TODO.md가 5/30 기준이라 이번 세션 내용(SSOT·QA·빌드버그)이 반영 안 됐어. 현재 상태 + 우선순위 "다음 단계"를 맨 위에 정리해 넣을게.
+
+[38;5;174m✢[39m [38;5;174mBaking… [38;5;246m(1m 16s · ↓[39m [38;5;246m4.3k tokens)[39m
+
+[38;5;244m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[38;5;246m❯ [7m[39m [0m
+[38;5;244m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m  [38;5;246mesc[39m [38;5;246mto[39m [38;5;246minterrupt[39m                                                                                                      [38;5;211m✗[39m [38;5;211mAuto-update[39m [38;5;211mfailed[39m [38;5;211m·[39m [38;5;211mTry[39m [1m[38;5;211m/doctor[0m[38;5;211m or[39m [1m[38;5;211mnpm[0m [1m[38;5;211mi[0m [1m[38;5;211m-g[0m [1m[38;5;211m@anthropic-ai/claude-code[0m
+

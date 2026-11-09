@@ -1,0 +1,32 @@
+{
+  "name": "@ist/smon-debugger",
+  "version": "0.1.4",
+  "type": "module",
+  "description": "Smon monitoring and debugging tool - collects logs, tracks events for bug analysis",
+  "main": "dist/index.js",
+  "bin": {
+    "smon-debug": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ist/connection-config": "^0.2.2",
+    "@ist/detector-client": "^0.7.0",
+    "commander": "^14.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.7",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "glpkg": {
+    "group": "microwiseai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/session-sync.smon-debugger.git"
+  }
+}

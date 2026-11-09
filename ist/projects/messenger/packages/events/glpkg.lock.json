@@ -1,0 +1,49 @@
+{
+  "generatedFor": "@ist/messenger-events@0.1.0",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:f23c4290415e9b0bb4a83558b709182fd8d65bea9fbd0837f6c6de56d508423b",
+  "packages": [
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@types/node",
+      "requestedBy": [
+        "@ist/messenger-events@0.1.0"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "22.20.5"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "typescript",
+      "requestedBy": [
+        "@ist/messenger-events@0.1.0"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "5.9.3"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "vitest",
+      "requestedBy": [
+        "@ist/messenger-events@0.1.0"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "3.2.7"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"schemaVersion":1,"pid":100,"startedAt":1000,"lastUpdated":50000,"sessions":[
+ {"session":"mgr-w1","role":"approve","state":"idle","waitingSince":null,"waitingStatus":null,"escalation":null,"botJudging":false,"lastUpdated":50000},
+ {"session":"mgr-w2","role":"primary","state":"stopped","waitingSince":null,"waitingStatus":null,"escalation":null,"botJudging":false,"lastUpdated":50000}
+]}

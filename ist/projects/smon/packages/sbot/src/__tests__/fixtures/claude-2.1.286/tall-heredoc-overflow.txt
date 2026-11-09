@@ -1,0 +1,40 @@
+ │ print('row18')
+ │ print('row19')
+ │ print('row20')
+ │ print('row21')
+ │ print('row22')
+ │ print('row23')
+ │ print('row24')
+ │ print('row25')
+ │ print('row26')
+ │ print('row27')
+ │ print('row28')
+ │ print('row29')
+ │ print('row30')
+ │ print('row31')
+ │ print('row32')
+ │ print('row33')
+ │ print('row34')
+ │ print('row35')
+ │ print('row36')
+ │ print('row37')
+ │ print('row38')
+ │ print('row39')
+ │ print('row40')
+ │ print('row41')
+ │ print('row42')
+ │ print('row43')
+ │ print('row44')
+ │ print('row45')
+ │ EOF
+ │
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: python3 *
+   3. No
+
+ Esc to cancel · Tab to amend
+

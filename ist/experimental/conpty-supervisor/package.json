@@ -1,0 +1,69 @@
+{
+  "name": "@ist/conpty-supervisor",
+  "version": "0.6.0",
+  "description": "OS-agnostic terminal-session supervisor engine: node-pty (injected) + @xterm/headless screen buffers + registry + net-based control pipe. Powers the Windows ConPtyBackend; developed/tested on Linux via DI.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./daemon": {
+      "types": "./dist/daemon.d.ts",
+      "import": "./dist/daemon.js",
+      "default": "./dist/daemon.js"
+    },
+    "./router-daemon": {
+      "types": "./dist/router-daemon.d.ts",
+      "import": "./dist/router-daemon.js",
+      "default": "./dist/router-daemon.js"
+    },
+    "./watchdog-daemon": {
+      "types": "./dist/watchdog-daemon.d.ts",
+      "import": "./dist/watchdog-daemon.js",
+      "default": "./dist/watchdog-daemon.js"
+    }
+  },
+  "bin": {
+    "conpty-daemon": "dist/daemon.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist vendor",
+    "vendor:node-pty": "node scripts/vendor-node-pty.mjs",
+    "prepublishOnly": "npm run clean && npm run build && npm run vendor:node-pty"
+  },
+  "keywords": [
+    "ist",
+    "conpty",
+    "supervisor",
+    "pty",
+    "terminal",
+    "xterm"
+  ],
+  "author": "MicroWise",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@xterm/headless": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "node-pty": "1.1.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  },
+  "files": [
+    "dist",
+    "vendor"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.experimental.conpty-supervisor.git"
+  }
+}

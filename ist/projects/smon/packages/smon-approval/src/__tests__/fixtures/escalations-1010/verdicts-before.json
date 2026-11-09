@@ -1,0 +1,394 @@
+{
+ "comp-mgr-lic2-w1-20261010-062144-752.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "comp-mgr-lic2-w2-20261010-062258-936.txt": {
+  "reason": "tierD:no-match:sensitive-path:credential-like file claude-token-reader ($B/projects/token-tracking/packages/claude-token-reader)",
+  "route": "human"
+ },
+ "comp-mgr-lic2-w3-20261010-061054-867.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "comp-mgr-lic2-w3-20261010-061539-324.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "comp-mgr-lic2-w3-20261010-062021-835.txt": {
+  "reason": "tierD:no-match:unparseable:heredoc; route=bot(heredoc:exec:python3; write:outside-workspace-and-scratchpad:run.log)",
+  "route": "bot"
+ },
+ "comp-mgr-lic2-w4-20261010-062040-011.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "comp-mgr-lic2-w4-20261010-062217-828.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "setup-mgr-ctlui-20261010-002528-305.txt": {
+  "reason": "tierD:no-match:unparseable:heredoc; route=bot(heredoc:exec:python3)",
+  "route": "bot"
+ },
+ "setup-mgr-ctlui-20261010-002800-778.txt": {
+  "reason": "tierD:no-match:unparseable:heredoc; route=bot(heredoc:exec:python3; write:unresolved:package.json; write:unresolved:.gitignore); dangerous-looking text: /\\.env/",
+  "route": "bot"
+ },
+ "setup-mgr-ctlui-20261010-002924-327.txt": {
+  "reason": "tierD:no-match:unparseable:heredoc; route=bot(heredoc:exec:python3)",
+  "route": "bot"
+ },
+ "setup-mgr-ctlui-20261010-003326-859.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "setup-mgr-ctlui-20261010-003830-041.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "setup-mgr-ctlui-20261010-004039-035.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "setup-mgr-ctlui-20261010-004645-314.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "setup-mgr-ctlui-20261010-005110-863.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "setup-mgr-ctlui-20261010-005321-121.txt": {
+  "reason": "tierD:deny:remote-write:glpkg publish",
+  "route": "deny"
+ },
+ "setup-mgr-onboard-20261010-002548-001.txt": {
+  "reason": "tierD:no-match:unparseable:heredoc; route=bot(heredoc:exec:python3)",
+  "route": "bot"
+ },
+ "setup-mgr-onboard-20261010-002831-122.txt": {
+  "reason": "tierD:no-match:sensitive-path:credential-like file d.token (d.token)",
+  "route": "human"
+ },
+ "setup-mgr-onboard-20261010-002906-510.txt": {
+  "reason": "tierD:no-match:unparseable:heredoc; route=bot(heredoc:exec:python3)",
+  "route": "bot"
+ },
+ "setup-mgr-onboard-20261010-003022-675.txt": {
+  "reason": "tierD:no-match:sensitive-path:credential-like file ${d.token} (${d.token})",
+  "route": "human"
+ },
+ "setup-mgr-onboard-20261010-003331-467.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated; write:unresolved:{; write:unresolved:new; write:unresolved:{)",
+  "route": "bot"
+ },
+ "setup-mgr-onboard-20261010-003930-304.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=human(truncated)",
+  "route": "human"
+ },
+ "setup-mgr-onboard-20261010-004629-332.txt": {
+  "reason": "tierD:deny:remote-write:curl write(unparseable)",
+  "route": "deny"
+ },
+ "setup-mgr-onboard-20261010-053846-991.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "setup-mgr-onboard-20261010-054747-179.txt": {
+  "reason": "tierD:no-match:sensitive-path:secret file .npmrc ($C/.npmrc)",
+  "route": "human"
+ },
+ "setup-mgr-onboard-20261010-054950-506.txt": {
+  "reason": "tierD:no-match:output-redirect:.gitignore",
+  "route": "human"
+ },
+ "setup-mgr-onboard-20261010-055815-724.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "setup-mgr-onboard-20261010-060159-022.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "setup-mgr-onboard-20261010-060230-542.txt": {
+  "reason": "tierD:deny:remote-write:git push",
+  "route": "deny"
+ },
+ "setup-mgr-onboard-20261010-060421-270.txt": {
+  "reason": "tierD:deny:remote-write:glpkg publish",
+  "route": "deny"
+ },
+ "smon-mgr-approval-20261010-060929-185.txt": {
+  "reason": "tierD:no-match:unparseable:control-structure:for; route=bot(control-structure:for)",
+  "route": "bot"
+ },
+ "smon-mgr-approval-20261010-061147-834.txt": {
+  "reason": "tierD:no-match:unparseable:heredoc; route=bot(heredoc:data:cat; write:unresolved:live-$s.txt; write:outside-workspace-and-scratchpad:ex2.mjs)",
+  "route": "bot"
+ },
+ "smon-mgr-approval-20261010-061456-517.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=human(truncated)",
+  "route": "human"
+ },
+ "smon-mgr-approval-20261010-061702-372.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=human(truncated)",
+  "route": "human"
+ },
+ "smon-mgr-approval-20261010-062112-310.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=human(truncated)",
+  "route": "human"
+ },
+ "smon-mgr-core-20261010-060534-835.txt": {
+  "reason": "tierD:no-match:sensitive-path:secret dir .ssh/ (*/nconst)",
+  "route": "human"
+ },
+ "smon-mgr-core-20261010-060940-587.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=human(truncated)",
+  "route": "human"
+ },
+ "smon-mgr-core-20261010-061653-948.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-core-20261010-061924-645.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-core-20261010-062148-555.txt": {
+  "reason": "tierD:no-match:unparseable:heredoc; route=bot(heredoc:exec:python3)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-010930-822.txt": {
+  "reason": "tierD:no-match:unparseable:command-substitution; route=bot(command-substitution; write:unresolved:CLAUDE.md; write:unresolved:out.jsonl; write:unresolved:err.txt)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-011247-094.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=human(truncated)",
+  "route": "human"
+ },
+ "smon-mgr-lockdown-20261010-011319-882.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated; write:outside-workspace-and-scratchpad:/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad/run1.txt)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-011547-054.txt": {
+  "reason": "tierD:no-match:unparseable:subshell; route=bot(subshell)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-011903-267.txt": {
+  "reason": "tierD:deny:rules-guard:config-write:cli-permission-config(claude): $D/.claude/settings.json (unparseable)",
+  "route": "deny"
+ },
+ "smon-mgr-lockdown-20261010-012141-288.txt": {
+  "reason": "tierD:segments[builtin:isesh|rule:^(ls|cat|grep|rg|sed|head|tail|find|wc|echo|pwd|mkdir|which)\\b|builtin:imessenger|rule:^tail ]",
+  "route": "approve"
+ },
+ "smon-mgr-lockdown-20261010-012331-616.txt": {
+  "reason": "tierD:deny:rules-guard:config-write:cli-permission-config(claude): .claude/settings.local.json (unparseable)",
+  "route": "deny"
+ },
+ "smon-mgr-lockdown-20261010-012826-530.txt": {
+  "reason": "tierD:no-match:unparseable:command-substitution; route=bot(command-substitution; write:unresolved:e9.jsonl; write:unresolved:e9.err)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-013117-780.txt": {
+  "reason": "tierD:no-match:unparseable:heredoc; route=bot(heredoc:exec:python3; write:outside-workspace-and-scratchpad:$S/claude.json.backup-before-trust)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-013324-836.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-013440-216.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-013610-924.txt": {
+  "reason": "tierD:no-match:unparseable:command-substitution; route=bot(command-substitution)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-013651-478.txt": {
+  "reason": "tierD:deny:rules-guard:config-write:cli-permission-config(claude): $R/.claude/settings.local.json (unparseable)",
+  "route": "deny"
+ },
+ "smon-mgr-lockdown-20261010-013847-376.txt": {
+  "reason": "tierD:no-match:unparseable:command-substitution; route=bot(command-substitution)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-014144-656.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-052117-285.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-052626-217.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-052908-101.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-053916-996.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-054342-608.txt": {
+  "reason": "tierD:builtin:messaging[imessenger]",
+  "route": "approve"
+ },
+ "smon-mgr-lockdown-20261010-054903-446.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-055037-751.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-055128-863.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-055226-558.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-055543-973.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-060339-643.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-060403-679.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-060429-541.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-060455-259.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-060901-018.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-060938-468.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-061320-657.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-061349-420.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-061501-942.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-061541-152.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-061742-826.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-061823-222.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-061939-782.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-062057-957.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "smon-mgr-lockdown-20261010-062215-952.txt": {
+  "reason": "tierD:builtin:messaging[imessenger]",
+  "route": "approve"
+ },
+ "stats-mgr-ondemand-20261010-005129-594.txt": {
+  "reason": "tierD:deny:Dangerous command: git reset --hard origin",
+  "route": "deny"
+ },
+ "stats-mgr-ondemand-20261010-005324-878.txt": {
+  "reason": "tierD:deny:Dangerous command: git reset --hard origin",
+  "route": "deny"
+ },
+ "team-mgr-analyst-20261010-001516-521.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "youtube-mgr-studio-20261010-010049-803.txt": {
+  "reason": "tierD:no-match:sensitive-path:secret file .npmrc (.npmrc)",
+  "route": "human"
+ },
+ "youtube-mgr-studio-20261010-010746-710.txt": {
+  "reason": "tierD:no-match:sensitive-path:glob-only(scene/*) — glob operand, not a named secret (bash * never matches dot names); route=bot",
+  "route": "bot"
+ },
+ "youtube-mgr-studio-20261010-011015-777.txt": {
+  "reason": "tierD:no-match:unparseable:subshell; route=bot(subshell; write:outside-workspace-and-scratchpad:/tmp/claude-1000/srv.log)",
+  "route": "bot"
+ },
+ "youtube-mgr-studio-20261010-011254-065.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated; write:unresolved:r.json; write:unresolved:t.type; write:unresolved:cdp.addEventListener); dangerous-looking text: /secret/",
+  "route": "bot"
+ },
+ "youtube-mgr-studio-20261010-011738-476.txt": {
+  "reason": "tierD:deny:remote-write:curl write(unparseable)",
+  "route": "deny"
+ },
+ "youtube-mgr-studio-20261010-011918-923.txt": {
+  "reason": "tierD:deny:remote-write:curl write(unparseable)",
+  "route": "deny"
+ },
+ "youtube-mgr-studio-20261010-012137-360.txt": {
+  "reason": "tierD:deny:remote-write:curl write(unparseable)",
+  "route": "deny"
+ },
+ "youtube-mgr-studio-20261010-013831-052.txt": {
+  "reason": "tierD:no-match:sensitive-path:secret file .npmrc (*/node_modules/*)",
+  "route": "human"
+ },
+ "youtube-mgr-studio-20261010-013905-715.txt": {
+  "reason": "tierD:no-match:sensitive-path:secret file .npmrc (*/node_modules/*)",
+  "route": "human"
+ },
+ "youtube-mgr-studio-20261010-024039-272.txt": {
+  "reason": "tierD:no-match:unparseable:truncated; route=bot(truncated)",
+  "route": "bot"
+ },
+ "youtube-mgr-studio-20261010-052428-234.txt": {
+  "reason": "tierD:no-match:sensitive-path:secret file .npmrc (.npmrc)",
+  "route": "human"
+ },
+ "youtube-mgr-studio-20261010-052622-424.txt": {
+  "reason": "tierD:no-match:sensitive-path:secret file .npmrc (cli/.npmrc)",
+  "route": "human"
+ },
+ "youtube-mgr-studio-20261010-061853-099.txt": {
+  "reason": "tierD:deny:remote-write:glpkg publish",
+  "route": "deny"
+ },
+ "youtube-mgr-studio-20261010-061951-417.txt": {
+  "reason": "tierD:deny:remote-write:git push",
+  "route": "deny"
+ },
+ "youtube-mgr-studio-20261010-062220-129.txt": {
+  "reason": "tierD:deny:remote-write:git push",
+  "route": "deny"
+ }
+}

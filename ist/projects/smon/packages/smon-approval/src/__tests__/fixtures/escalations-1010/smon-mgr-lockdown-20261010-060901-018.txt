@@ -1,0 +1,40 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T06:09:01.018Z
+
+bash:execute — DENY (safety): tierD:deny:rules-guard:smon allow (unparseable)
+target: git -C /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli commit -q -m "feat(smon-cli):
+        built-in protection — approval-rule writes are always hold; explain lists legacy entries
+        
+        Owner decision 2026-10-10: 'smon pass add' passed via legacy fleet pattern '^smon '.
+        - passbook/protect.ts: fleet HOLD entries for smon pass add|hold|block|remove|migrate,
+          smon allow add|deny|remove, smon rules add|deny|remove (cmd: program words, so
+          env/timeout wrappers and options are covered) + one launcher re: entry
+          (npx smon …, npx @ist/smon-cli …, node …/smon-cli/dist/index.js …).
+          Provider puts them in front of every view, also when passbook.json is unreadable.
+          hold > any pass (legacy, fleet, crew, session); a block still wins.
+        - smon pass explain: lists the built-in protection / legacy allow-patterns entries that
+          match the command or decided it (text + --json 'builtin').
+        - tests: passProtect.test.ts (45+), passbookWiring adjusted for the always-present holds.
+        
+        Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+──────── screen: prompt ────────
+ Bash command
+ Commit protection feature
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ git -C /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-cli commit -q -m "feat(smon-cli):
+ │ built-in protection — approval-rule writes are always hold; explain lists legacy entries
+ │
+ │ Owner decision 2026-10-10: 'smon pass add' passed via legacy fleet pattern '^smon '.
+ │ - passbook/protect.ts: fleet HOLD entries for smon pass add|hold|block|remove|migrate,
+ │   smon allow add|deny|remove, smon rules add|deny|remove (cmd: program words, so
+ │   env/timeout wrappers and options are covered) + one launcher re: entry
+ │   (npx smon …, npx @ist/smon-cli …, node …/smon-cli/dist/index.js …).
+ │   Provider puts them in front of every view, also when passbook.json is unreadable.
+ │   hold > any pass (legacy, fleet, crew, session); a block still wins.
+ │ - smon pass explain: lists the built-in protection / legacy allow-patterns entries that
+ │   match the command or decided it (text + --json 'builtin').
+ │ - tests: passProtect.test.ts (45+), passbookWiring adjusted for the always-present holds.
+ │
+ │ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

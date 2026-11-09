@@ -1,0 +1,99 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T01:12:54.065Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated); dangerous-looking text: /secret/
+target [truncated on screen]:     '--autoplay-policy=no-user-gesture-required', '--window-size=1920,1080',
+            '--remote-debugging-port=9333', `--user-data-dir=${profile}`, 'about:blank',
+          ], { stdio: 'ignore' });
+          let targets;
+          for (let i = 0; i < 50 && !targets; i++) {
+            try { targets = await fetch('http://127.0.0.1:9333/json').then((r) => r.json()); } catch { await sleep(200); }
+          }
+          const page = targets.find((t) => t.type === 'page');
+          cdp = new WebSocket(page.webSocketDebuggerUrl);
+          await new Promise((r) => cdp.addEventListener('open', r, { once: true }));
+          cdp.addEventListener('message', (e) => {
+            const m = JSON.parse(e.data);
+            if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); }
+          });
+          await call('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
+          await call('Page.navigate', { url: `${base}/scene` });
+          await sleep(6000); // fonts, shiki, ism iframe
+        }
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        function call(method, params = {}) {
+          const id = ++seq;
+          cdp.send(JSON.stringify({ id, method, params }));
+          return new Promise((r) => pending.set(id, r));
+        }
+        async function shot(name) {
+          await sleep(1200); // let SSE updates render
+          const { data } = await call('Page.captureScreenshot', { format: 'png' });
+          const file = join(OUT, name);
+          writeFileSync(file, Buffer.from(data, 'base64'));
+          console.log(`${file} (${Math.round(statSync(file).size / 1024)} KB)`);
+        }
+        
+        '''
+        s=s[:start]+new+s[end:]
+        s=s.replace("import { spawn, execFileSync } from 'node:child_process';","import { spawn } from 'node:child_process';")
+        s=s.replace("import { existsSync, mkdirSync, statSync } from 'node:fs';","import { existsSync, mkdirSync, statSync, writeFileSync, rmSync } from 'node:fs';")
+        s=s.replace("""  await waitUp();
+          await post('/api/privacy', { terminalBlur: false, editorBlurAll: false, editorBlur: [false, false], secret: false });
+          shot('scene-demo.png');
+          await post('/api/privacy', { terminalBlur: true, editorBlur: [true, false] });
+          shot('scene-blur.png');
+          await post('/api/privacy', { terminalBlur: false, editorBlur: [false, false], secret: true });
+          shot('scene-secret.png');
+        } finally {
+          srv.kill();
+        }""","""  await waitUp();
+          await post('/api/privacy', { terminalBlur: false, editorBlurAll: false, editorBlur: [false, false], secret: false });
+          await startChrome();
+          await shot('scene-demo.png');
+          await post('/api/privacy', { terminalBlur: true, editorBlur: [true, false] });
+          await shot('scene-blur.png');
+          await post('/api/privacy', { terminalBlur: false, editorBlur: [false, false], secret: true });
+          await shot('scene-secret.png');
+        } finally {
+          cdp?.close();
+          chrome?.kill();
+          srv.kill();
+          await sleep(300);
+          rmSync(join(OUT, '.chrome-profile'), { recursive: true, force: true });
+        }""")
+        open(p,'w').write(s)
+        EOF
+        timeout 120 node scripts/screenshot.js 2>&1 | tail -8
+──────── screen: prompt ────────
+ │ s=s.replace("import { existsSync, mkdirSync, statSync } from 'node:fs';","import { existsSync, mkdirSync, statSync, writeFileSync, rmSync }
+ │ from 'node:fs';")
+ │ s=s.replace("""  await waitUp();
+ │   await post('/api/privacy', { terminalBlur: false, editorBlurAll: false, editorBlur: [false, false], secret: false });
+ │   shot('scene-demo.png');
+ │   await post('/api/privacy', { terminalBlur: true, editorBlur: [true, false] });
+ │   shot('scene-blur.png');
+ │   await post('/api/privacy', { terminalBlur: false, editorBlur: [false, false], secret: true });
+ │   shot('scene-secret.png');
+ │ } finally {
+ │   srv.kill();
+ │ }""","""  await waitUp();
+ │   await post('/api/privacy', { terminalBlur: false, editorBlurAll: false, editorBlur: [false, false], secret: false });
+ │   await startChrome();
+ │   await shot('scene-demo.png');
+ │   await post('/api/privacy', { terminalBlur: true, editorBlur: [true, false] });
+ │   await shot('scene-blur.png');
+ │   await post('/api/privacy', { terminalBlur: false, editorBlur: [false, false], secret: true });
+ │   await shot('scene-secret.png');
+ │ } finally {
+ │   cdp?.close();
+ │   chrome?.kill();
+ │   srv.kill();
+ │   await sleep(300);
+ │   rmSync(join(OUT, '.chrome-profile'), { recursive: true, force: true });
+ │ }""")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ timeout 120 node scripts/screenshot.js 2>&1 | tail -8
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

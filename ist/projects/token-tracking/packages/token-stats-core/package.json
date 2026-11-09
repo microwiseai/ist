@@ -1,0 +1,41 @@
+{
+  "name": "@ist/token-stats-core",
+  "version": "0.1.5",
+  "description": "Token statistics core library for session analysis",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "token-stats": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@ist/claude-token-reader": "^0.2.1",
+    "@ist/codex-token-reader": "^0.1.0",
+    "@ist/cursor-token-reader": "^0.1.0",
+    "@ist/gemini-token-reader": "^0.1.0",
+    "@ist/token-estimator": "^0.1.0",
+    "@ist/token-reader-types": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^4.0.18"
+  }
+}

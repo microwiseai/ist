@@ -1,0 +1,20 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T01:10:15.777Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:subshell; route=human(write-target:outside-workspace-and-scratchpad:/tmp/claude-1000/srv.log)
+target: (node server/index.js --demo --port 4799 > /tmp/claude-1000/srv.log 2>&1 &) ; sleep 1.5; cat /tmp/claude-1000/srv.log; time timeout 40 ~/.local/bin/google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=5000 --screenshot=out/t.png http://127.0.0.1:4799/scene 2>&1 | tail -5; ls -la out
+──────── screen: prompt ────────
+ Bash command
+ Debug headless chrome screenshot manually
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ (node server/index.js --demo --port 4799 > /tmp/claude-1000/srv.log 2>&1 &) ; sleep 1.5; cat /tmp/claude-1000/srv.log; time timeout 40
+ │ ~/.local/bin/google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=5000
+ │ --screenshot=out/t.png http://127.0.0.1:4799/scene 2>&1 | tail -5; ls -la out
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command can't be checked before it runs
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

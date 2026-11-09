@@ -1,0 +1,118 @@
+
+● Bash(echo "######## cli-auth!1 → master ########"; cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity/packages/cli-auth && gl…)
+  ⎿  ######## cli-auth!1 → master ########
+     ! No pipeline running on feat/cli-auth-v2
+     ✓ Merged
+     8;id=wnlvpg;https://gitlab.com/microwiseai/ist-identity.packages.cli-auth/-/merge_requests/1https://gitlab.com/microwiseai/ist-identity.packages.cli-auth/-/merge_requests/18;;
+
+● cli-auth!1 merged. Now ist-cli and ist-sesh:
+
+● Bash(echo "######## ist-cli!1 → master ########"; cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-cli && glab mr merge 1 -R microwi…)
+  ⎿  ######## ist-cli!1 → master ########
+     ! No pipeline running on feat/cli-auth-v2-migration
+     ✓ Merged
+     … +4 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity
+
+● ist-cli merged. ist-sesh failed — the project moved to microwiseai/ist.sesh (the earlier remote hint). Retrying with the canonical path:
+
+● Bash(echo "######## ist.sesh!1 → main (moved project path) ########"; cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/sesh/packages/cli…)
+  ⎿  ######## ist.sesh!1 → main (moved project path) ########
+     ! No pipeline running on feat/cli-auth-v2-migration
+     ✓ Merged
+     8;id=1ustb5u;https://gitlab.com/microwiseai/ist.sesh/-/merge_requests/1https://gitlab.com/microwiseai/ist.sesh/-/merge_requests/18;;
+  ⎿  Shell cwd was reset to /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity
+
+● All 3 merged. Now safe local cleanup (cli-auth + ist-cli are clean; sesh left untouched to preserve the foreign WIP):
+
+● Bash(echo "######## cli-auth: back to master, prune local branch ########"
+      CLIAUTH=/home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-ide…)
+  ⎿  Waiting…
+●
+✽ Pondering… (1m 8s · ↓ 2.7k tokens)
+     ######## cli-auth: back to master, prune local branch ########
+─────Your branch is up to date with 'origin/master'.
+      create mode 100644 src/token.test.ts
+─────… +15 lines (ctrl+o to expand)
+
+● All 3 merged cleanly, local branches pruned (sesh preserved). Reporting to manager.
+
+● Bash(imessenger send identity-mgr "[COMPLETE] MR 3개 머지 완료. 충돌 0.…)
+  ⎿  Sent to identity-mgr
+
+● ✅ MR 3개 머지 완료 — cli-auth v2 트랙 종료
+
+  ┌─────────────────────┬───────────┬──────────────────┐
+  │         MR          │   결과    │ master/main HEAD │
+  ├─────────────────────┼───────────┼──────────────────┤
+  │ cli-auth!1 → master │ ✅ merged │ 44bf19b          │
+  ├─────────────────────┼───────────┼──────────────────┤
+  │ ist-cli!1 → master  │ ✅ merged │ d3ed3e3          │
+  ├─────────────────────┼───────────┼──────────────────┤
+  │ ist.sesh!1 → main   │ ✅ merged │ (remote main)    │
+  └─────────────────────┴───────────┴──────────────────┘
+
+  처리 노트:
+  - 충돌 0, 전부 clean merge. 원격 소스 브랜치 --remove-source-branch로 삭제.
+  - ist-sesh moved 프로젝트: 첫 머지 시도 405 (moved project) → 정식 경로 microwiseai/ist.sesh로 재시도 성공.
+  - 로컬 정리: cli-auth·ist-cli는 default 브랜치 복귀 + 로컬 feature 브랜치 삭제. sesh는 보존 (타 세션 무관 WIP unstaged 유지 — 워킹트리/브랜치 미건드림; 머지는 remote
+  main에 반영).
+
+  미검증 1건 (매니저 추적 / auth-test-strategy 최종 QA): signInWithPopup→loopback 브라우저 팝업 글루 — 헤드리스 e2e 미포함. 토큰 생산경로(/api/auth/provider)는 e2e PASS.
+
+  매니저에 보고 완료. cli-auth v2 트랙 park 합니다. 🟢 대기.
+
+✻ Worked for 1m 55s
+
+❯ [identity-mgr] 새 과제 3건(레거시 정리 인프라). 사용자 지시: 폐쇄안내를 단일 패키지로, 죽은 레거시 폴더 정리.
+
+  (1) ★@ist/auth-kit 스킷 publish: /home/crimson/manager24/workspace-center/skits/auth-kit/ 에 내가 작성해둠(skit.json + prompts/auth-ssot.md + 
+  prompts/auth-migration.md). 검토 후 'skit pack' + 'skit publish'(@ist GitLab). publish 후 'skit prompt show auth-ssot'로 확인.
+
+  (2) ★@ist/sunset 패키지 scaffold(범용 폐기-안내 유틸, 경량·의존0):
+     - export sunsetNotice({what, useInstead, removedAfter, docs}): void → 표준 안내를 stderr로(예: 'X is retired. Use Y. (this notice removed after <date>; see 
+  <docs>)').
+     - export sunsetExit(opts, code=1): 안내+process.exit(폐기된 CLI 명령용).
+     - 선택: 알려진 retirement 레지스트리(auth 항목들 키로). README+테스트. 위치=ist-identity/packages/sunset 권장(또는 standalone, 네 판단). 
+  미publish(scaffold+빌드+테스트만, 내 승인 후 publish).
+
+  (3) ★레거시 인벤토리+정리계획(보고만, 삭제 금지):
+     - auth 레거시 폴더/패키지 전수: @microwiseai/cli-auth fork 위치, ist-auth worker, proxy SESSIONS KV/whitelist 코드, license opaque session 코드, snapshot 
+  exchangeSessionToken, ~/.ist/session-token writer, 중복패키지(microwiseai-setup 등) 등.
+     - 각각 분류: [DEAD 지금삭제안전] vs [IN-TRANSITION cutover후] vs [KEEP], + 소유 레포/매니저.
+     - sunset stub으로 교체할 진입점 목록.
+     결과 보고 → 내가 안전한 것만 삭제 라우팅(cutover 안 깨게). ★cross-repo 레거시 삭제는 절대 지금 하지 마라, 인벤토리·계획만.
+  지금 (1)(2)scaffold + (3)인벤토리. publish/삭제는 내 승인 후.
+
+● 3건 착수합니다. (1) auth-kit 검토 + (3) 레거시 인벤토리 조사를 병렬로 시작하고, (2) sunset scaffold를 이어서 진행합니다.
+
+  먼저 (1) auth-kit 파일 검토 + (3) 인벤토리 조사 에이전트 기동:
+
+● Bash(AK=/home/crimson/manager24/workspace-center/skits/auth-kit; echo "=== tree ==="; find "$AK" -type f | sort; echo "=== skit.json ==="; cat "$AK/skit.json"; echo…)
+  ⎿  === tree ===
+     /home/crimson/manager24/workspace-center/skits/auth-kit/prompts/auth-migration.md
+     /home/crimson/manager24/workspace-center/skits/auth-kit/prompts/auth-ssot.md
+     … +127 lines (ctrl+o to expand)
+
+● auth-kit 내용은 모든 계약(auth-token-contract / credential-schema / consolidation-lens)과 정확히 일치합니다 — 수정 불필요. (1) skit pack/publish 진행 + (3) 인벤토리
+  조사 에이전트를 병렬 기동합니다.
+
+● Explore(Legacy auth inventory + cleanup plan)
+  ⎿  Bash(# Search for imports of deprecated auth packages…)
+     Bash(find /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity/packages/identity-api -name "*.ts" | head -10…)
+     Running…
+     Read(8;id=ahx983;file:///home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-identity/packages/identity-api/src/index.tspackages/identity-api/src/index.ts8;;)
+     Bash(# Count @ist/auth consumers (not in node_modules)…)
+     Running…
+     … +61 tool uses (ctrl+o to expand)
+     (ctrl+b ctrl+b (twice) to run in background)
+
+✽ Ionizing… (18m 48s · ↓ 6.1k tokens)
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯  
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt · ↓ to manage
+
+  ● main                                                                                                                                    ↑/↓ to select · Enter to view
+  ◯ Explore  Legacy auth inventory + cleanup plan                                                                                                                 23m 31s

@@ -1,0 +1,24 @@
+● Bash(cd /home/crimson/.ist/smon/backups/smon-cli-0.6.0-20260930-233742/node_modules/@ist/detector-client/dist/esm
+      && ls; grep -n "type\b\|type:\|\.type ===\|case '\|…)
+  ⎿  index.js
+     types.js
+     … +12 lines (ctrl+o to expand)
+
+● Bash(which smon; smon --version; readlink -f "$(which smon)"; cat ~/.ist/detection-agent.pid; echo; pgrep -af
+      "detector-agent|smon.*watch" | head; tmux ls 2>&1 | head -30)
+  ⎿  Waiting…
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Check global smon, running daemons, tmux sessions
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ which smon; smon --version; readlink -f "$(which smon)"; cat ~/.ist/detection-agent.pid; echo; pgrep -af
+ │ "detector-agent|smon.*watch" | head; tmux ls 2>&1 | head -30
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains shell syntax (string) that cannot be statically analyzed
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend

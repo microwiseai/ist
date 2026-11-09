@@ -1,0 +1,30 @@
+ [Current]  Sessions   Issues   Pull requests   Gists
+
+│  ╰─╯╰─╯  Copilot v1.0.105 uses AI.  │  Use the tabs above to explore your sessions and pull r… │ ┃
+│  █ ▘▝ █  Check for mistakes.        │  /init — Initialize Copilot instructions for this repos… │ ┃
+│   ▔▔▔▔                              │  /model — Switch models across providers, or use Copilo… │ ┃
+│                                                                                                │ ┃
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯ ┃
+                                                                                                   ┃
+ ● Tip: /skills                                                                                    ┃
+   └ Manage skills for enhanced capabilities                                                       ┃
+                                                                                                   ┃
+╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Confirm folder trust                                                                             │
+│ ──────────────────────────────────────────────────────────────────────────────────────────────── │
+│ ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │ /tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-experimen │ │
+│ │ tal-win-dev-packages-win-copilot-poc/e73478a4-8d58-4f06-8b75-3e44f7dec568/scratchpad/cp-ws4  │ │
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                  │
+│ Copilot can read files in this folder and, with your permission, edit them or run code and shell │
+│  commands. It will remember your permissions for the rest of this session.                       │
+│                                                                                                  │
+│ Do you trust the files in this folder?                                                           │
+│                                                                                                  │
+│ ❯ 1. Yes                                                                                         │
+│   2. Yes, and remember this folder for future sessions                                           │
+│   3. No (Esc)                                                                                    │
+│                                                                                                  │
+│ ↑/↓ to navigate · enter to select · esc to cancel                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯

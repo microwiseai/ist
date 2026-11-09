@@ -1,0 +1,15 @@
+[smon] ESCALATION setup-mgr-ctlui @ 2026-10-10T00:33:26.859Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: S=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-experimental-ist-control-ui/c1773067-82e2-4a9a-a297-0b5bb9765f54/scratchpad; mkdir -p $S; TMPDIR=$S npm run test:pack 2>&1 | grep -vE "^\s*$" | tail -30; ls $S; npm test 2>&1 | grep -E "^#
+        (tests|pass|fail)"
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ S=/tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-experimental-ist-control-ui/c1773067-82e2-4a9a-a297-0b5bb
+ │ 9765f54/scratchpad; mkdir -p $S; TMPDIR=$S npm run test:pack 2>&1 | grep -vE "^\s*$" | tail -30; ls $S; npm test 2>&1 | grep -E "^#
+ │ (tests|pass|fail)"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

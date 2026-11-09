@@ -1,0 +1,23 @@
+[smon] ESCALATION stats-mgr-ondemand @ 2026-10-10T00:51:29.594Z
+
+bash:execute — DENY (safety): tierD:deny:Dangerous command: git reset --hard origin
+target: cd .. && cd .. && git fetch origin 2>&1 | tail -2; git log --oneline -3 origin/main; git status --short | head; mkdir -p
+        ~/.ist/prod-stats-collector/retired && git format-patch -1 03671aa -o ~/.ist/prod-stats-collector/retired/ && git reset --hard origin/main &&
+        git rev-parse HEAD origin/main && git status --short | head
+──────── screen: prompt ────────
+ Bash command
+ Save WIP patch, reset to origin/main
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd .. && cd .. && git fetch origin 2>&1 | tail -2; git log --oneline -3 origin/main; git status --short | head; mkdir -p
+ │ ~/.ist/prod-stats-collector/retired && git format-patch -1 03671aa -o ~/.ist/prod-stats-collector/retired/ && git reset --hard origin/main &&
+ │ git rev-parse HEAD origin/main && git status --short | head
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ This command changes directory before running a version-control command, which can pick up untrusted hooks or repository configuration from
+ │ the target directory. Approve only if you trust it.
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

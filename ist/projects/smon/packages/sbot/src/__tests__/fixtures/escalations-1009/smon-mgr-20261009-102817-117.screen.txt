@@ -1,0 +1,20 @@
+     Sent approval '1' to smon-mgr-a-cli
+     Cannot send: session 'smon-mgr-a-cli' is waiting for permission (server)
+       Use 'imessenger approve' to answer the pending prompt first
+❯ [smon] ESCALATE smon-mgr-a-sbot bash:execute screen=/home/crimson/.ist/smon/escalations/smon-mgr-a-sbot-20261009-102224-149.txt
+  target_truncated=1 reason="human review required (bot not consulted): tierD:no-m…" target="npm run build >/dev/null 2>&1; echo $?; cat >
+  /tmp/claude-1000/-home-crimson-ma…" (queued 199s ago)
+❯ [smon] ESCALATE smon-mgr-a-cli bash:execute screen=/home/crimson/.ist/smon/escalations/smon-mgr-a-cli-20261009-102440-551.txt
+  target_truncated=1 reason="human review required (bot not consulted): tierD:no-mat…" target="npm run build --silent &&
+  HOME=/tmp/claude-1000/-home-crimson-manager24-workspa…" (queued 129s ago)
+● Bash(E=/tmp/claude-1000/-home-crimson-manager24-workspace-center-integrated-session-tools-projects-smon/5636baf1-aea7-4c60-a62a-b9d9e3b7a42f/scr
+      atchpad/esc.sh; for w…)
+  ⎿  ## a-cli
+      Do you want to proceed?
+      ❯ 1. Yes
+     … +13 lines (ctrl+o to expand)
+✶ Concocting… (1m 32s · ↓ 4.1k tokens)
+────────────────────
+❯
+────────────────────
+  ⏸ manual mode on · esc to interrupt · ← for agents                                                                          ◐ medium · /effort

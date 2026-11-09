@@ -1,0 +1,100 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T00:28:31.122Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:sensitive-path:credential-like file d.token (d.token)
+target [truncated on screen]:     const [d, blocked] = await Promise.all([
+              readDaemonStatus(this.ctx).catch((e) => ({ installed: true, state: 'unknown' as const, error: (e as Error).message, pid: undefined, token: undefined })),
+              this.daemonLoginGate(),
+            ]);
+            const summary = !d.installed ? 'detector-agent is not installed'
+              : d.state === 'running' ? `Running${d.pid ? ` (PID ${d.pid})` : ''}`
+              : d.state === 'stopped' ? 'Stopped'
+              : `Status unknown${d.error ? ` — ${d.error}` : ''}`;
+            const reason = !d.installed ? 'detector-agent is not installed' : blocked;
+            const s: DaemonStatus = { installed: d.installed, state: d.state, summary, canStart: !reason };
+            if (d.pid) s.pid = d.pid;
+            if (reason) s.blockedReason = reason;
+            if (d.token) s.token = d.token;
+            if (d.installed) s.logFile = daemonLogFile(this.ctx);
+            if (this.daemonPending) s.pending = this.daemonPending;
+            if (this.daemonLast) s.last = { ...this.daemonLast };
+            return s;
+          }
+        
+          async daemonAction(action: DaemonAction): Promise<DaemonStatus> {
+            if (this.daemonPending) throw new RpcError('busy', `detector-agent ${this.daemonPending} is already in progress`);
+            this.daemonPending = action; // claim before any await: concurrent clicks get 'busy'
+            try {
+              if (!this.ctx.findBin('detector-agent')) throw new RpcError('not_installed', 'detector-agent is not installed');
+              if (action !== 'stop') {
+                const blocked = await this.daemonLoginGate();
+                if (blocked) throw new RpcError('not_logged_in', blocked);
+              }
+              this.emit({ t: 'daemon', status: await this.daemonStatus() });
+              const out = await runDaemonAction(this.ctx, action);
+              let status = await this.daemonStatus();
+              const want = action === 'stop' ? 'stopped' : 'running';
+              for (let i = 1; out.ok && status.state !== want && i < this.daemonSettle.tries; i++) {
+                await new Promise((r) => setTimeout(r, this.daemonSettle.ms));
+                status = await this.daemonStatus();
+              }
+              let { ok, message } = out;
+              if (ok && status.state !== want) {
+                ok = false;
+                message = action === 'stop'
+                  ? `${message} But it still reports ${status.state}.`
+                  : `${message} But it is not running now — check ${status.logFile ?? 'the detector-agent log'}.`;
+              }
+              this.daemonLast = { action, ok, message, at: new Date(this.ctx.now()).toISOString() };
+            } finally {
+              this.daemonPending = undefined;
+            }
+            const status = await this.daemonStatus();
+            this.emit({ t: 'daemon', status });
+            return status;
+          }
+        
+          async rpc(method""")
+        s=s.replace("""      case 'controller.open': return controllerOpen(this.ctx, this.cwd);
+        ""","""      case 'controller.open': return controllerOpen(this.ctx, this.cwd);
+              case 'daemon.status': return this.daemonStatus();
+              case 'daemon.start': case 'daemon.stop': case 'daemon.restart': {
+                const action = method.slice('daemon.'.length) as DaemonAction;
+                if (!DAEMON_ACTIONS.includes(action)) throw new RpcError('unknown_method', `unknown method: ${method}`);
+                return this.daemonAction(action);
+              }
+        """)
+        open(p,'w').write(s)
+        EOF
+──────── screen: prompt (top not on screen) ────────
+ │       }
+ │       let { ok, message } = out;
+ │       if (ok && status.state !== want) {
+ │         ok = false;
+ │         message = action === 'stop'
+ │           ? `${message} But it still reports ${status.state}.`
+ │           : `${message} But it is not running now — check ${status.logFile ?? 'the detector-agent log'}.`;
+ │       }
+ │       this.daemonLast = { action, ok, message, at: new Date(this.ctx.now()).toISOString() };
+ │     } finally {
+ │       this.daemonPending = undefined;
+ │     }
+ │     const status = await this.daemonStatus();
+ │     this.emit({ t: 'daemon', status });
+ │     return status;
+ │   }
+ │
+ │   async rpc(method""")
+ │ s=s.replace("""      case 'controller.open': return controllerOpen(this.ctx, this.cwd);
+ │ ""","""      case 'controller.open': return controllerOpen(this.ctx, this.cwd);
+ │       case 'daemon.status': return this.daemonStatus();
+ │       case 'daemon.start': case 'daemon.stop': case 'daemon.restart': {
+ │         const action = method.slice('daemon.'.length) as DaemonAction;
+ │         if (!DAEMON_ACTIONS.includes(action)) throw new RpcError('unknown_method', `unknown method: ${method}`);
+ │         return this.daemonAction(action);
+ │       }
+ │ """)
+ │ open(p,'w').write(s)
+ │ EOF
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

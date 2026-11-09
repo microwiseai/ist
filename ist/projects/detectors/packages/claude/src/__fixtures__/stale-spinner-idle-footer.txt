@@ -1,0 +1,43 @@
+● Bash(cat /tmp/build.log)
+  ⎿  build finished in 1m 46s
+
+· Germinating… (1m 46s · ↓ 7.0k tokens)
+  ⎿  Running… Do in the background (↓ to manage)
+
+  result line 0: analysis output text here
+  result line 1: analysis output text here
+  result line 2: analysis output text here
+  result line 3: analysis output text here
+  result line 4: analysis output text here
+  result line 5: analysis output text here
+  result line 6: analysis output text here
+  result line 7: analysis output text here
+  result line 8: analysis output text here
+  result line 9: analysis output text here
+  result line 10: analysis output text here
+  result line 11: analysis output text here
+  result line 12: analysis output text here
+  result line 13: analysis output text here
+  result line 14: analysis output text here
+  result line 15: analysis output text here
+  result line 16: analysis output text here
+  result line 17: analysis output text here
+  result line 18: analysis output text here
+  result line 19: analysis output text here
+  result line 20: analysis output text here
+  result line 21: analysis output text here
+  result line 22: analysis output text here
+  result line 23: analysis output text here
+  result line 24: analysis output text here
+  result line 25: analysis output text here
+  result line 26: analysis output text here
+  result line 27: analysis output text here
+
+● Done. Summary written to report.md
+
+✻ Analyzed for 1m 46s
+
+────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ accept edits on (shift+tab to cycle)                        ← for agents

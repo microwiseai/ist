@@ -1,0 +1,10 @@
+  로컬 커밋까지):
+  1) LICENSE: SSPL-1.0 공식 전문 확보. 우선 로컬 node_modules 등에서 'Server Side Public License' 전문 LICENSE 파일 탐색(timeout 짧게, 범위 좁게…
+  공식 원문(mongodb.com SSPL text)을 가져와 원문 그대로 저장. 출처를 커밋 메시지에 기록. package.json files에 LICENSE 포함 확인.
+  2) scripts.prepublishOnly = 'npm run clean && npm run build && npm test' (clean 후 빌드로 stale dist 방지).
+  3) 버전 0.1.0 유지(수동 확정).
+  4) 재검증: npm pack --dry-run(LICENSE 포함 확인), glpkg publish --dry-run(--bump 없이; remote 없음으로 조회 단계 중단 예상 — 전후 git status…
+  5) docs/publish-readiness.md에 결정 반영(C: shim 미발행, D: LICENSE 포함, A·B 승인 대기)하고 status-core 항목 체크.
+  완료 보고. status-claude는 건드리지 말 것(w2 담당). --no-wait
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────…
+  ⏵⏵ accept edits on (shift+tab to cycle)

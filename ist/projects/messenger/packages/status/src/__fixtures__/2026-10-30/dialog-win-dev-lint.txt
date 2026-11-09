@@ -1,0 +1,33 @@
+      '"type"\|"module"\|"…)
+  ⎿        `Error: too many arguments for '${c.name}' (expected ${c.args.length}, got ${parsed.positionals.length}). ` +
+             'Quote values containing spaces.'
+         );
+     … +81 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /home/crimson/manager24/workspace-center/integrated-session-tools/packages/arch-lint
+
+● Bash(cd /home/crimson/manager24/workspace-center/integrated-session-tools/packages/terminal-backend && sed -n 322,378p src/tmux/TmuxBackend.ts; grep -n
+      '"type"\|"exp…)
+  ⎿      if (t.window !== undefined && t.pane !== undefined) {
+           loc = `:${t.window}.${t.pane}` // session-guard/sbot → :0.0
+         } else if (t.pane !== undefined) {
+     … +77 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /home/crimson/manager24/workspace-center/integrated-session-tools/packages/arch-lint
+
+● Bash(cd /home/crimson/manager24/workspace-center/integrated-session-tools/packages/terminal-backend && grep -n "async getCurrentSession" -A28
+      src/tmux/TmuxBackend.ts…)
+  ⎿  Waiting…
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Read getCurrentSession and timeout option
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /home/crimson/manager24/workspace-center/integrated-session-tools/packages/terminal-backend && grep -n "async getCurrentSession" -A28
+ │ src/tmux/TmuxBackend.ts; grep -n "timeoutMs" src/tmux/TmuxBackend.ts | sed -n 1,12p
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, allow reading from /home/crimson/manager24/workspace-center/integrated-session-tools/packages/terminal-backend from this project
+   3. No
+
+ Esc to cancel · Tab to amend
+

@@ -1,0 +1,25 @@
+{
+  "name": "@ist/cli-prompt-inject",
+  "version": "0.1.2",
+  "description": "Inject system prompts into AI CLI sessions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "cli",
+    "prompt",
+    "inject",
+    "system-prompt",
+    "ai"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@ist/basic-messenger": "^0.2.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

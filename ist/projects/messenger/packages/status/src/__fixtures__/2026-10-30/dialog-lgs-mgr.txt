@@ -1,0 +1,33 @@
+  스크롤백 범위 지정·원시 화면(승인창 상자 포함) 보기가 부족했던 것으로 보임.
+  - 'ilogsession screen'을 시도했다가 Unknown command 난 경우 61건/4세션.
+  - 'ilogsession 캐시 말고 tmux 페인을 직접 캡처'처럼 tail 출력을 믿지 못한 발언도 있음.
+
+  B. 세션 종료 시 'Session not found (tmux session: ist--X)'만 출력 (641건/29세션)
+  - 대부분 실제로 세션이 이미 꺼진 경우(첫 실행 폴더신뢰 창에서 No,exit 처리 등). 그런데 메시지로는 '없는 세션'인지 '방금 종료된 세션'인지 구분이 안
+  돼서 tmux ls/capture-pane으로 재확인함.
+  - 제안: 종료된 세션이면 '종료됨 + 종료 시각 + 마지막 화면(로그 파일 tail)'을 보여주기.
+
+  C. (원인 확인 필요) 실행 중인데 isesh list에 [stopped]로 보인 사례 174건/9세션 (glpkg-mgr-core/cli/cascade 등, 10/06). 표시는 isesh지만 상태 판정이
+  loggable 메타데이터 쪽일 수 있으니 재현 후 어느 쪽 원인인지 판단해줘. isesh 쪽이면 sesh-mgr로 넘기면 됨.
+
+  요청: A~C 각각 재현 여부, 원인, 수정안(변경 범위·버전)을 general2-mgr에게 imessenger로 보고. 승인 후 구현.
+
+● Bash(istate list --scope session; skit prompt show conventions 2>&1 | head -60; smon status 2>&1 | head; ls)
+  ⎿  Waiting…
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Check session state, conventions, monitor status, workspace
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ istate list --scope session; skit prompt show conventions 2>&1 | head -60; smon status 2>&1 | head; ls
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don't ask again for istate list and smon status commands in
+      /home/crimson/manager24/workspace-center/integrated-session-tools/projects/loggable-session
+   3. No
+
+ Esc to cancel · Tab to amend
+

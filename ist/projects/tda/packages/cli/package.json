@@ -1,0 +1,43 @@
+{
+  "name": "@ist/tda",
+  "version": "0.1.11",
+  "description": "IST TDA CLI - Manage tda-manager/worker sessions",
+  "main": "dist/cli.js",
+  "bin": {
+    "itda": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit -p tsconfig.json --noUnusedLocals --noUnusedParameters && tsc --noEmit -p tsconfig.test.json --noUnusedLocals --noUnusedParameters",
+    "test": "tsc -p tsconfig.test.json && node --test .test-build/test/*.test.js",
+    "test:e2e": "tsc && tsc -p tsconfig.test.json && node --test --test-concurrency=1 .test-build/test/e2e/*.e2e.test.js",
+    "test:e2e:docker": "bash test/e2e/docker/run.sh",
+    "test:e2e:interrupt": "tsc && tsc -p tsconfig.test.json && node .test-build/test/e2e/interrupt.check.js"
+  },
+  "keywords": [
+    "ist",
+    "tda",
+    "session",
+    "manager",
+    "worker"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@ist/istate": "^0.6.0",
+    "@ist/sesh-core": "^0.2.4",
+    "@ist/sesh-session": "^0.4.2",
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.tda.packages.cli.git"
+  }
+}

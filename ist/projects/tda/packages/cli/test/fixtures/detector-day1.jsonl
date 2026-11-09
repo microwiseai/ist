@@ -1,0 +1,8 @@
+{"v":1,"ts":"2026-10-18T10:00:00.000Z","run":"r1","seq":1,"event":"daemon_start","session":"","pid":1}
+{"v":1,"ts":"2026-10-18T10:00:00.100Z","run":"r1","seq":2,"event":"snapshot","session":"mgr","cliType":"claude","profile":"tda-manager","pid":10}
+{"v":1,"ts":"2026-10-18T10:01:00.000Z","run":"r1","seq":3,"event":"status","session":"mgr","from":"idle","to":"active"}
+{"v":1,"ts":"2026-10-18T10:02:00.000Z","run":"r1","seq":4,"event":"session_new","session":"mgr-w1","pid":11}
+{"v":1,"ts":"2026-10-18T10:03:00.000Z","run":"r1","seq":5,"event":"status","session":"mgr-w1","from":"idle","to":"waiting"}
+{not json
+{"v":1,"ts":"2026-10-18T10:04:00.000Z","run":"r1","seq":6,"event":"session_new","session":"gone","pid":12}
+{"v":1,"ts":"2026-10-18T10:05:00.000Z","run":"r1","seq":7,"event":"session_ended","session":"gone","from":"idle","reason":"tmux_gone"}

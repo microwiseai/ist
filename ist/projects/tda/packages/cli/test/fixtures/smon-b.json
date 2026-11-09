@@ -1,0 +1,3 @@
+{"schemaVersion":1,"pid":200,"startedAt":1000,"lastUpdated":49000,"sessions":[
+ {"session":"mgr-w1","role":"primary","state":"waiting","waitingSince":40000,"waitingStatus":"escalated","escalation":{"at":45000,"reason":"needs human","file":null,"delivery":"delivered"},"botJudging":false,"lastUpdated":49000}
+]}

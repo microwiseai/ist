@@ -1,0 +1,22 @@
+{
+  "generatedFor": "@ist/cli-host-agy@0.1.0",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:14d0f43890d70340fcecd0a9a44d47a5b755b64882c999f11562e02530be7647",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/cli-host-core",
+      "requestedBy": [
+        "@ist/cli-host-agy"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.0"
+    }
+  ]
+}

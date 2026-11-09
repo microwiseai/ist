@@ -1,0 +1,14 @@
+✻ Sautéed for 1s · done 6:16 AM
+
+> Write the numbers 1 to 80, one per line, nothing else.
+
+
+✽ Accomplishing…
+
+────────────────────────────────────────────────────────────────────────────────
+
+>
+────────────────────────────────────────────────────────────────────────────────
+
+  ⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt
+                                         √ Update installed · Restart to apply

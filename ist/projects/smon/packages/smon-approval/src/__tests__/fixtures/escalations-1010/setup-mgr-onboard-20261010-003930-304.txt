@@ -1,0 +1,18 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T00:39:30.304Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target: ls node_modules 2>/dev/null | head; which tsc; ls ../*/node_modules/.bin/tsc 2>/dev/null | head -3; grep -rn "TODO\|FIXME" core server web bin test; grep -rnP "[^\x00-\x7F]" core/daemon.ts core/index.ts | grep -vP "[—…⚠❌·↗•]" | head
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ ls node_modules 2>/dev/null | head; which tsc; ls ../*/node_modules/.bin/tsc 2>/dev/null | head -3; grep -rn "TODO\|FIXME" core server web bin
+ │ test; grep -rnP "[^\x00-\x7F]" core/daemon.ts core/index.ts | grep -vP "[—…⚠❌·↗•]" | head
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, allow reading from /home/user/manager24/workspace-center/integrated-session-tools/experimental from this project
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

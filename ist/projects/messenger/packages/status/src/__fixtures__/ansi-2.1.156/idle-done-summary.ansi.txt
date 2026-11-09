@@ -1,0 +1,24 @@
+     [2m[38;5;231m 4 [0m[38;5;231m   [38;5;186m"description"[38;5;231m: [38;5;186m"SDK for querying and subscribing to session status"[38;5;231m,[39m
+     [2m[38;5;231m 5 [0m[38;5;231m   [38;5;186m"type"[38;5;231m: [38;5;186m"module"[38;5;231m,[39m
+     [2m[38;5;231m 6 [0m[38;5;231m   [38;5;186m"main"[38;5;231m: [38;5;186m"./dist/cjs/index.cjs"[38;5;231m,[39m
+
+[38;5;231m●[39m Now build + test (step 3).
+
+[38;5;246m●[39m [1mBash[0m(cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-detector/packages/client; echo "=== BUILD ==="; npm run build 2>&1 | tail -8;…)
+[38;5;246m  ⎿  Waiting…[39m
+
+[38;5;153m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m [1m[38;5;153mBash command[0m
+
+   cd /home/crimson/manager24/workspace-center/integrated-session-tools/projects/ist-detector/packages/client; echo "=== BUILD ==="; npm run build 2>&1 | tail -8;
+   echo "BUILD_EXIT=${PIPESTATUS[0]}"; echo "=== TEST ==="; npm test 2>&1 | tail -12; echo "TEST_EXIT=${PIPESTATUS[0]}"
+   [38;5;246mBuild[39m [38;5;246mand[39m [38;5;246mtest[39m [38;5;246mclient[39m
+
+ Contains expansion
+
+ Do you want to proceed?
+ [38;5;153m❯[39m [38;5;246m1.[39m [38;5;153mYes[39m
+   [38;5;246m2.[39m No
+
+ [38;5;246mEsc[39m [38;5;246mto[39m [38;5;246mcancel[39m [38;5;246m·[39m [38;5;246mTab[39m [38;5;246mto[39m [38;5;246mamend[39m [38;5;246m·[39m [38;5;246mctrl+e[39m [38;5;246mto[39m [38;5;246mexplain[39m
+

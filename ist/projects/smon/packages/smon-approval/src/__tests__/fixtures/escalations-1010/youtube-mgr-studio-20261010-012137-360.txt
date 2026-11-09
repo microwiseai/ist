@@ -1,0 +1,25 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T01:21:37.360Z
+
+bash:execute — DENY (safety): tierD:deny:remote-write:curl write(unparseable)
+target: (timeout 10 node server/index.js --port 4778 > /tmp/claude-1000/live.log 2>&1 &); sleep 1.2; curl -s -XPOST -H 'Content-Type:
+        application/json' -d '{"panes":[],"terminals":[{"name":"general-mgr","processId":null,"active":true}]}'
+        http://127.0.0.1:4778/api/vscode/state; sleep 1.3; curl -sN -m 3 http://127.0.0.1:4778/api/events -o /tmp/claude-1000/ev.txt; grep '^event:' /tmp/claude-1000/ev.txt | sort | uniq -c; grep -c '/home/user' /tmp/claude-1000/ev.txt; grep -A1 '^event: terminal$'
+        /tmp/claude-1000/ev.txt | head -2 | cut -c1-250; cat /tmp/claude-1000/live.log
+──────── screen: prompt ────────
+ Bash command
+ Capture SSE stream to file and inspect
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ (timeout 10 node server/index.js --port 4778 > /tmp/claude-1000/live.log 2>&1 &); sleep 1.2; curl -s -XPOST -H 'Content-Type:
+ │ application/json' -d '{"panes":[],"terminals":[{"name":"general-mgr","processId":null,"active":true}]}'
+ │ http://127.0.0.1:4778/api/vscode/state; sleep 1.3; curl -sN -m 3 http://127.0.0.1:4778/api/events -o /tmp/claude-1000/ev.txt; grep '^event:'
+ │ /tmp/claude-1000/ev.txt | sort | uniq -c; grep -c '/home/user' /tmp/claude-1000/ev.txt; grep -A1 '^event: terminal$'
+ │ /tmp/claude-1000/ev.txt | head -2 | cut -c1-250; cat /tmp/claude-1000/live.log
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command can't be checked before it runs
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

@@ -1,0 +1,51 @@
+  ┌──────────────────────────────────────────┬──────┐
+  │                   변화                   │ 건수 │
+  ├──────────────────────────────────────────┼──────┤
+  │ 사람행 → MATCH                           │ 24   │
+  ├──────────────────────────────────────────┼──────┤
+  │ bot행 → MATCH                            │ 13   │
+  ├──────────────────────────────────────────┼──────┤
+  │ 사람행 → bot행 (메시징 외 나머지만 남음) │ 6    │
+  ├──────────────────────────────────────────┼──────┤
+  │ → DENY (approve … 2)                     │ 4    │
+  ├──────────────────────────────────────────┼──────┤
+  │ DENY → 통과 (0.6.3 메시지 수정분)        │ 2    │
+  ├──────────────────────────────────────────┼──────┤
+  │ 메시징과 무관한 판정 변화                │ 0    │
+  └──────────────────────────────────────────┴──────┘
+
+  테스트·dry-run
+  - 회귀: messagingBuiltin.test.ts 28건.
+    - 실제 smon-mgr·smon-mgr-approval·keeper-mgr 화면 5개
+    - 무관한 세션에 send/approve → 통과, approve T 2 → block
+    - imessenger send x "$(rm -rf ~)" → DENY
+    - 진짜 줄바꿈 뒤 rm -rf ~ → DENY
+    - passbook block/hold 우선
+  - general-mgr escalation 파일은 오늘 하나도 없어서 smon-mgr 화면으로 대신했습니다.
+  - imessenger를 passbook 예제로 쓰던 기존 테스트 4건은 새 동작에 맞게 고쳤습니다.
+  - npx vitest run: 38개 파일, 1009개 중 1007개 통과, 실패 0. 건너뜀 2건은 원래 있던 todo입니다(policy1009.test.ts:161, :268).
+  - dry-run: 0.6.4, 97개 파일, 163.8kB. dist와 package.json뿐이고 태그도 생성되지 않았습니다.
+
+  publish 지시를 기다립니다.
+
+✻ Crunched for 10m 48s · done 8:26 PM
+
+❯ [publish 승인] 수고. bare glpkg publish 실행(@ist/smon-approval 0.6.4). 설치·재시작은 sbot 2.6.3과 묶어 내가 함. 완료 시 버전·태그 단일행 회신.
+  --no-wait
+
+● Bash(glpkg publish 2>&1 | grep -vE "^npm notice [0-9.]+k?B dist/" | tail -8; git status -sb | head -1; git tag --points-at HEAD)
+  ⎿  npm notice Publishing to https://gitlab.com/api/v4/projects/80504486/packages/npm/ with tag latest and default access
+     + @ist/smon-approval@0.6.4
+     ✔ Published @ist/smon-approval@0.6.4
+     … +7 lines (ctrl+o to expand)
+  ⎿  (timeout 10m)
+
+● [COMPLETE] @ist/smon-approval 0.6.4를 latest로 publish했습니다. v0.6.4 태그를 48b9eee에 만들어 push까지 마쳤고, master는 origin/master와
+  일치합니다. 설치·재시작은 하지 않았습니다.
+
+✻ Brewed for 23s · done 8:28 PM
+
+❯ [0.6.5 — 범위 ①, 최우선, 커밋+테스트+dry-run] 툴 출력 안의 프롬프트 문구·표 테두리를 본인 승인 창으로 오인: smon-mgr 화면 5건
+  escalations/smon-mgr-20261009-102817-117.txt, -102846-828.txt, -112212-522.txt, -112548-214.txt, -112817-582.txt(마지막은 결과 보고 표의 │├
+  테두리). 0.6.3의 ⎿ 블록 건너뛰기로 커버되는지 5개 전부 회귀 테스트로 확인하고, 안 되는 것(표 테두리 │├┼ 등, ⎿ 밖 출력 텍스트 속 'Do you want to
+  proceed?')은 수정 — 실제 승인 창 구조(마지막 화면 하단의 프롬프트 박스+번호 선택지+'Esc to cancel' 푸터) 없으면 대기로 보지 않게. 키를 잘못

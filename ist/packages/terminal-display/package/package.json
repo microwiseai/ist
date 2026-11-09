@@ -1,0 +1,47 @@
+{
+  "name": "@ist/terminal-display",
+  "version": "0.7.0-beta.5",
+  "description": "Terminal display utilities for tmux, process title, and terminal tabs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "terminal",
+    "tmux",
+    "display",
+    "process-title",
+    "session-tools"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@ist/terminal-backend": ">=0.5.0 <0.7.0"
+  },
+  "optionalDependencies": {
+    "@ist/adapters-core": "^0.4.2"
+  },
+  "devDependencies": {
+    "@ist/adapters-claude": "^0.2.3",
+    "@ist/adapters-codex": "^0.6.1",
+    "@ist/adapters-core": "^0.4.2",
+    "@ist/adapters-cursor": "^0.3.0",
+    "@ist/adapters-gemini": "^0.3.1",
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.packages.terminal-display.git"
+  }
+}

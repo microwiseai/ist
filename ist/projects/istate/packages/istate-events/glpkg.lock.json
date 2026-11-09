@@ -1,0 +1,35 @@
+{
+  "generatedFor": "@ist/istate-events@0.1.1",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:bd88a7834c815756225ee50194f742882325aa069e5cfcdfe12da11704b903b7",
+  "packages": [
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@types/node",
+      "requestedBy": [
+        "@ist/istate-events@0.1.1"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "22.20.5"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "typescript",
+      "requestedBy": [
+        "@ist/istate-events@0.1.1"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "5.9.3"
+    }
+  ]
+}

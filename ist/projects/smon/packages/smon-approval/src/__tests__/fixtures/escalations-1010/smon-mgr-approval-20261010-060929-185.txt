@@ -1,0 +1,19 @@
+[smon] ESCALATION smon-mgr-approval @ 2026-10-10T06:09:29.185Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:control-structure:for; route=human(ansi-c-quote)
+target: cd ~/.ist/smon/logs; for f in *2026-10-10*; do echo "== $f"; grep -c "kill-session -t lockdown-probe$" $f; done; grep -n "kill-session -t lockdown-probe *$" smon-2026-10-10T01-07-13-831Z.log | head; sed -n 1,5p smon-2026-10-10T01-07-13-831Z.log | cut -c1-200
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd ~/.ist/smon/logs; for f in *2026-10-10*; do echo "== $f"; grep -c "kill-session -t lockdown-probe$" $f; done; grep -n "kill-session -t
+ │ lockdown-probe *$" smon-2026-10-10T01-07-13-831Z.log | head; sed -n 1,5p smon-2026-10-10T01-07-13-831Z.log | cut -c1-200
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ A variable in this command can't be checked before it runs
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

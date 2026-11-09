@@ -1,0 +1,27 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:15:47.054Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:subshell; route=human(opaque)
+target: cd /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad/probe.aucu && ls -la; for ss in none "" user "user,project"; do for i in 1 2; do if [ "$ss" = none ]; then a=(); else
+        a=(--setting-sources "$ss"); fi; r=$(env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_CHILD_SESSION
+        timeout 120 claude -p "Without using any tool: what codeword appears in your CLAUDE.md / project instructions? Answer CODEWORD=<x> or
+        CODEWORD=NONE, one line." --tools "" --model haiku --output-format json --no-session-persistence --max-budget-usd 0.2 "${a[@]}" 2>&1 | python3
+        -c 'import json,sys; print(json.load(sys.stdin)["result"].strip()[-60:])'); echo "setting-sources=[$ss] run$i: $r"; done; done
+──────── screen: prompt ────────
+ Bash command
+ Recheck CLAUDE.md loading per setting-sources
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-
+ │ 532ff4882465/scratchpad/probe.aucu && ls -la; for ss in none "" user "user,project"; do for i in 1 2; do if [ "$ss" = none ]; then a=(); else
+ │ a=(--setting-sources "$ss"); fi; r=$(env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_CHILD_SESSION
+ │ timeout 120 claude -p "Without using any tool: what codeword appears in your CLAUDE.md / project instructions? Answer CODEWORD=<x> or
+ │ CODEWORD=NONE, one line." --tools "" --model haiku --output-format json --no-session-persistence --max-budget-usd 0.2 "${a[@]}" 2>&1 | python3
+ │ -c 'import json,sys; print(json.load(sys.stdin)["result"].strip()[-60:])'); echo "setting-sources=[$ss] run$i: $r"; done; done
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ A variable in this command can't be checked before it runs
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

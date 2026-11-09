@@ -1,0 +1,13 @@
+[smon] ESCALATION comp-mgr-lic2-w1 @ 2026-10-10T06:21:44.752Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: R=/home/user/manager24/workspace-center/integrated-session-tools/projects/cli-startup; git -C $R diff -- package.json src/; git -C $R log --oneline -5 master; git -C $R ls-files src | head -30; git -C $R log --oneline -3 -- src/handlers
+──────── screen: prompt ────────
+ Bash command
+ Inspect cli-startup WIP
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ R=/home/user/manager24/workspace-center/integrated-session-tools/projects/cli-startup; git -C $R diff -- package.json src/; git -C $R log
+ │ --oneline -5 master; git -C $R ls-files src | head -30; git -C $R log --oneline -3 -- src/handlers
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

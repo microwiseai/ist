@@ -1,0 +1,81 @@
+{
+  "name": "@ist/smon-cli",
+  "version": "0.10.6",
+  "type": "module",
+  "description": "Session Monitor CLI - command-line interface for monitoring sessions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "smon": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "session",
+    "monitor",
+    "cli",
+    "ist"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@ist/adapters-agy": "^0.1.0",
+    "@ist/adapters-codex": "^0.6.0",
+    "@ist/adapters-copilot": "^0.1.1",
+    "@ist/adapters-core": "^0.4.0",
+    "@ist/basic-messenger": "^0.2.3",
+    "@ist/connection-config": "^0.2.2",
+    "@ist/detector-client": "^0.7.0",
+    "@ist/sbot": "^2.6.10",
+    "@ist/smon-approval": "^0.7.0",
+    "@ist/smon-audit": "^0.2.0",
+    "@ist/smon-core": "^0.4.4",
+    "@ist/smon-debugger": "^0.1.2",
+    "@ist/smon-events": "^0.2.0",
+    "commander": "^12.0.0"
+  },
+  "optionalDependencies": {
+    "@ist/smon-responder": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^2.1.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.microwise.ai/microwiseai/session-sync.smon-cli.git"
+  },
+  "glpkg": {
+    "groups": {
+      "microwiseai": [
+        "@ist/adapters-agy",
+        "@ist/adapters-codex",
+        "@ist/adapters-copilot",
+        "@ist/adapters-core",
+        "@ist/sbot",
+        "@ist/smon-approval",
+        "@ist/smon-core"
+      ]
+    },
+    "group": "microwiseai"
+  }
+}

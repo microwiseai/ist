@@ -1,0 +1,22 @@
+{
+  "generatedFor": "@ist/cli-host-codex@0.1.0",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:93d59d32609253a8ad50c248766360d8c1a2a7f295630476bafbbcd807a79723",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/cli-host-core",
+      "requestedBy": [
+        "@ist/cli-host-codex"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.0"
+    }
+  ]
+}

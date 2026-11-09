@@ -1,0 +1,52 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T01:00:49.803Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:sensitive-path:secret file .npmrc (.npmrc)
+target: cat > package.json <<'EOF'
+        {
+          "name": "stream-studio",
+          "version": "0.1.0",
+          "private": true,
+          "type": "module",
+          "description": "Live dev stream scene: re-renders VS Code editor/terminals as web components for an OBS Browser Source",
+          "scripts": {
+            "start": "node server/index.js",
+            "demo": "node server/index.js --demo",
+            "test": "node --test test/",
+            "screenshot": "node scripts/screenshot.js",
+            "package:ext": "cd extension && npx --yes @vscode/vsce@3 package --allow-missing-repository --skip-license -o stream-studio-bridge.vsix"
+          },
+          "engines": { "node": ">=20" }
+        }
+        EOF
+        npm i shiki@4.5.0 2>&1 | tail -2; ls node_modules/@shikijs/themes/dist | grep -i dark | head -20; cat .npmrc 2>/dev/null
+──────── screen: prompt ────────
+ Bash command
+ Init package and install shiki
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cat > package.json <<'EOF'
+ │ {
+ │   "name": "stream-studio",
+ │   "version": "0.1.0",
+ │   "private": true,
+ │   "type": "module",
+ │   "description": "Live dev stream scene: re-renders VS Code editor/terminals as web components for an OBS Browser Source",
+ │   "scripts": {
+ │     "start": "node server/index.js",
+ │     "demo": "node server/index.js --demo",
+ │     "test": "node --test test/",
+ │     "screenshot": "node scripts/screenshot.js",
+ │     "package:ext": "cd extension && npx --yes @vscode/vsce@3 package --allow-missing-repository --skip-license -o stream-studio-bridge.vsix"
+ │   },
+ │   "engines": { "node": ">=20" }
+ │ }
+ │ EOF
+ │ npm i shiki@4.5.0 2>&1 | tail -2; ls node_modules/@shikijs/themes/dist | grep -i dark | head -20; cat .npmrc 2>/dev/null
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains brace with quote character (expansion obfuscation)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

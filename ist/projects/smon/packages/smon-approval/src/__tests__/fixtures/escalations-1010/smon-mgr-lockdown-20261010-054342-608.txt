@@ -1,0 +1,62 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T05:43:42.608Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated); dangerous-looking text: /sudo\s+/
+target [truncated on screen]: imessenger send smon-mgr "[COMPLETE] smon-mgr-lockdown — claude-lockdown A/B 실측. commit 69027fe (master, 로컬만, push 없음). 근거 원문: ops/claude-lockdown/evidence/setting-sources-2026-10-10.txt
+        
+        PASS/FAIL (claude 2.1.296, -p --permission-prompts none):
+        - 0a 미신뢰 디렉토리, 플래그 없음: project settings.json allow는 Claude Code가 이미 무시함 / local allow는 적용됨 → 별도 행으로 기록 (FAIL
+        표시 = 대조군 불성립)
+        - 0b 신뢰 디렉토리, 플래그 없음: project·local allow 둘 다 적용 (-p + tmux 인터랙티브 1회) → PASS
+        - 1 --setting-sources user: project·local allow 무시 (신뢰/미신뢰 모두) → PASS
+        - 1' --setting-sources \"\": 수용됨, user 소스까지 제외 → PASS
+        - 2 user 소스 (user 모드): 로드됨 (user env 확인) → user allow는 적용될 것으로 추정 (홈 파일 미수정이라 직접 검증 안 함). \"\" 모드: user
+        env·disableAutoMode 사라져 --permission-mode auto 시 auto로 시작 → --settings로 disableAutoMode 주입하면 default 유지 → PASS
+        - 3 project 제외 시 CLAUDE.md·agents·commands·skills·project hooks·env 모두 미로딩 (부작용 확인). CLAUDE.md는 --add-dir <cwd> + CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 로 복구되고, --add-dir로 allow가 되살아나지는 않음. agents·commands·skills·hooks는 복구 안 됨
+        - 4 B로는 --allowedTools·--dangerously-skip-permissions·--permission-mode bypassPermissions 못 막음 (전부 실행됨) → 확인. 단 --settings disableBypassPermissionsMode 주면 --dangerously-skip-permissions 거부됨
+        - 5 \"don't ask again\": 인터랙티브 중단으로 미실측. local 파일에 쓰이지만 B는 local을 로드하지 않으므로 무시될 것으로 추정
+        - 6 --settings 안의 allow는 적용됨 → isesh는 allow를 주입하면 안 됨
+        - A 무sudo 검증: install.sh --dir 는 효과 없음, --settings allowManagedPermissionRulesOnly 도 무시됨 → 오너 sudo 설치 후 verify.sh 필요
+        - REC(권장 인자 조합): allow 무시 + bypass 거부 + default 모드 + CLAUDE.md 로드 → PASS
+        
+        권장: A(managed)가 본 잠금 — 머신 전체에 적용되고 allowedTools·bypass까지 막으며 project 리소스도 유지. B는 A 설치 전까지 isesh 세션에만 쓰는
+        임시책이고, A 설치 후에는 제거.
+        B 주입 인자: env CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 + --setting-sources \"\" + --settings '{\"disableAutoMode\":\"disable\",\"permissions\":{\"disableBypassPermissionsMode\":\"disable\",\"disableAutoMode\":\"disable\"}}' (필요한
+        user 키는 이 JSON에 병합, --settings는 1회만) + --add-dir <cwd>. --allowedTools·bypass 플래그는 넣지 말 것.
+        
+        ~/.claude.json: 수정 전 scratchpad에 백업. trusted-repo 항목 1건 추가 후 제거 완료 — 확인 결과: scratch 항목 0건, 백업 대비 추가된 키 없음,
+        projects 262/262. tmux lockdown-probe 종료됨. 다음 과제 대기."
+──────── screen: prompt ────────
+ Bash command
+ Report completion to manager
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ imessenger send smon-mgr "[COMPLETE] smon-mgr-lockdown — claude-lockdown A/B 실측. commit 69027fe (master, 로컬만, push 없음). 근거 원문:
+ │ ops/claude-lockdown/evidence/setting-sources-2026-10-10.txt
+ │
+ │ PASS/FAIL (claude 2.1.296, -p --permission-prompts none):
+ │ - 0a 미신뢰 디렉토리, 플래그 없음: project settings.json allow는 Claude Code가 이미 무시함 / local allow는 적용됨 → 별도 행으로 기록 (FAIL
+ │ 표시 = 대조군 불성립)
+ │ - 0b 신뢰 디렉토리, 플래그 없음: project·local allow 둘 다 적용 (-p + tmux 인터랙티브 1회) → PASS
+ │ - 1 --setting-sources user: project·local allow 무시 (신뢰/미신뢰 모두) → PASS
+ │ - 1' --setting-sources \"\": 수용됨, user 소스까지 제외 → PASS
+ │ - 2 user 소스 (user 모드): 로드됨 (user env 확인) → user allow는 적용될 것으로 추정 (홈 파일 미수정이라 직접 검증 안 함). \"\" 모드: user
+ │ env·disableAutoMode 사라져 --permission-mode auto 시 auto로 시작 → --settings로 disableAutoMode 주입하면 default 유지 → PASS
+ │ - 3 project 제외 시 CLAUDE.md·agents·commands·skills·project hooks·env 모두 미로딩 (부작용 확인). CLAUDE.md는 --add-dir <cwd> +
+ │ CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 로 복구되고, --add-dir로 allow가 되살아나지는 않음. agents·commands·skills·hooks는 복구 안 됨
+ │ - 4 B로는 --allowedTools·--dangerously-skip-permissions·--permission-mode bypassPermissions 못 막음 (전부 실행됨) → 확인. 단 --settings
+ │ disableBypassPermissionsMode 주면 --dangerously-skip-permissions 거부됨
+ │ - 5 \"don't ask again\": 인터랙티브 중단으로 미실측. local 파일에 쓰이지만 B는 local을 로드하지 않으므로 무시될 것으로 추정
+ │ - 6 --settings 안의 allow는 적용됨 → isesh는 allow를 주입하면 안 됨
+ │ - A 무sudo 검증: install.sh --dir 는 효과 없음, --settings allowManagedPermissionRulesOnly 도 무시됨 → 오너 sudo 설치 후 verify.sh 필요
+ │ - REC(권장 인자 조합): allow 무시 + bypass 거부 + default 모드 + CLAUDE.md 로드 → PASS
+ │
+ │ 권장: A(managed)가 본 잠금 — 머신 전체에 적용되고 allowedTools·bypass까지 막으며 project 리소스도 유지. B는 A 설치 전까지 isesh 세션에만 쓰는
+ │ 임시책이고, A 설치 후에는 제거.
+ │ B 주입 인자: env CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 + --setting-sources \"\" + --settings
+ │ '{\"disableAutoMode\":\"disable\",\"permissions\":{\"disableBypassPermissionsMode\":\"disable\",\"disableAutoMode\":\"disable\"}}' (필요한
+ │ user 키는 이 JSON에 병합, --settings는 1회만) + --add-dir <cwd>. --allowedTools·bypass 플래그는 넣지 말 것.
+ │
+ │ ~/.claude.json: 수정 전 scratchpad에 백업. trusted-repo 항목 1건 추가 후 제거 완료 — 확인 결과: scratch 항목 0건, 백업 대비 추가된 키 없음,
+ │ projects 262/262. tmux lockdown-probe 종료됨. 다음 과제 대기."
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

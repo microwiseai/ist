@@ -1,0 +1,64 @@
+{
+  "generatedFor": "@ist/cli-host-claude@0.1.1-beta.0",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:6d8890a3e208a7c7b6bf716f3d69bdbb0d4a5310b36c11e1e2d6de0452f540ce",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/cli-host-core",
+      "requestedBy": [
+        "@ist/cli-host-claude"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.1.0"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@types/node",
+      "requestedBy": [
+        "@ist/cli-host-claude@0.1.1-beta.0"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "22.20.4"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "typescript",
+      "requestedBy": [
+        "@ist/cli-host-claude@0.1.1-beta.0"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "5.9.3"
+    },
+    {
+      "accessTier": "public",
+      "group": null,
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "vitest",
+      "requestedBy": [
+        "@ist/cli-host-claude@0.1.1-beta.0"
+      ],
+      "resolvedFrom": "npmjs-public",
+      "url": "",
+      "version": "4.1.11"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[smon] ESCALATION smon-mgr-approval @ 2026-10-10T06:11:47.834Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(write-target:unresolved:live-$s.txt)
+target: cd /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-approval/4e60f07e-f456-4229-b819-fca29f64d10e/scratchpad; for s in setup-mgr smon-mgr smon-mgr-core smon-mgr-lockdown; do tmux capture-pane -p -t ist--$s > live-$s.txt;
+        done; cat > ex2.mjs <<'EOF'
+        import { readFileSync } from 'fs'
+        const { extractBashHeader } = await
+        import('/home/user/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/smon-cli/node_modules/@ist/sbot/dist/bashHeader.js')
+        for (const f of process.argv.slice(2)) { const r = extractBashHeader(readFileSync(f,'utf8')); console.log(f, JSON.stringify(r &&
+        {t:r.target.slice(0,80),tr:r.truncated,src:r.source,hp:r.headerPending})) }
+        EOF
+        node ex2.mjs live-*.txt; tail -30 live-smon-mgr-lockdown.txt
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-approval/4e60f07e-f456-4229-
+ │ b819-fca29f64d10e/scratchpad; for s in setup-mgr smon-mgr smon-mgr-core smon-mgr-lockdown; do tmux capture-pane -p -t ist--$s > live-$s.txt;
+ │ done; cat > ex2.mjs <<'EOF'
+ │ import { readFileSync } from 'fs'
+ │ const { extractBashHeader } = await
+ │ import('/home/user/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/smon-cli/node_modules/@ist/sbot/dist/bashHeader.js')
+ │ for (const f of process.argv.slice(2)) { const r = extractBashHeader(readFileSync(f,'utf8')); console.log(f, JSON.stringify(r &&
+ │ {t:r.target.slice(0,80),tr:r.truncated,src:r.source,hp:r.headerPending})) }
+ │ EOF
+ │ node ex2.mjs live-*.txt; tail -30 live-smon-mgr-lockdown.txt
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains brace with quote character (expansion obfuscation)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

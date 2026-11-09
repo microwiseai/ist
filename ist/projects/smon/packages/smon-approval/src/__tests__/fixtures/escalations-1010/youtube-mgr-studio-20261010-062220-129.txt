@@ -1,0 +1,14 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T06:22:20.129Z
+
+bash:execute — DENY (safety): tierD:deny:remote-write:git push
+target: git push -u origin main 2>&1 | tail -3 && git push origin v0.1.0 2>&1 | tail -2 && git fetch origin --tags -q && git status -sb | head -1 &&
+        git rev-list --left-right --count origin/main...main && git ls-remote --tags origin
+──────── screen: prompt ────────
+ Bash command
+ Push main with upstream and tag v0.1.0, verify
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ git push -u origin main 2>&1 | tail -3 && git push origin v0.1.0 2>&1 | tail -2 && git fetch origin --tags -q && git status -sb | head -1 &&
+ │ git rev-list --left-right --count origin/main...main && git ls-remote --tags origin
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

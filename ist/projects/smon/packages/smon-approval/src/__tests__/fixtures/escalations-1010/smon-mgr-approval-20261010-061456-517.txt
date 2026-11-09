@@ -1,0 +1,21 @@
+[smon] ESCALATION smon-mgr-approval @ 2026-10-10T06:14:56.517Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target: G=/home/user/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/smon-cli/node_modules/@ist; grep -rn "truncat\|…\|u2026" $G/adapter-claude/dist $G/adapters-core/dist $G/patterns-core/dist --include=*.js | grep -v "^\s*//" | head -30; ls $G/adapter-claude/dist
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ G=/home/user/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/smon-cli/node_modules/@ist; grep -rn "truncat\|…\|u2026"
+ │ $G/adapter-claude/dist $G/adapters-core/dist $G/patterns-core/dist --include=*.js | grep -v "^\s*//" | head -30; ls $G/adapter-claude/dist
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ A variable in this command can't be checked before it runs
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, allow reading from /home/user/.nvm/versions/node/v22.19.0/lib/node_modules/@ist/smon-cli/node_modules/@ist/adapter-claude/dist from
+      this project
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

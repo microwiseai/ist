@@ -1,0 +1,3 @@
+{"sessionId":"00000000-fixture-gemini-0001","projectHash":"abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890","startTime":"2026-01-15T10:00:00.000Z","lastUpdated":"2026-01-15T10:00:00.000Z","kind":"main"}
+{"id":"00000000-fixture-gemini-0002","timestamp":"2026-01-15T10:00:05.000Z","type":"info","content":"Session initialized."}
+{"id":"00000000-fixture-gemini-0003","timestamp":"2026-01-15T10:00:10.000Z","type":"gemini","content":"Sample response.","thoughts":[{"subject":"Analyzing","description":"Processing the request.","timestamp":"2026-01-15T10:00:09.000Z"}],"tokens":{"input":500,"output":42,"cached":128,"thoughts":30,"tool":0,"total":700},"model":"gemini-3-flash-preview"}

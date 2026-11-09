@@ -1,0 +1,61 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T00:29:06.510Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(heredoc:exec:python3)
+target: python3 - <<'EOF'
+        p='core/index.ts'
+        s=open(p).read()
+        s=s.replace("""        const action = method.slice('daemon.'.length) as DaemonAction;
+                if (!DAEMON_ACTIONS.includes(action)) throw new RpcError('unknown_method', `unknown method: ${method}`);
+                return this.daemonAction(action);""","""      case 'daemon.start': case 'daemon.stop': case 'daemon.restart':
+                return this.daemonAction(method.slice('daemon.'.length) as DaemonAction);""")
+        s=s.replace("""      case 'daemon.start': case 'daemon.stop': case 'daemon.restart': {
+              case 'daemon.start'""","""      case 'daemon.start'""")
+        s=s.replace("""        return this.daemonAction(method.slice('daemon.'.length) as DaemonAction);
+              }
+        ""","""        return this.daemonAction(method.slice('daemon.'.length) as DaemonAction);
+        """)
+        s=s.replace("import { DAEMON_ACTIONS, daemonLogFile,","import { daemonLogFile,")
+        open(p,'w').write(s)
+        p='core/daemon.ts'
+        s=open(p).read()
+        s=s.replace("export const DAEMON_ACTIONS: readonly DaemonAction[] = ['start', 'stop', 'restart'];\n","")
+        open(p,'w').write(s)
+        p='core/controller.ts'
+        s=open(p).read()
+        s=s.replace("'`ist-ui` is not on PATH (install @ist/ist-control-ui and run its `npm run link:bin`).'","'`ist-ui` is not installed. Install it with: glpkg install -g @ist/ist-control-ui'")
+        open(p,'w').write(s)
+        EOF
+        grep -n "daemon\." core/index.ts; grep -n glpkg core/controller.ts
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ python3 - <<'EOF'
+ │ p='core/index.ts'
+ │ s=open(p).read()
+ │ s=s.replace("""        const action = method.slice('daemon.'.length) as DaemonAction;
+ │         if (!DAEMON_ACTIONS.includes(action)) throw new RpcError('unknown_method', `unknown method: ${method}`);
+ │         return this.daemonAction(action);""","""      case 'daemon.start': case 'daemon.stop': case 'daemon.restart':
+ │         return this.daemonAction(method.slice('daemon.'.length) as DaemonAction);""")
+ │ s=s.replace("""      case 'daemon.start': case 'daemon.stop': case 'daemon.restart': {
+ │       case 'daemon.start'""","""      case 'daemon.start'""")
+ │ s=s.replace("""        return this.daemonAction(method.slice('daemon.'.length) as DaemonAction);
+ │       }
+ │ ""","""        return this.daemonAction(method.slice('daemon.'.length) as DaemonAction);
+ │ """)
+ │ s=s.replace("import { DAEMON_ACTIONS, daemonLogFile,","import { daemonLogFile,")
+ │ open(p,'w').write(s)
+ │ p='core/daemon.ts'
+ │ s=open(p).read()
+ │ s=s.replace("export const DAEMON_ACTIONS: readonly DaemonAction[] = ['start', 'stop', 'restart'];\n","")
+ │ open(p,'w').write(s)
+ │ p='core/controller.ts'
+ │ s=open(p).read()
+ │ s=s.replace("'`ist-ui` is not on PATH (install @ist/ist-control-ui and run its `npm run link:bin`).'","'`ist-ui` is not installed. Install it
+ │ with: glpkg install -g @ist/ist-control-ui'")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ grep -n "daemon\." core/index.ts; grep -n glpkg core/controller.ts
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

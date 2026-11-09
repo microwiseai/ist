@@ -1,0 +1,37 @@
+[smon] ESCALATION smon-mgr-core @ 2026-10-10T06:21:48.555Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(heredoc:exec:python3)
+target: f=src/__tests__/botInFlight.test.ts
+        python3 - "$f" <<'EOF'
+        import sys
+        p=sys.argv[1]; s=open(p).read()
+        s=s.replace("let statusCb: ((s: any) => void) | null = null\n","let statusCb: ((s: any) => void) | null = null\nlet pane = ''\n",1) s=s.replace("      if (cmd.includes('capture-pane')) return BASH_PROMPT","      if (cmd.includes('capture-pane')) return pane")
+        s=s.replace("    statusCb = null\n    vi.mocked","    statusCb = null\n    pane = BASH_PROMPT\n    vi.mocked")
+        s=s.replace("""    h.answer({ action: 'approved', reason: 'bot:approve' })
+            statusCb!({ primary: 'working' })""","""    h.answer({ action: 'approved', reason: 'bot:approve' })
+            pane = '● Bash(npm run build)\\n  ⎿  built in 2.1s\\n────\\n❯\\n────'
+            statusCb!({ primary: 'working' })""")
+        open(p,'w').write(s)
+        EOF
+        npx vitest run $f 2>&1 | grep -E "Tests|FAIL|Received"
+──────── screen: prompt ────────
+ Bash command
+ Fix approve test pane and rerun
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ f=src/__tests__/botInFlight.test.ts
+ │ python3 - "$f" <<'EOF'
+ │ import sys
+ │ p=sys.argv[1]; s=open(p).read()
+ │ s=s.replace("let statusCb: ((s: any) => void) | null = null\n","let statusCb: ((s: any) => void) | null = null\nlet pane = ''\n",1)
+ │ s=s.replace("      if (cmd.includes('capture-pane')) return BASH_PROMPT","      if (cmd.includes('capture-pane')) return pane")
+ │ s=s.replace("    statusCb = null\n    vi.mocked","    statusCb = null\n    pane = BASH_PROMPT\n    vi.mocked")
+ │ s=s.replace("""    h.answer({ action: 'approved', reason: 'bot:approve' })
+ │     statusCb!({ primary: 'working' })""","""    h.answer({ action: 'approved', reason: 'bot:approve' })
+ │     pane = '● Bash(npm run build)\\n  ⎿  built in 2.1s\\n────\\n❯\\n────'
+ │     statusCb!({ primary: 'working' })""")
+ │ open(p,'w').write(s)
+ │ EOF
+ │ npx vitest run $f 2>&1 | grep -E "Tests|FAIL|Received"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

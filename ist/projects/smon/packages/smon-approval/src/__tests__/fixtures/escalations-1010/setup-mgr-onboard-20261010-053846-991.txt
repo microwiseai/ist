@@ -1,0 +1,33 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T05:38:46.991Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target: git add web/app.js && git commit -q -m "fix(web): daemon pill shows Starting/Stopping/Restarting… immediately on click
+        
+        The pending state only arrived via SSE after the first re-render, so the card
+        kept saying 'Running' right after a click (seen in the real-browser check).
+        
+        Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git add architecture/screens && git commit -q -m "docs: real-page screenshots (daemon card, after Restart, ISM link)
+        
+        Taken headless (Playwright) against the real server, not ?mock=1; personal
+        email addresses masked in the DOM before capture.
+        
+        Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git log --oneline -3 && git status --short
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ git add web/app.js && git commit -q -m "fix(web): daemon pill shows Starting/Stopping/Restarting… immediately on click
+ │
+ │ The pending state only arrived via SSE after the first re-render, so the card
+ │ kept saying 'Running' right after a click (seen in the real-browser check).
+ │
+ │ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git add architecture/screens && git commit -q -m "docs: real-page screenshots
+ │ (daemon card, after Restart, ISM link)
+ │
+ │ Taken headless (Playwright) against the real server, not ?mock=1; personal
+ │ email addresses masked in the DOM before capture.
+ │
+ │ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git log --oneline -3 && git status --short
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

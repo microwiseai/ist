@@ -1,0 +1,94 @@
+{
+  "lockVersion": 1,
+  "kind": "resolved-lock",
+  "source": {
+    "manifest": "package.json",
+    "manifestVersion": null,
+    "registry": {},
+    "derivedFrom": "package-lock.json"
+  },
+  "resolvedAt": "2026-10-03T12:46:07.986Z",
+  "members": [
+    {
+      "id": "@ist/patterns-core",
+      "npmName": "@ist/patterns-core",
+      "source": "gitlab",
+      "gitlabGroup": "microwiseai",
+      "gitlabGroupId": 110834981,
+      "repoCoordinate": {},
+      "visibility": "unknown",
+      "version": null,
+      "commitSha": null,
+      "ref": {
+        "branch": null,
+        "tag": null,
+        "sha": null,
+        "dirty": false
+      },
+      "memberType": "npm-lib",
+      "installer": "glpkg",
+      "provenance": "gitlab-api"
+    },
+    {
+      "id": "@types/node",
+      "npmName": "@types/node",
+      "source": "external",
+      "gitlabGroup": null,
+      "gitlabGroupId": null,
+      "repoCoordinate": {},
+      "visibility": "unknown",
+      "version": null,
+      "commitSha": null,
+      "ref": {
+        "branch": null,
+        "tag": null,
+        "sha": null,
+        "dirty": false
+      },
+      "memberType": "npm-lib",
+      "installer": "glpkg",
+      "provenance": null
+    },
+    {
+      "id": "typescript",
+      "npmName": "typescript",
+      "source": "external",
+      "gitlabGroup": null,
+      "gitlabGroupId": null,
+      "repoCoordinate": {},
+      "visibility": "unknown",
+      "version": null,
+      "commitSha": null,
+      "ref": {
+        "branch": null,
+        "tag": null,
+        "sha": null,
+        "dirty": false
+      },
+      "memberType": "npm-lib",
+      "installer": "glpkg",
+      "provenance": null
+    },
+    {
+      "id": "vitest",
+      "npmName": "vitest",
+      "source": "external",
+      "gitlabGroup": null,
+      "gitlabGroupId": null,
+      "repoCoordinate": {},
+      "visibility": "unknown",
+      "version": null,
+      "commitSha": null,
+      "ref": {
+        "branch": null,
+        "tag": null,
+        "sha": null,
+        "dirty": false
+      },
+      "memberType": "npm-lib",
+      "installer": "glpkg",
+      "provenance": null
+    }
+  ],
+  "edges": []
+}

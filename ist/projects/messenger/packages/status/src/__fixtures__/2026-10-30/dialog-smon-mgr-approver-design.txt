@@ -1,0 +1,33 @@
+     … +136 lines (ctrl+o to expand)
+
+● Reading prior design docs and session.ts; next I'll measure isesh start→ready, then write the doc.
+
+● Bash(grep -n -i "approver\|큐\|queue" selfwatch-resident-design-2026-10-20.md | sed -n 1,80p | cut -c1-250; echo ====; sed -n 1,186p
+      approve-race-1-chat-2026-10-20.md…)
+  ⎿  12:| r2 (오너 피드백) | ① 매니저 범위 확정: tda-manager + include ② bot 판정 함(gate-then-bot), **공유 approver(직렬 큐, 소수 풀)** 추가 ③ 자기
+      종료 규칙을 **모든 smon 데몬 공통 (a)/(b)**로 교체 ④ **�
+     13:| r3 (오너 지침: 역할이 다른 새 기능은 새 패키지로) | ① **신규 패키지 `@ist/smon-resident`**(감독자, 스캔, 공유 approver, 락, 유닛, status
+     파
+     … +145 lines (ctrl+o to expand)
+
+● Now session.ts (read-only).
+
+● Bash(cd ../packages/sbot 2>/dev/null || cd ../../../packages/sbot 2>/dev/null; pwd; git log --oneline -5; wc -l src/strategies/session.ts; ls src
+      src/strategies)
+  ⎿  Waiting…
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Locate sbot package
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd ../packages/sbot 2>/dev/null || cd ../../../packages/sbot 2>/dev/null; pwd; git log --oneline -5; wc -l src/strategies/session.ts; ls src
+ │ src/strategies
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Multiple directory changes in one command require approval for clarity
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+

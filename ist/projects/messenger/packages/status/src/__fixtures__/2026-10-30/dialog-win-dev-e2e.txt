@@ -1,0 +1,33 @@
+ │ {
+ │   "$comment": "E1 baseline = pre-migration combo (comp-mgr/win-dev 2026-10-30): messenger-cli 0.7.0 + basic 0.4.0 (0.7.1/0.4.1 add deliberate input
+ │ validation -> NOT baseline), send-retry 0.4.0, terminal-backend 0.3.0, everything else = current stable (latest dist-tag). 'packages' are installed
+ │ top-level (exact); 'pins' are npm overrides for the whole tree.",
+ │   "group": "microwiseai",
+ │   "packages": {
+ │     "@ist/sesh": "0.9.0",
+ │     "@ist/istate": "0.6.0",
+ │     "@ist/messenger-cli": "0.7.0",
+ │     "@ist/smon-cli": "0.10.5",
+ │     "@ist/sbot": "2.6.10"
+ │   },
+ │   "pins": {
+ │     "@ist/basic-messenger": "0.4.0",
+ │     "@ist/send-retry": "0.4.0",
+ │     "@ist/terminal-backend": "0.3.0"
+ │   }
+ │ }
+ │ EOF
+ │ printf 'node_modules/\ncaptures/\ndist/\n.regress/\nregress/out/\n' > .gitignore
+ │ node -e '
+ │ const f="package.json";const p=JSON.parse(require("fs").readFileSync(f));
+ │ p.scripts.regress="node regress/run.mjs"; p.scripts["regress:record"]="node regress/run.mjs --record";
+ │ require("fs").writeFileSync(f, JSON.stringify(p,null,2)+"\n")'; git status --short; env -u TMUX tmux ls | wc -l
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains brace with quote character (expansion obfuscation)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+

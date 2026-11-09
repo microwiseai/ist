@@ -1,0 +1,33 @@
+{
+  "name": "@ist/messenger-kit",
+  "version": "0.4.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.messenger.packages.messenger-kit.git"
+  },
+  "description": "imessenger CLI usage guide - session communication, cancel, and dialog answers with send --no-enter and key",
+  "type": "skit",
+  "org": "ist",
+  "gitlab_group": "microwiseai/ist",
+  "files": [
+    "skit.json",
+    "prompts/**/*.md"
+  ],
+  "components": {
+    "prompts": [
+      {
+        "name": "basic-usage",
+        "file": "prompts/basic-usage.md",
+        "description": "Basic imessenger usage - send, cancel, answer dialogs with send --no-enter or key"
+      },
+      {
+        "name": "examples",
+        "file": "prompts/examples.md",
+        "description": "Practical examples - simple task delegation scenarios"
+      }
+    ]
+  },
+  "install": {
+    "prompts": "~/.ist/prompts/global/"
+  }
+}

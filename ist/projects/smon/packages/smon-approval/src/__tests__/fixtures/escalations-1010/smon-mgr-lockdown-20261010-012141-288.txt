@@ -1,0 +1,20 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:21:41.288Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: isesh state list 2>&1 | head; imessenger send smon-mgr "[QUESTION] smon-mgr-lockdown: 인터랙티브(tmux) 실측 + project settings.json allow
+        대조군은 workspace trust 수락이 필요 (미신뢰 디렉토리에선 Claude Code가 project settings.json allow를 이미 무시함: 'Ignoring 1
+        permissions.allow entry ... workspace has not been trusted'). trust 수락 = ~/.claude.json 의
+        projects[<scratch경로>].hasTrustDialogAccepted=true 1건 추가(settings.json 아님). 허용? 불허 시 local 파일 기준으로만 검증하고 대조군은
+        '미신뢰' 결과로 대체. 나머지 -p 실측은 진행 중." 2>&1 | tail -2
+──────── screen: prompt ────────
+ Bash command
+ Ask manager about trust dialog acceptance
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ isesh state list 2>&1 | head; imessenger send smon-mgr "[QUESTION] smon-mgr-lockdown: 인터랙티브(tmux) 실측 + project settings.json allow
+ │ 대조군은 workspace trust 수락이 필요 (미신뢰 디렉토리에선 Claude Code가 project settings.json allow를 이미 무시함: 'Ignoring 1
+ │ permissions.allow entry ... workspace has not been trusted'). trust 수락 = ~/.claude.json 의
+ │ projects[<scratch경로>].hasTrustDialogAccepted=true 1건 추가(settings.json 아님). 허용? 불허 시 local 파일 기준으로만 검증하고 대조군은
+ │ '미신뢰' 결과로 대체. 나머지 -p 실측은 진행 중." 2>&1 | tail -2
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

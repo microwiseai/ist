@@ -1,0 +1,54 @@
+{
+  "name": "@ist/detector-client",
+  "version": "0.7.1",
+  "description": "SDK for querying and subscribing to session status",
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs"
+    }
+  },
+  "bin": {
+    "ist-status-log": "./dist/cli.js",
+    "ist-status-logger": "./dist/logger.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --outDir dist/esm --clean && tsup src/index.ts --format cjs --outDir dist/cjs --no-dts && tsup src/cli.ts src/logger.ts --format esm --outDir dist --no-dts",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "detector",
+    "client",
+    "sdk",
+    "websocket"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@ist/connection-config": "^0.1.16",
+    "@ist/detection-types": "^0.4.2",
+    "@ist/detector-interface": "^0.4.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "@types/ws": "^8.5.10",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.detector.client.git"
+  }
+}

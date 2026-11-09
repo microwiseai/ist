@@ -1,0 +1,33 @@
+      446 -    expect(resolveSessionContext('w1', { ...deps, ...over })).toBeUndefined()
+      445 +  ])('%s → undefined (feature off)', async (_n, over) => {
+      446 +    expect(await resolveSessionContext('w1', { ...deps, ...over })).toBeUndefined()
+      447    })
+      448 -  it('cached resolver caches failures too', () => {
+      448 +  it('cached resolver caches failures too', async () => {
+      449      let calls = 0
+      450      const r = createSessionContextResolver({ ...deps, panePid: () => { calls++; return null } }, 60_000, () => 0)
+      451 -    r('w1'); r('w1')
+      451 +    await r('w1'); await r('w1')
+      452      expect(calls).toBe(2) // ist--w1 and w1 tried once each
+      453    })
+      454  })
+
+  Bash(npx tsc --noEmit -p . 2>&1 | head; npx vitest run 2>&1 | grep -E "FAIL|Test Files|Tests " | sed 's/\x1b\[[0-9;]*m//g' | head)
+  ⎿  Running… (12s)
+     (ctrl+b ctrl+b (twice) to run in background)
+
+✢ Infusing… (2m 59s · ↓ 13.7k tokens)
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt · ← 1 agent
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,20 @@
+[smon] ESCALATION keeper-mgr @ 2026-10-09T06:57:52.791Z
+
+bash:execute — no deterministic match (entry level: gate-only); manual check needed.
+target: imessenger approve keeper-mgr-arch 2; sleep 8; ilogsession tail keeper-mgr-arch -n 8 2>&1 | tail -8
+──────── screen: prompt ────────
+ Bash command
+ Approve folder trust and check worker
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ imessenger approve keeper-mgr-arch 2; sleep 8; ilogsession tail keeper-mgr-arch -n 8 2>&1 | tail -8
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don't ask again for imessenger approve and ilogsession tail commands in
+      /home/crimson/manager24/workspace-center/integrated-session-tools/projects/context-keeper
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

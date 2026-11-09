@@ -1,0 +1,27 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T00:46:29.332Z
+
+bash:execute — DENY (safety): tierD:deny:remote-write:curl write(unparseable)
+target: cd /home/user/manager24/workspace-center/integrated-session-tools/experimental/ist-onboard-ui; for i in 1 2 3 4 5 6 7 8 9 10; do F=$(ls ~/.ist/onboard/server-7795.json 2>/dev/null) && break; node -e "setTimeout(()=>{},300)"; done; TOK=$(node -e "const u=new URL(JSON.parse(require('fs').readFileSync(process.env.HOME+'/.ist/onboard/server-7795.json')).url);console.log(u.searchParams.get('t'))");
+        r(){ curl -s -X POST http://127.0.0.1:7795/api/rpc -H "cookie: istonb=$TOK" -H "origin: http://127.0.0.1:7795" -H 'content-type: application/json' -d "$1"; echo; }
+        r '{"method":"daemon.status"}'; r '{"method":"info"}'; r '{"method":"controller.status"}' | sed -E 's/t=[A-Za-z0-9]+/t=<redacted>/'; r '{"method":"providers.list"}' | head -c 400; echo; curl -s -o /dev/null -w "index %{http_code}\n" -H "cookie: istonb=$TOK" http://127.0.0.1:7795/; detector-agent status; echo "after exit=$?"
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /home/user/manager24/workspace-center/integrated-session-tools/experimental/ist-onboard-ui; for i in 1 2 3 4 5 6 7 8 9 10; do F=$(ls
+ │ ~/.ist/onboard/server-7795.json 2>/dev/null) && break; node -e "setTimeout(()=>{},300)"; done; TOK=$(node -e "const u=new
+ │ URL(JSON.parse(require('fs').readFileSync(process.env.HOME+'/.ist/onboard/server-7795.json')).url);console.log(u.searchParams.get('t'))");
+ │ r(){ curl -s -X POST http://127.0.0.1:7795/api/rpc -H "cookie: istonb=$TOK" -H "origin: http://127.0.0.1:7795" -H 'content-type:
+ │ application/json' -d "$1"; echo; }
+ │ r '{"method":"daemon.status"}'; r '{"method":"info"}'; r '{"method":"controller.status"}' | sed -E 's/t=[A-Za-z0-9]+/t=<redacted>/'; r
+ │ '{"method":"providers.list"}' | head -c 400; echo; curl -s -o /dev/null -w "index %{http_code}\n" -H "cookie: istonb=$TOK"
+ │ http://127.0.0.1:7795/; detector-agent status; echo "after exit=$?"
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Contains brace with quote character (expansion obfuscation)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

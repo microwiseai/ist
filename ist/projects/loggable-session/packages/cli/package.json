@@ -1,0 +1,49 @@
+{
+  "name": "@ist/loggable-cli",
+  "version": "0.2.0",
+  "description": "CLI for loggable sessions - ilogsession command",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "ilogsession": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "loggable",
+    "cli",
+    "ilogsession"
+  ],
+  "author": "Crimson",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@ist/adapters-core": "^0.4.1",
+    "@types/node": "^22.18.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.3"
+  },
+  "dependencies": {
+    "@ist/adapters-claude": "^0.2.5",
+    "@ist/adapters-codex": "^0.6.0",
+    "@ist/adapters-cursor": "^0.3.0",
+    "@ist/adapters-gemini": "^0.3.2",
+    "@ist/loggable-core": "^0.9.0",
+    "@ist/loggable-tail": "^0.3.0",
+    "@ist/loggable-turn": "^0.3.0",
+    "@ist/terminal-display": "0.7.0-beta.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/microwiseai/ist.projects.loggable-session.packages.cli.git"
+  }
+}

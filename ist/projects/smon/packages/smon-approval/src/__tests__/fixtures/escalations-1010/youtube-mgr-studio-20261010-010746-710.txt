@@ -1,0 +1,30 @@
+[smon] ESCALATION youtube-mgr-studio @ 2026-10-10T01:07:46.710Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:heredoc; route=human(heredoc:exec:python3)
+target: sed -i '/layout-error/d' scene/index.html && python3 - <<'EOF'
+        import re
+        p='scene/scene.css'; s=open(p).read()
+        s=re.sub(r'\n#layout-error[^\n]*\n','\n',s); open(p,'w').write(s)
+        EOF
+        grep -c layout-error scene/*
+──────── screen: prompt ────────
+ Bash command
+ Remove layout-error element from scene
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ sed -i '/layout-error/d' scene/index.html && python3 - <<'EOF'
+ │ import re
+ │ p='scene/scene.css'; s=open(p).read()
+ │ s=re.sub(r'\n#layout-error[^\n]*\n','\n',s); open(p,'w').write(s)
+ │ EOF
+ │ grep -c layout-error scene/*
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ sed command contains operations that require explicit approval (e.g., write commands, execute commands)
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don't ask again for sed -i '/layout-error/d' scene/index.html and python3 - commands in
+      /home/user/manager24/workspace-center/microwiseai/business/marketing/projects/youtube/projects/stream-studio
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

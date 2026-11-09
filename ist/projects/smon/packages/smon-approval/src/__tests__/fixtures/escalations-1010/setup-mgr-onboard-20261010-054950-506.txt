@@ -1,0 +1,13 @@
+[smon] ESCALATION setup-mgr-onboard @ 2026-10-10T05:49:50.506Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:output-redirect:.gitignore
+target: echo "dist/" >> .gitignore; echo "*.tgz" >> .gitignore; cat .gitignore; npm run build 2>&1 | tail -3; ls -R dist | head -30; grep -n "import" dist/server/server.js | head; grep -rn "\.ts'" dist | head
+──────── screen: prompt ────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ echo "dist/" >> .gitignore; echo "*.tgz" >> .gitignore; cat .gitignore; npm run build 2>&1 | tail -3; ls -R dist | head -30; grep -n "import"
+ │ dist/server/server.js | head; grep -rn "\.ts'" dist | head
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+────────────────────────

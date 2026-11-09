@@ -1,0 +1,11 @@
+architecture/
+src/
+test/
+*.log
+.env
+node_modules/
+tsconfig.json
+vitest.config.ts
+coverage/
+
+!dist/

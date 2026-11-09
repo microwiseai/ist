@@ -1,0 +1,143 @@
+{
+  "generatedFor": "@ist/sesh-core@0.6.0-beta.2",
+  "lockfileVersion": 2,
+  "manifestDigest": "sha256:2f69e9dd8fad5e73b562b4aa444bc32315e839d470fb7b3e8f000d6895e66983",
+  "packages": [
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/conpty-attach",
+      "requestedBy": [
+        "@ist/terminal-backend"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.2.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": false,
+      "name": "@ist/conpty-supervisor",
+      "requestedBy": [
+        "@ist/conpty-attach",
+        "@ist/terminal-backend"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.5.3"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/terminal-backend",
+      "requestedBy": [
+        "@ist/sesh-core"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "https://gitlab.com/api/v4/groups/110834981/-/packages/npm/",
+      "version": "0.5.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/adapters-core",
+      "requestedBy": [
+        "@ist/sesh-core@0.6.0-beta.2"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "",
+      "version": "0.4.2"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/cli-startup",
+      "requestedBy": [
+        "@ist/sesh-core@0.6.0-beta.2"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "",
+      "version": "0.2.1"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/loggable-core",
+      "requestedBy": [
+        "@ist/sesh-core@0.6.0-beta.2"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "",
+      "version": "0.5.5"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/sesh-state",
+      "requestedBy": [
+        "@ist/sesh-core@0.6.0-beta.2"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "",
+      "version": "0.4.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/session-surface",
+      "requestedBy": [
+        "@ist/sesh-core@0.6.0-beta.2"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "",
+      "version": "0.1.0"
+    },
+    {
+      "accessTier": "authenticated",
+      "gitlabGroupId": 110834981,
+      "group": "microwiseai",
+      "installTarget": "cli-global",
+      "installer": "npm",
+      "isDirect": true,
+      "name": "@ist/terminal-display",
+      "requestedBy": [
+        "@ist/sesh-core@0.6.0-beta.2"
+      ],
+      "resolvedFrom": "gitlab-registry",
+      "url": "",
+      "version": "0.5.1"
+    }
+  ]
+}

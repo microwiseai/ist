@@ -1,0 +1,22 @@
+[smon] ESCALATION comp-mgr-lic2-w3 @ 2026-10-10T06:15:39.324Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:truncated; route=human(truncated)
+target [truncated on screen]: cd /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-core && git status --porcelain; ls -l --time-style=full-iso src/escalationLine.ts src/index.ts src/__tests__/notifier.test.ts; date; cd ../../../messenger/packages/status && ls -l --time-style=full-iso src/detector.ts; git log -1 --format=%ci -- src/detector.ts; cd ../send-retry && ls -l --time-style=full-iso src/*.ts package.json | head; git diff package.json
+──────── screen: prompt ────────
+ Bash command
+ Check WIP file mtimes
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd /home/user/manager24/workspace-center/integrated-session-tools/projects/smon/packages/smon-core && git status --porcelain; ls -l
+ │ --time-style=full-iso src/escalationLine.ts src/index.ts src/__tests__/notifier.test.ts; date; cd ../../../messenger/packages/status && ls -l
+ │ --time-style=full-iso src/detector.ts; git log -1 --format=%ci -- src/detector.ts; cd ../send-retry && ls -l --time-style=full-iso src/*.ts
+ │ package.json | head; git diff package.json
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ This command changes directory before running a version-control command, which can pick up untrusted hooks or repository configuration from
+ │ the target directory. Approve only if you trust it.
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

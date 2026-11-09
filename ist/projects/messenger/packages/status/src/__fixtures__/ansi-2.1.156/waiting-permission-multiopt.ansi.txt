@@ -1,0 +1,24 @@
+
+[38;5;114m●[39m [1mBash[0m(idle=0; for i in $(seq 1 130); do
+        if tmux capture-pane -t ist--detector2-mgr-vision -p 2>/dev/null | grep -qE 'esc to interrupt|…\s+\([0-9]+m?[0-9 ]*s '; then…)
+[38;5;246m  ⎿  [39m=== worker sustained idle after 3 checks ===
+[38;5;246m  ⎿  (timeout 10m)[39m
+
+[38;5;231m●[39m 너무 빨리 idle 감지됐어 — 아직 시작 전이거나 권한 프롬프트일 수 있어. 확인.
+
+[38;5;246m●[39m [1mBash[0m(ilogsession tail detector2-mgr-vision -n 25 2>/dev/null | tail -25)
+[38;5;246m  ⎿  Waiting…[39m
+
+[38;5;153m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39m [1m[38;5;153mBash command[0m
+
+   ilogsession tail detector2-mgr-vision -n 25 2>/dev/null | tail -25
+   [38;5;246mCheck[39m [38;5;246mworker[39m [38;5;246mcurrent[39m [38;5;246mstate[39m
+
+ Do you want to proceed?
+ [38;5;153m❯[39m [38;5;246m1.[39m [38;5;153mYes[39m
+   [38;5;246m2.[39m Yes, and don’t ask again for: ilogsession tail *
+   [38;5;246m3.[39m No
+
+ [38;5;246mEsc[39m [38;5;246mto[39m [38;5;246mcancel[39m [38;5;246m·[39m [38;5;246mTab[39m [38;5;246mto[39m [38;5;246mamend[39m [38;5;246m·[39m [38;5;246mctrl+e[39m [38;5;246mto[39m [38;5;246mexplain[39m
+

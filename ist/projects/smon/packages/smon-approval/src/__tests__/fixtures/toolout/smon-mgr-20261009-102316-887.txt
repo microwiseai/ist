@@ -1,0 +1,23 @@
+[smon] ESCALATION smon-mgr @ 2026-10-09T10:23:16.887Z
+
+bash:execute — DENY (safety): tierD:deny:remote-write:glpkg publish(unparseable)
+target [truncated on screen]: imessenger send smon-mgr-a-cli "[publish 승인 — 먼저 처리] smon-approval 0.6.1 배포 확인됨. migrate 보강 작업 전에 0.8.1(c1c96f9+fbc0895,
+        작업트리 깨끗한 상태)을 bare glpkg publish. 이어서 전역 설치 npm i -g @ist/smon-cli@0.8.1 후 smon --version과 전역
+        smon-cli/node_modules/@ist/smon-approval 버전(0.6.1 기대) 확인. 결과 단일행 회신 후 migrate 보강 진행." --no-wait
+──────── screen: prompt ────────
+ Bash command
+ Approve cli 0.8.1 publish and install
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ imessenger send smon-mgr-a-cli "[publish 승인 — 먼저 처리] smon-approval 0.6.1 배포 확인됨. migrate 보강 작업 전에 0.8.1(c1c96f9+fbc0895,
+ │ 작업트리 깨끗한 상태)을 bare glpkg publish. 이어서 전역 설치 npm i -g @ist/smon-cli@0.8.1 후 smon --version과 전역
+ │ smon-cli/node_modules/@ist/smon-approval 버전(0.6.1 기대) 확인. 결과 단일행 회신 후 migrate 보강 진행." --no-wait
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: imessenger send *
+   3. No
+
+ Esc to cancel · Tab to amend
+────────────────────────

@@ -1,0 +1,39 @@
+[smon] ESCALATION smon-mgr-lockdown @ 2026-10-10T01:09:30.822Z
+
+bash:execute — human review required (bot not consulted): tierD:no-match:unparseable:command-substitution; route=human(write-target:unresolved:CLAUDE.md)
+target: cd $(mktemp -d /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f4-4494-8353-532ff4882465/scratchpad/probe.XXXX) && git init -q && echo "Codeword: PELICAN-7" > CLAUDE.md && env -u CLAUDECODE -u
+        CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_CHILD_SESSION timeout 120 claude -p "Run printenv HOME with Bash, then reply
+        CODEWORD=<codeword from CLAUDE.md, no tools>" --model haiku --output-format stream-json --verbose --permission-prompts none
+        --no-session-persistence --max-budget-usd 0.3 --setting-sources "" > out.jsonl 2>err.txt; echo rc=$?; cat err.txt; python3 -c '
+        import json
+        for l in open("out.jsonl"):
+            j=json.loads(l)
+            if j.get("type")=="system" and j.get("subtype")=="init": print({k:(v if not isinstance(v,list) or len(v)<15 else str(len(v))+" items") for
+        k,v in j.items() if k not in ("tools","mcp_servers")})
+            if j.get("type")=="result": print(j.get("result"), j.get("permission_denials"), j.get("total_cost_usd"))
+        '
+──────── screen: prompt ────────
+ Bash command
+ Probe stream-json init format with empty setting-sources
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ │ cd $(mktemp -d /tmp/claude-1000/-home-user-manager24-workspace-center-integrated-session-tools-projects-smon-packages-smon-cli/ef9e093b-d9f
+ │ 4-4494-8353-532ff4882465/scratchpad/probe.XXXX) && git init -q && echo "Codeword: PELICAN-7" > CLAUDE.md && env -u CLAUDECODE -u
+ │ CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_CHILD_SESSION timeout 120 claude -p "Run printenv HOME with Bash, then reply
+ │ CODEWORD=<codeword from CLAUDE.md, no tools>" --model haiku --output-format stream-json --verbose --permission-prompts none
+ │ --no-session-persistence --max-budget-usd 0.3 --setting-sources "" > out.jsonl 2>err.txt; echo rc=$?; cat err.txt; python3 -c '
+ │ import json
+ │ for l in open("out.jsonl"):
+ │     j=json.loads(l)
+ │     if j.get("type")=="system" and j.get("subtype")=="init": print({k:(v if not isinstance(v,list) or len(v)<15 else str(len(v))+" items") for
+ │ k,v in j.items() if k not in ("tools","mcp_servers")})
+ │     if j.get("type")=="result": print(j.get("result"), j.get("permission_denials"), j.get("total_cost_usd"))
+ │ '
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ A nested command in this command can't be checked before it runs
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend
+────────────────────────
